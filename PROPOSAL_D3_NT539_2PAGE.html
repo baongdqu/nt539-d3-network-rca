@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>BẢN ĐỀ CƯƠNG ĐỀ TÀI ĐỒ ÁN CUỐI KỲ (PROPOSAL) - NT539.R11</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 8mm 10mm 7mm 10mm;
+    @bottom-right {
+      content: counter(page) " / " counter(pages);
+      font-size: 8pt;
+      color: #64748b;
+    }
+  }
+  
+  *, *:before, *:after {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+    font-size: 9.1pt;
+    line-height: 1.40;
+    color: #1e293b;
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+  }
+
+  .page {
+    height: 281mm;
+    max-height: 281mm;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .page-break {
+    page-break-before: always;
+  }
+
+  /* Header */
+  .doc-header {
+    border-bottom: 2.5px solid #1e3a8a;
+    padding-bottom: 4px;
+    margin-bottom: 6px;
+  }
+
+  .uni-title {
+    font-size: 8.5pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #1e3a8a;
+    letter-spacing: 0.5px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .main-title {
+    font-size: 13.4pt;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 3px 0 2px 0;
+    text-align: center;
+    letter-spacing: -0.2px;
+  }
+
+  .meta-bar {
+    background: #f1f5f9;
+    border-left: 3.5px solid #2563eb;
+    padding: 4px 8px;
+    font-size: 8.6pt;
+    border-radius: 0 4px 4px 0;
+    line-height: 1.38;
+  }
+
+  .meta-bar strong {
+    color: #0f172a;
+  }
+
+  /* Section */
+  .section {
+    margin-bottom: 7px;
+  }
+
+  .section-title {
+    font-size: 9.7pt;
+    font-weight: 700;
+    color: #1e3a8a;
+    border-bottom: 1.3px solid #cbd5e1;
+    padding-bottom: 2px;
+    margin: 5px 0 4px 0;
+    display: flex;
+    align-items: center;
+    text-transform: uppercase;
+    letter-spacing: 0.2px;
+  }
+
+  .section-title .badge {
+    background: #1e3a8a;
+    color: white;
+    font-size: 7.6pt;
+    font-weight: 700;
+    padding: 1.2px 5.5px;
+    border-radius: 3px;
+    margin-right: 5.5px;
+  }
+
+  p {
+    margin: 0 0 4px 0;
+    text-align: justify;
+  }
+
+  ul, ol {
+    margin: 0 0 4px 0;
+    padding-left: 16px;
+  }
+
+  li {
+    margin-bottom: 2px;
+  }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.35pt;
+    margin: 3px 0 4px 0;
+  }
+
+  th, td {
+    border: 1px solid #cbd5e1;
+    padding: 3.8px 5.5px;
+    vertical-align: top;
+  }
+
+  th {
+    background: #f8fafc;
+    color: #1e293b;
+    font-weight: 700;
+    text-align: left;
+  }
+
+  /* Two Column Grid */
+  .grid-2 {
+    display: flex;
+    gap: 8px;
+  }
+
+  .col {
+    flex: 1;
+  }
+
+  /* Cards */
+  .card {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    padding: 6px 7px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+  }
+
+  .card-header {
+    font-weight: 700;
+    color: #1e40af;
+    margin-bottom: 3.5px;
+    font-size: 8.6pt;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    border-bottom: 1px dashed #e2e8f0;
+    padding-bottom: 2.5px;
+  }
+
+  .code-pill {
+    background: #f1f5f9;
+    padding: 1.2px 4.5px;
+    border-radius: 3px;
+    font-family: Consolas, monospace;
+    font-size: 7.7pt;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+    display: inline-block;
+    margin: 1px 0;
+  }
+
+  .callout-box {
+    background: #f8fafc;
+    border-left: 3px solid #0284c7;
+    padding: 4px 6.5px;
+    font-size: 8pt;
+    border-radius: 0 4px 4px 0;
+    margin: 3px 0;
+    line-height: 1.36;
+  }
+
+  .footer-notice {
+    font-size: 7.6pt;
+    color: #64748b;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 3px;
+    margin-top: 2px;
+    display: flex;
+    justify-content: space-between;
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= PAGE 1 ================= -->
+<div class="page">
+  <div>
+    <div class="doc-header">
+      <div class="uni-title">
+        <span>Trường Đại học Công nghệ Thông tin (UIT) – ĐHQG-HCM</span>
+        <span>Khoa Mạng máy tính & Truyền thông</span>
+      </div>
+      <div class="main-title">BẢN ĐỀ CƯƠNG ĐỀ TÀI ĐỒ ÁN CUỐI KỲ (PROPOSAL)</div>
+      <div class="meta-bar">
+        <strong>Môn học:</strong> NT539.R11 – AI ứng dụng trong Mạng & Truyền thông &nbsp;|&nbsp; 
+        <strong>Mã đề tài:</strong> <strong>D3</strong> (Độ khó: ★★★)<br>
+        <strong>Tên đề tài:</strong> <strong>Nghiên cứu, đánh giá so sánh kiến trúc Single-Agent và Multi-Agent trong tác vụ tự động chẩn đoán và định vị sự cố mạng (Network Root Cause Analysis - RCA)</strong>
+      </div>
+    </div>
+
+    <!-- Section 1 -->
+    <div class="section">
+      <div class="section-title"><span class="badge">1</span> Bài toán nghiên cứu & Động lực thực hiện (Problem Statement & Motivation)</div>
+      <p>
+        Trong vận hành mạng quy mô doanh nghiệp và trung tâm dữ liệu (NetOps), các sự cố mạng (như đứt tuyến cáp vật lý/logic, sai lệch MTU trên interface, lỗi cấu hình tham số OSPF/BGP, ACL chặn nhầm traffic, xung đột địa chỉ IP) xảy ra thường xuyên và gây gián đoạn dịch vụ nghiêm trọng. Quy trình xử lý sự cố (troubleshooting) truyền thống đòi hỏi kỹ sư mạng cấp cao phải thực thi nhiều lệnh CLI tuần tự (<code>ping</code>, <code>traceroute</code>, <code>vtysh show...</code>), tổng hợp khối lượng lớn cấu hình và log thiết bị để định vị chính xác thiết bị lỗi và nguyên nhân gốc rễ (Root Cause Analysis - RCA).
+      </p>
+      <p>
+        <strong>Mục tiêu & Động lực cốt lõi:</strong> Đề tài ứng dụng Mô hình Ngôn ngữ Lớn (LLM) dưới dạng <em>Agent tự hành (Autonomous Network Agent)</em> vào bài toán chẩn đoán mạng nhằm làm sáng tỏ câu hỏi khoa học trọng tâm của đề tài <strong>D3</strong>: <em>Hiệu quả thực nghiệm, chi phí tài nguyên (token), độ trễ phản hồi và các dạng lỗi đặc trưng giữa kiến trúc Single-Agent và Multi-Agent khi cùng vận hành trên một bài toán, cùng môi trường lab và cùng bộ công cụ CLI?</em>
+      </p>
+      <ul>
+        <li><strong>Kiến trúc Single-Agent (ReAct):</strong> Tinh gọn trong thiết kế, phản xạ tức thì, nhưng dễ gặp hiện tượng "quá tải ngữ cảnh" (context bloat), dễ sa đà vào các nhánh suy luận cụt hoặc đưa ra chẩn đoán vội vàng khi chưa đủ bằng chứng.</li>
+        <li><strong>Kiến trúc Multi-Agent (Phân vai chuyên biệt):</strong> Phân chia vai trò rõ ràng (Chiến lược - Thực thi - Thẩm định), có khả năng nén context và kiểm tra chéo (cross-check) chống ảo giác, nhưng tiềm ẩn độ trễ giao tiếp, tiêu hao token lớn và nguy cơ lỗi phối hợp (coordination failure).</li>
+      </ul>
+    </div>
+
+    <!-- Section 2 -->
+    <div class="section">
+      <div class="section-title"><span class="badge">2</span> Đặc tả dữ liệu Đầu vào & Đầu ra của Hệ thống (Input / Output Specifications)</div>
+      <table>
+        <tr>
+          <th style="width: 17%;">Thành phần</th>
+          <th>Quy cách kỹ thuật & Cấu trúc dữ liệu chi tiết</th>
+        </tr>
+        <tr>
+          <td><strong>Đầu vào (Input)</strong></td>
+          <td>
+            <strong>1. Triệu chứng sự cố (Incident Symptom):</strong> Chuỗi văn bản mô tả sự cố do giám sát báo cáo (ví dụ: <em>"Host H1 (10.1.1.10) không ping được Server H2 (10.2.2.20) và cổng 80 HTTP bị timeout"</em>).<br>
+            <strong>2. Sơ đồ mạng (Topology Metadata JSON):</strong> Mô tả chi tiết 6 router (R1–R6), danh sách interface, subnet IP, OSPF area và BGP AS.<br>
+            <strong>3. Môi trường CLI mạng:</strong> Quyền truy cập SSH / docker exec thực thi các lệnh chẩn đoán chỉ đọc (Read-only access).
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Đầu ra (Output)</strong></td>
+          <td>
+            <strong>Báo cáo chẩn đoán sự cố chuẩn hóa (Structured JSON Output):</strong><br>
+            <code>{ "faulty_device": "R2", "fault_category": "OSPF_Error", "fault_subcategory": "MTU_Mismatch", "root_cause_explanation": "Interface eth1 R2 MTU 1400 lệch với R3 MTU 1500 khiến OSPF kẹt EXSTART", "evidence_commands": ["R2: show ip ospf neighbor", "R2: show interface eth1"], "recommended_fix": "Chỉnh sửa MTU eth1 R2 thành 1500 hoặc bật cấu hình ip ospf mtu-ignore" }</code>
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- Section 3 -->
+    <div class="section">
+      <div class="section-title"><span class="badge">3</span> Môi trường Lab & Bộ dữ liệu kiểm thử (Lab & Benchmark Suite)</div>
+      <div class="grid-2">
+        <div class="col card">
+          <div class="card-header">🌐 1. Môi trường Lab ảo hóa (Containerlab + FRRouting)</div>
+          <p style="font-size: 8.1pt; margin-bottom: 3px;">
+            Mô phỏng mạng doanh nghiệp gồm <strong>6 Router ảo hóa (R1–R6)</strong> chạy FRRouting trên Linux Network Namespaces phân tầng (Core, Distribution, Access) và 2 host kiểm thử (H1, H2). Mạng kích hoạt song song <strong>OSPF</strong> nội vùng, <strong>eBGP</strong> liên vùng và hệ thống bộ lọc gói ACL.
+          </p>
+          <div style="font-size: 7.8pt; margin-bottom: 3px;">
+            <strong>Bộ 7 công cụ CLI (Read-only tools):</strong><br>
+            <span class="code-pill">tool_ping(src, dst)</span>
+            <span class="code-pill">tool_traceroute(src, dst)</span>
+            <span class="code-pill">tool_show_ip_route(node)</span>
+            <span class="code-pill">tool_show_ip_ospf_neighbor(node)</span>
+            <span class="code-pill">tool_show_ip_bgp_summary(node)</span>
+            <span class="code-pill">tool_show_running_config(node, section)</span>
+            <span class="code-pill">tool_check_interface_status(node, iface)</span>
+          </div>
+          <div class="callout-box">
+            <strong>Cơ chế tự động hóa:</strong> Toàn bộ công cụ đóng gói thành Python Wrapper kết nối trực tiếp Containerlab, chuẩn hóa output và timeout an toàn nhằm chống treo tiến trình.
+          </div>
+          <p style="font-size: 7.8pt; color: #475569; margin: 3px 0 0 0;">
+            * Tự động rollback môi trường sạch (<code>clab destroy && clab deploy</code>) sau mỗi lượt test.
+          </p>
+        </div>
+        <div class="col card">
+          <div class="card-header">📊 2. Bộ Benchmark 40 Kịch bản sự cố (Ground Truth Suite)</div>
+          <p style="font-size: 8.1pt; margin-bottom: 3px;">
+            Script gieo lỗi tự động (Fault Injection Suite) sinh ra <strong>40 kịch bản sự cố độc lập</strong> có nhãn chuẩn xác (Ground Truth), chia đều cho 5 nhóm sự cố kinh điển:
+          </p>
+          <table style="margin: 0; font-size: 7.9pt;">
+            <tr><th style="width: 32%;">Nhóm sự cố</th><th style="width: 14%;">Số ca</th><th>Kịch bản lỗi chi tiết</th></tr>
+            <tr><td>Lỗi vật lý & Liên kết</td><td>8 ca</td><td>Link down, admin down, loss 50%, flap logic</td></tr>
+            <tr><td>Lỗi cấu hình OSPF</td><td>8 ca</td><td>Lệch MTU (kẹt Exstart), sai timer, passive int</td></tr>
+            <tr><td>Lỗi định tuyến eBGP</td><td>8 ca</td><td>Sai remote-as, neighbor IP, chặn port TCP 179</td></tr>
+            <tr><td>Lỗi chính sách ACL</td><td>8 ca</td><td>ACL chặn ICMP/TCP, sai thứ tự rule shadowing</td></tr>
+            <tr><td>Lỗi Interface & IP</td><td>8 ca</td><td>Sai subnet mask, trùng IP, quên no shutdown</td></tr>
+          </table>
+          <div class="callout-box" style="margin-top: 3.5px; border-left-color: #16a34a; background: #f0fdf4;">
+            <strong>Tiêu chuẩn Ground Truth:</strong> Mỗi kịch bản có bộ nhãn JSON chứa chính xác thiết bị lỗi, dòng lệnh chứng minh và cấu hình sai lệch để chấm điểm tự động.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-notice">
+    <span>Đề cương Đề tài Cuối kỳ NT539.R11 – Đề tài D3: Single-Agent vs Multi-Agent RCA</span>
+    <span>Trang 1 / 2</span>
+  </div>
+</div>
+
+<!-- ================= PAGE 2 ================= -->
+<div class="page page-break">
+  <div>
+    <!-- Section 4 -->
+    <div class="section">
+      <div class="section-title"><span class="badge">4</span> Thiết kế Kiến trúc Thực nghiệm: Single-Agent vs Multi-Agent (Architecture Design)</div>
+      <p style="margin-bottom: 4px;">
+        Cả hai kiến trúc đều sử dụng chung một mô hình nền tảng LLM backbone (dự kiến: <em>gpt-4o-mini</em> hoặc local <em>Qwen2.5-Coder-7B/14B</em>), chung prompt template định hướng kỹ thuật mạng và chung 7 công cụ CLI trên cùng một môi trường lab để đảm bảo tính khách quan và khoa học tuyệt đối.
+      </p>
+
+      <div class="grid-2">
+        <div class="col card" style="border-left: 3.5px solid #64748b;">
+          <div class="card-header">⚙️ Baseline: Single-Agent (ReAct Pattern)</div>
+          <ul style="font-size: 8.1pt; margin: 0; padding-left: 14px;">
+            <li>Một agent duy nhất nhận toàn bộ triệu chứng sự cố, topology và toàn bộ 7 công cụ CLI.</li>
+            <li>Vận hành tuần tự theo chu trình ReAct: <strong>Suy nghĩ (Thought) &rarr; Hành động (Tool Action) &rarr; Quan sát (Observation)</strong>.</li>
+            <li>Đọc trực tiếp và cộng dồn toàn bộ output router trả về vào ngữ cảnh prompt qua từng bước.</li>
+            <li>Tự động dừng suy luận và xuất kết quả chẩn đoán khi đủ bằng chứng (hoặc chạm ngưỡng ngắt 10 bước).</li>
+          </ul>
+        </div>
+        <div class="col card" style="border-left: 3.5px solid #2563eb;">
+          <div class="card-header">🚀 Đề xuất: Multi-Agent Phân vai (LangGraph State Graph)</div>
+          <ul style="font-size: 8.1pt; margin: 0; padding-left: 14px;">
+            <li><strong>1. Planner (Kỹ sư trưởng / Điều phối):</strong> Phân tích đường truyền, áp dụng thuật toán chia đôi (Binary Search dọc traceroute) cô lập vùng nghi ngờ, giao task cho Investigator.</li>
+            <li><strong>2. Investigator (Thực thi CLI):</strong> Thực thi lệnh trên thiết bị, lọc thông tin rác và <strong>nén output kỹ thuật</strong> gửi về Planner (giữ context Planner luôn súc tích và sạch).</li>
+            <li><strong>3. Verifier (Thẩm định / Chống ảo giác):</strong> Phản biện độc lập bằng chứng; yêu cầu điều tra bổ sung nếu chưa thuyết phục (khống chế tối đa 3 vòng phản biện).</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout-box" style="margin-top: 3.5px;">
+        <strong>Baseline phụ mở rộng (One-shot Full Dump):</strong> Nạp toàn bộ log và running-config của 6 router vào 1 prompt duy nhất, yêu cầu LLM tìm lỗi trong 1 lần sinh (không dùng tool) nhằm đối chiếu hiệu quả giữa chẩn đoán tĩnh và chẩn đoán tương tác đa bước.
+      </div>
+    </div>
+
+    <!-- Section 5 -->
+    <div class="section">
+      <div class="section-title"><span class="badge">5</span> Phương pháp Đánh giá & Hệ thống Chỉ số Định lượng (Evaluation & Metrics)</div>
+      <table style="font-size: 8.1pt;">
+        <tr>
+          <th style="width: 25%;">Nhóm chỉ số</th>
+          <th style="width: 40%;">Chỉ số định lượng cụ thể</th>
+          <th>Mục đích & Ý nghĩa đo lường</th>
+        </tr>
+        <tr>
+          <td><strong>Độ chính xác chẩn đoán (Diagnostic Accuracy)</strong></td>
+          <td>• <strong>Top-1 Device Accuracy (%):</strong> Tỉ lệ định vị đúng thiết bị lỗi.<br>• <strong>Root Cause Accuracy (%):</strong> Đúng nhóm lỗi (OSPF, BGP, ACL...).<br>• <strong>Strict Joint Accuracy (%):</strong> Đúng đồng thời cả thiết bị và lỗi gốc.</td>
+          <td>Đo lường năng lực suy luận chuyên sâu và độ chính xác định vị sự cố của từng kiến trúc mô hình.</td>
+        </tr>
+        <tr>
+          <td><strong>Tài nguyên & Chi phí (Resource & Cost)</strong></td>
+          <td>• <strong>Token Consumption:</strong> Tổng token (prompt + completion) trung bình.<br>• <strong>Latency (s):</strong> Thời gian chẩn đoán hoàn tất mỗi ca sự cố.<br>• <strong>Tool Call Steps:</strong> Số lượt gọi công cụ CLI thực tế.</td>
+          <td>Đo lường mức độ đánh đổi giữa chi phí tính toán, thời gian vận hành và hiệu quả chẩn đoán mang lại.</td>
+        </tr>
+        <tr>
+          <td><strong>Phân tích lỗi đặc trưng (Failure Mode Analysis)</strong></td>
+          <td>1. <strong>Lỗi phối hợp (Coordination failure):</strong> Planner và Investigator hiểu sai ý nhau.<br>2. <strong>Lặp vô tận (Infinite loop):</strong> Verifier liên tục từ chối không tiến triển.<br>3. <strong>Quá tải ngữ cảnh (Context bloat):</strong> Single-agent bị quên mục tiêu.<br>4. <strong>Kết luận vội / Ảo giác:</strong> Khẳng định nguyên nhân khi chưa đủ bằng chứng.</td>
+          <td>Phân loại và thống kê nguyên nhân gốc rễ dẫn đến thất bại của từng kiến trúc theo đúng tiêu chí bắt buộc của đề tài D3.</td>
+        </tr>
+      </table>
+      <div style="background: #f0fdf4; border-left: 3px solid #16a34a; padding: 3.5px 6.5px; font-size: 8pt; margin-top: 2.5px;">
+        <strong>Giả thuyết & Kết quả kỳ vọng:</strong> Multi-Agent được kỳ vọng đạt Strict Joint Accuracy cao hơn Single-Agent từ <strong>15% – 25%</strong> ở các ca lỗi phức tạp nhiều chặng (BGP, MTU mismatch) nhờ cơ chế thẩm định chéo của Verifier; bù lại lượng token tiêu thụ tăng <strong>1.8x – 2.5x</strong> và độ trễ tăng <strong>30% – 50%</strong>.
+      </div>
+    </div>
+
+    <!-- Section 6 -->
+    <div class="section">
+      <div class="section-title"><span class="badge">6</span> Kế hoạch thực hiện theo tuần & Quản trị rủi ro (Timeline & Risk Mitigation)</div>
+      <table style="font-size: 8pt; margin-bottom: 2.5px;">
+        <tr>
+          <th style="width: 13%;">Mốc tuần</th>
+          <th style="width: 49%;">Nội dung công việc chi tiết</th>
+          <th>Sản phẩm bàn giao cụ thể</th>
+        </tr>
+        <tr>
+          <td><strong>Tuần 5 – 6</strong></td>
+          <td>Nộp proposal; Thiết kế topology 6 node trên Containerlab + FRR; Viết 7 Python CLI tool wrapper; Xây dựng script gieo lỗi và bộ 40 test benchmark có nhãn Ground Truth.</td>
+          <td>File cấu hình `topology.clab.yml`; Bộ dataset 40 kịch bản sự cố kèm đáp án chuẩn JSON.</td>
+        </tr>
+        <tr>
+          <td><strong>Tuần 7 – 8</strong></td>
+          <td>Cài đặt kiến trúc <strong>Single-Agent ReAct</strong>; Hiện thực hóa kiến trúc <strong>Multi-Agent LangGraph</strong> (Planner, Investigator, Verifier); Thiết lập cơ chế kiểm soát vòng lặp.</td>
+          <td>Mã nguồn hoàn chỉnh của 2 hệ thống Agent có khả năng tương tác trực tiếp với lab.</td>
+        </tr>
+        <tr>
+          <td><strong>Tuần 9</strong></td>
+          <td><strong>MỐC CHECKPOINT (Buổi 9):</strong> Demo prototype cả 2 kiến trúc trên 3 kịch bản mẫu; Báo cáo số liệu đo đạc sơ bộ của Baseline Single-Agent và tập kiểm thử.</td>
+          <td>Video/Live demo prototype; Bảng dữ liệu thô đo đạc sơ bộ của baseline.</td>
+        </tr>
+        <tr>
+          <td><strong>Tuần 10 – 11</strong></td>
+          <td>Chạy thử nghiệm tự động trên toàn bộ 40 kịch bản cho cả Single-Agent và Multi-Agent; Ghi nhận logs, token, latency; Phân loại chi tiết failure modes; Vẽ biểu đồ đối chiếu.</td>
+          <td>Bảng tổng hợp số liệu đo đạc (CSV/JSON metrics); Các biểu đồ phân tích tương quan.</td>
+        </tr>
+        <tr>
+          <td><strong>Tuần 12 – 14</strong></td>
+          <td>Viết Báo cáo kỹ thuật đồ án cuối kỳ (8–10 trang), slide thuyết trình, quay video demo tình huống thực tế và hoàn thiện tài liệu hướng dẫn trên GitHub repository.</td>
+          <td>Báo cáo kỹ thuật hoàn chỉnh; Slide thuyết trình; GitHub repository mã nguồn mở.</td>
+        </tr>
+      </table>
+      <div style="font-size: 7.9pt; color: #334155; line-height: 1.36;">
+        <strong>Phương án quản trị rủi ro:</strong> 
+        <em>(1) Chi phí API:</em> Dùng model local (Qwen2.5-Coder qua Ollama) khi dev, chỉ gọi API khi chốt đánh giá; 
+        <em>(2) Vòng lặp:</em> Hard cutoff tối đa 5 bước điều tra hoặc 3 lần phản biện; 
+        <em>(3) Biến đổi lab:</em> Reset cấu hình sạch (<code>clab destroy && clab deploy</code>) sau mỗi test case.
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-notice">
+    <span>Đề cương Đề tài Cuối kỳ NT539.R11 – Đề tài D3: Single-Agent vs Multi-Agent RCA</span>
+    <span>Trang 2 / 2</span>
+  </div>
+</div>
+
+</body>
+</html>

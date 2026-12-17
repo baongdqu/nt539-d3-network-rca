@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Slide Thuyết trình NT539.R11 - Đề tài D3</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: #0f172a; color: #1e293b; }
+  .slide { width: 960px; height: 540px; margin: 24px auto; background: #ffffff; border-radius: 10px; padding: 36px 46px; box-shadow: 0 12px 30px rgba(0,0,0,0.35); display: flex; flex-direction: column; justify-content: space-between; page-break-after: always; }
+  .slide-header { border-bottom: 2.5px solid #1e3a8a; padding-bottom: 8px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: baseline; }
+  .slide-header h2 { margin: 0; color: #1e3a8a; font-size: 20pt; }
+  .tag { font-size: 9.5pt; font-weight: 700; color: #2563eb; text-transform: uppercase; }
+  .slide-body { flex: 1; font-size: 13pt; line-height: 1.5; }
+  .slide-footer { border-top: 1px solid #e2e8f0; padding-top: 8px; font-size: 9.5pt; color: #64748b; display: flex; justify-content: space-between; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .card { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #2563eb; border-radius: 6px; padding: 14px 16px; }
+  .card h3 { margin: 0 0 8px 0; color: #1e40af; font-size: 13.5pt; }
+  table { width: 100%; border-collapse: collapse; font-size: 10.5pt; margin-top: 8px; }
+  th, td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: left; }
+  th { background: #eff6ff; color: #1e3a8a; }
+  code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-family: Consolas, monospace; font-size: 11pt; }
+  .title-slide { background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%); color: #fff; justify-content: center; text-align: center; }
+  .title-slide h1 { font-size: 26pt; margin: 16px 0; line-height: 1.3; }
+  .title-slide .sub { font-size: 13pt; color: #cbd5e1; margin-bottom: 28px; }
+  .img-fit { max-height: 360px; max-width: 100%; display: block; margin: 0 auto; border: 1px solid #e2e8f0; border-radius: 6px; }
+</style>
+</head>
+<body>
+
+<div class="slide title-slide">
+  <div style="font-size:11pt; letter-spacing:1px; color:#93c5fd; font-weight:700;">TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN (UIT) – ĐHQG-HCM</div>
+  <h1>ĐỀ TÀI D3: SINGLE-AGENT VS MULTI-AGENT<br>TRONG CHẨN ĐOÁN SỰ CỐ MẠNG (NETWORK RCA)</h1>
+  <div class="sub">Môn học: NT539.R11 · AI ứng dụng trong Mạng & Truyền thông</div>
+  <div style="font-size:12pt; color:#e2e8f0;">
+    <strong>Nhóm 15:</strong> Nguyễn Duy Quốc Bảo (23520119) · Huỳnh Vũ Khánh Hưng (24520592)
+  </div>
+</div>
+
+<div class="slide">
+  <div>
+    <div class="slide-header"><h2>1. Bài toán & Câu hỏi nghiên cứu</h2><span class="tag">Động lực</span></div>
+    <div class="slide-body">
+      <ul>
+        <li><strong>Thực trạng NetOps:</strong> Khi sự cố mạng xảy ra (đứt link, lệch MTU OSPF, lỗi eBGP, ACL chặn nhầm), kỹ sư phải chạy tuần tự nhiều lệnh CLI trên nhiều router để định vị nguyên nhân gốc (RCA).</li>
+        <li><strong>Câu hỏi khoa học cốt lõi (Đề tài D3):</strong> Cùng một LLM backbone, cùng môi trường lab và cùng 7 CLI tools, kiến trúc <strong>Multi-Agent phân vai</strong> có thực sự vượt trội hơn <strong>Single-Agent ReAct</strong>?</li>
+        <li><strong>Các chiều đánh đổi cần đo:</strong> Độ chính xác định vị thiết bị & lỗi gốc, tiêu thụ token, chi phí ($), độ trễ, và <em>các dạng lỗi đặc trưng</em> (coordination failure, infinite loop, context bloat).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="slide-footer"><span>NT539.R11 · Đề tài D3</span><span>2 / 12</span></div>
+</div>
+
+<div class="slide">
+  <div>
+    <div class="slide-header"><h2>2. Môi trường Lab: Containerlab + FRRouting</h2><span class="tag">Hạ tầng</span></div>
+    <div class="slide-body">
+      <div class="grid-2">
+        <div>
+          <ul>
+            <li><strong>6 Router FRR (<code>R1–R6</code>)</strong> trên 2 AS:
+              <ul>
+                <li>AS 65001 (Site A): <code>R1, R2, R3</code> (OSPF Area 0)</li>
+                <li>AS 65002 (Site B): <code>R4, R5, R6</code> (OSPF Area 0)</li>
+                <li>Liên vùng eBGP: <code>R2–R4</code> (chính, cost 10) & <code>R3–R5</code> (dự phòng, cost 100)</li>
+              </ul>
+            </li>
+            <li><strong>2 Host thực:</strong> <code>H1</code> (Alpine) & <code>H2</code> (Nginx HTTP:80).</li>
+            <li><strong>Health-check tự động:</strong> Xác minh ping + HTTP + đúng đường đi <code>traceroute</code> 5 chặng sau mỗi ca test.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>7 Công cụ CLI chỉ đọc (Read-only)</h3>
+          <ol style="font-size:11pt; margin:0; padding-left:18px;">
+            <li><code>tool_ping(src, dst)</code></li>
+            <li><code>tool_traceroute(src, dst)</code></li>
+            <li><code>tool_show_ip_route(node)</code></li>
+            <li><code>tool_show_ip_ospf_neighbor(node)</code></li>
+            <li><code>tool_show_ip_bgp_summary(node)</code></li>
+            <li><code>tool_show_running_config(node, section)</code></li>
+            <li><code>tool_check_interface_status(node, iface)</code></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>NT539.R11 · Đề tài D3</span><span>3 / 12</span></div>
+</div>
+
+<div class="slide">
+  <div>
+    <div class="slide-header"><h2>3. Bộ Benchmark 40 Kịch bản sự cố (Clean v2)</h2><span class="tag">Dữ liệu</span></div>
+    <div class="slide-body">
+      <table>
+        <tr><th>Nhóm sự cố</th><th>Số ca</th><th>Kịch bản gieo lỗi tự động (Ground Truth JSON)</th></tr>
+        <tr><td><code>Physical_Link</code></td><td>8</td><td>Interface link down, suy hao gói 60–70% bằng <code>tc netem loss</code></td></tr>
+        <tr><td><code>OSPF_Error</code></td><td>8</td><td>Thiếu network, passive-interface, lệch MTU (EXSTART), sai area, lệch timer, thiếu redistribute bgp</td></tr>
+        <tr><td><code>BGP_Error</code></td><td>8</td><td>Sai remote-as, neighbor shutdown, chặn TCP/179, thiếu network quảng bá, sai neighbor IP</td></tr>
+        <tr><td><code>ACL_Error</code></td><td>8</td><td><code>iptables FORWARD DROP</code> chặn ICMP, HTTP port 80, subnet hoặc host</td></tr>
+        <tr><td><code>Interface_IP_Error</code></td><td>8</td><td>Sai IP gateway/link, trùng IP (Duplicate IP), sai subnet mask, admin shutdown</td></tr>
+      </table>
+      <p style="margin-top:10px; font-size:11.5pt;"><strong>Khử rò rỉ đáp án:</strong> Toàn bộ 40 câu <code>symptom</code> chỉ mô tả triệu chứng đầu cuối từ H1→H2 (không lộ tên router lỗi hay giao thức).</p>
+    </div>
+  </div>
+  <div class="slide-footer"><span>NT539.R11 · Đề tài D3</span><span>4 / 12</span></div>
+</div>
+
+<div class="slide">
+  <div>
+    <div class="slide-header"><h2>4. Thiết kế 3 Kiến trúc So sánh</h2><span class="tag">Kiến trúc</span></div>
+    <div class="slide-body">
+      <div class="grid-2">
+        <div class="card">
+          <h3>Baseline: One-Shot & Single-Agent</h3>
+          <ul style="font-size:11.5pt;">
+            <li><strong>One-Shot Full Dump:</strong> Nạp toàn bộ dump của 6 router vào 1 prompt (0 tool).</li>
+            <li><strong>Single-Agent (ReAct):</strong> 1 agent tự gọi tuần tự 7 tool, cộng dồn toàn bộ output thô vào context.</li>
+          </ul>
+        </div>
+        <div class="card" style="border-left-color:#16a34a;">
+          <h3>Đề xuất: Multi-Agent (LangGraph)</h3>
+          <ul style="font-size:11.5pt;">
+            <li><strong>Planner:</strong> Khoanh vùng theo đường truyền, giao task điều tra.</li>
+            <li><strong>Investigator:</strong> Chạy CLI tool và <strong>nén output</strong> sạch trước khi trả Planner.</li>
+            <li><strong>Verifier:</strong> Kiểm chứng bằng chứng độc lập (tối đa 3 vòng).</li>
+          </ul>
+        </div>
+      </div>
+      <p style="margin-top:12px; font-size:11.5pt;"><strong>Công bằng thực nghiệm:</strong> Cả Single-Agent và Multi-Agent đều bị giới hạn cùng ngân sách tối đa <code>MAX_TOOL_CALLS = 12</code> trên cùng 2 model (<code>Gemini-3.5-Flash-Lite</code> & <code>GPT-OSS-120B</code>).</p>
+    </div>
+  </div>
+  <div class="slide-footer"><span>NT539.R11 · Đề tài D3</span><span>5 / 12</span></div>
+</div>
+
+<div class="slide">
+  <div>
+    <div class="slide-header"><h2>5. Hệ thống Chỉ số Đánh giá & Failure Modes</h2><span class="tag">Evaluation</span></div>
+    <div class="slide-body">
+      <ul>
+        <li><strong>Độ chính xác:</strong> <code>Top-1 Device (%)</code>, <code>Root Cause (%)</code>, <code>Strict Joint (%)</code>, và <code>Evidence-Backed (%)</code> (yêu cầu đúng thiết bị + đúng lỗi + đã thực sự kiểm tra thiết bị đó).</li>
+        <li><strong>Tài nguyên & Kiểm định:</strong> Tổng Token, Chi phí USD, Độ trễ (s), Số Tool Calls, và kiểm định cặp <strong>McNemar</strong> (Single vs Multi trên cùng 40 ca).</li>
+        <li><strong>Phân loại lỗi (chỉ trên ca thất bại):</strong> <code>Infinite_Loop</code>, <code>Coordination_Failure</code>, <code>Context_Bloat</code>, <code>Premature_Conclusion</code>, <code>Misdiagnosis_Reasoning</code>, <code>Tool_Or_Parse_Error</code>.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="slide-footer"><span>NT539.R11 · Đề tài D3</span><span>6 / 12</span></div>
+</div>
+
+<div class="slide">
+  <div>
+    <div class="slide-header"><h2>6. Kết quả: Độ chính xác Chẩn đoán</h2><span class="tag">Số liệu</span></div>
+    <div class="slide-body">
+      <img src="results/charts/1_accuracy_comparison.png" class="img-fit" alt="Accuracy">
+    </div>
+  </div>
+  <div class="slide-footer"><span>NT539.R11 · Đề tài D3</span><span>7 / 12</span></div>
+</div>
+
+<div class="slide">
+  <div>
+    <div class="slide-header"><h2>7. Độ chính xác theo 5 Nhóm sự cố</h2><span class="tag">Số liệu</span></div>
+    <div class="slide-body">
+      <img src="results/charts/2_accuracy_by_category.png" class="img-fit" alt="By Category">
+    </div>
+  </div>
+  <div class="slide-footer"><span>NT539.R11 · Đề tài D3</span><span>8 / 12</span></div>
+</div>
+
+<div class="slide">
+  <div>
+    <div class="slide-header"><h2>8. Đánh đổi Token, Độ trễ & Số Tool Calls</h2><span class="tag">Chi phí</span></div>
+    <div class="slide-body">
+      <img src="results/charts/3_tokens_and_latency.png" class="img-fit" alt="Tokens Latency">
+    </div>
+  </div>
+  <div class="slide-footer"><span>NT539.R11 · Đề tài D3</span><span>9 / 12</span></div>
+</div>
+
+<div class="slide">
+  <div>
+    <div class="slide-header"><h2>9. Phân tích Failure Modes đặc trưng</h2><span class="tag">Phân tích lỗi</span></div>
+    <div class="slide-body">
+      <img src="results/charts/5_failure_modes.png" class="img-fit" alt="Failure Modes">
+    </div>
+  </div>
+  <div class="slide-footer"><span>NT539.R11 · Đề tài D3</span><span>10 / 12</span></div>
+</div>
+
+<div class="slide">
+  <div>
+    <div class="slide-header"><h2>10. Thảo luận: Giới hạn & Bài học Phương pháp luận</h2><span class="tag">Phản biện</span></div>
+    <div class="slide-body">
+      <ul>
+        <li><strong>Năng lực model quyết định hiệu quả Multi-Agent:</strong> Model mạnh về tuân thủ vai trò (<code>Gemini-3.5-Flash-Lite</code>) tận dụng tốt cơ chế nén context của Investigator; ngược lại model yếu phối hợp dễ rơi vào vòng lặp Verifier.</li>
+        <li><strong>Bài học thiết kế benchmark:</strong> Phát hiện và khắc phục lỗi <em>Symptom Hint Leakage</em> (lộ gợi ý trong đề bài) và <em>Mutual OSPF↔BGP Route Feedback</em> giúp kết quả phản ánh đúng năng lực thực chất.</li>
+        <li><strong>Giới hạn:</strong> Lab 6 router chưa mô phỏng MPLS/VXLAN hay đa lỗi đồng thời không liên quan.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="slide-footer"><span>NT539.R11 · Đề tài D3</span><span>11 / 12</span></div>
+</div>
+
+<div class="slide title-slide">
+  <h1 style="font-size:24pt;">DEMO TRỰC TIẾP TRÊN CONTAINERLAB<br>& HỎI ĐÁP (Q&amp;A)</h1>
+  <div class="sub">Chạy giao diện Live Demo: <code>py -3 -m streamlit run app.py</code></div>
+  <div style="font-size:11.5pt; color:#93c5fd;">Cảm ơn Thầy/Cô và các bạn đã lắng nghe!</div>
+</div>
+
+</body>
+</html>

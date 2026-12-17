@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.env
+lab/clab-*/
+lab/.topology.clab.yml.bak
+results/bench.log
+results/bench.err
+*.log

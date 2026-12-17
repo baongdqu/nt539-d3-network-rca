@@ -1,0 +1,59 @@
+{
+  "lab_name": "nt539-d3-lab",
+  "hosts": {
+    "H1": {"ip": "10.1.1.10/24", "gateway": "10.1.1.1", "connected_to": "R1:eth1", "role": "Client Host"},
+    "H2": {"ip": "10.2.2.20/24", "gateway": "10.2.2.1", "connected_to": "R6:eth3", "role": "HTTP Server (port 80)"}
+  },
+  "routers": {
+    "R1": {
+      "as": 65001, "ospf_area": "0", "router_id": "1.1.1.1", "role": "Access Router (Site A)",
+      "interfaces": {
+        "eth1": {"ip": "10.1.1.1/24", "peer": "H1:eth1"},
+        "eth2": {"ip": "10.12.0.1/30", "peer": "R2:eth1", "ospf_cost": 10},
+        "eth3": {"ip": "10.13.0.1/30", "peer": "R3:eth1", "ospf_cost": 100}
+      }
+    },
+    "R2": {
+      "as": 65001, "ospf_area": "0", "router_id": "2.2.2.2", "role": "Border/Core Router Primary (Site A)",
+      "interfaces": {
+        "eth1": {"ip": "10.12.0.2/30", "peer": "R1:eth2", "ospf_cost": 10},
+        "eth2": {"ip": "10.23.0.1/30", "peer": "R3:eth2", "ospf_cost": 20},
+        "eth3": {"ip": "10.24.0.1/30", "peer": "R4:eth1", "protocol": "eBGP (peer AS 65002)"}
+      }
+    },
+    "R3": {
+      "as": 65001, "ospf_area": "0", "router_id": "3.3.3.3", "role": "Border/Core Router Backup (Site A)",
+      "interfaces": {
+        "eth1": {"ip": "10.13.0.2/30", "peer": "R1:eth3", "ospf_cost": 100},
+        "eth2": {"ip": "10.23.0.2/30", "peer": "R2:eth2", "ospf_cost": 20},
+        "eth3": {"ip": "10.35.0.1/30", "peer": "R5:eth1", "protocol": "eBGP (peer AS 65002)"}
+      }
+    },
+    "R4": {
+      "as": 65002, "ospf_area": "0", "router_id": "4.4.4.4", "role": "Border/Core Router Primary (Site B)",
+      "interfaces": {
+        "eth1": {"ip": "10.24.0.2/30", "peer": "R2:eth3", "protocol": "eBGP (peer AS 65001)"},
+        "eth2": {"ip": "10.45.0.1/30", "peer": "R5:eth2", "ospf_cost": 20},
+        "eth3": {"ip": "10.46.0.1/30", "peer": "R6:eth1", "ospf_cost": 10}
+      }
+    },
+    "R5": {
+      "as": 65002, "ospf_area": "0", "router_id": "5.5.5.5", "role": "Border/Core Router Backup (Site B)",
+      "interfaces": {
+        "eth1": {"ip": "10.35.0.2/30", "peer": "R3:eth3", "protocol": "eBGP (peer AS 65001)"},
+        "eth2": {"ip": "10.45.0.2/30", "peer": "R4:eth2", "ospf_cost": 20},
+        "eth3": {"ip": "10.56.0.1/30", "peer": "R6:eth2", "ospf_cost": 100}
+      }
+    },
+    "R6": {
+      "as": 65002, "ospf_area": "0", "router_id": "6.6.6.6", "role": "Access/Server Edge Router (Site B)",
+      "interfaces": {
+        "eth1": {"ip": "10.46.0.2/30", "peer": "R4:eth3", "ospf_cost": 10},
+        "eth2": {"ip": "10.56.0.2/30", "peer": "R5:eth3", "ospf_cost": 100},
+        "eth3": {"ip": "10.2.2.1/24", "peer": "H2:eth1"}
+      }
+    }
+  },
+  "primary_path": "H1 -> R1 -> R2 -> R4 -> R6 -> H2",
+  "backup_path": "H1 -> R1 -> R3 -> R5 -> R6 -> H2"
+}
