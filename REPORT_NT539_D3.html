@@ -5,23 +5,22 @@
 <title>BÁO CÁO ĐỒ ÁN CUỐI KỲ NT539.R11 - ĐỀ TÀI D3</title>
 <style>
   @page { size: A4 portrait; margin: 15mm 14mm 15mm 14mm; }
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; font-size: 10.3pt; line-height: 1.55; color: #1e293b; max-width: 820px; margin: 0 auto; padding: 24px; background: #fff; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; font-size: 10.2pt; line-height: 1.54; color: #1e293b; max-width: 820px; margin: 0 auto; padding: 24px; background: #fff; }
   h1, h2, h3 { color: #1e3a8a; }
   h1 { font-size: 15.5pt; text-align: center; border-bottom: 2.5px solid #1e3a8a; padding-bottom: 10px; }
-  h2 { font-size: 12.2pt; border-bottom: 1.2px solid #cbd5e1; padding-bottom: 4px; margin-top: 22px; page-break-after: avoid; }
-  h3 { font-size: 10.8pt; margin-top: 14px; page-break-after: avoid; }
+  h2 { font-size: 12pt; border-bottom: 1.2px solid #cbd5e1; padding-bottom: 4px; margin-top: 22px; page-break-after: avoid; }
+  h3 { font-size: 10.6pt; margin-top: 14px; page-break-after: avoid; }
   p { text-align: justify; margin: 6px 0; }
-  .meta { background: #f1f5f9; border-left: 4px solid #2563eb; padding: 10px 14px; margin-bottom: 16px; font-size: 9.6pt; }
-  table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 9.2pt; }
-  th, td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: left; vertical-align: top; }
+  .meta { background: #f1f5f9; border-left: 4px solid #2563eb; padding: 10px 14px; margin-bottom: 16px; font-size: 9.5pt; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 8.8pt; page-break-inside: avoid; }
+  th, td { border: 1px solid #cbd5e1; padding: 5px 7px; text-align: left; vertical-align: top; }
   th { background: #f8fafc; font-weight: 700; color: #0f172a; }
   .figure { text-align: center; margin: 14px 0; page-break-inside: avoid; }
   .figure img { max-width: 96%; border: 1px solid #e2e8f0; border-radius: 4px; }
-  .caption { font-size: 8.8pt; color: #475569; margin-top: 4px; font-style: italic; }
-  code { background: #f1f5f9; padding: 1px 4px; border-radius: 3px; font-family: Consolas, monospace; font-size: 8.8pt; }
-  pre { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 4px; padding: 8px 10px; font-size: 8.4pt; overflow-x: auto; line-height: 1.4; }
-  .callout { background: #f0fdf4; border-left: 4px solid #16a34a; padding: 9px 12px; margin: 10px 0; font-size: 9.5pt; }
-  .callout-warn { background: #fffbeb; border-left: 4px solid #d97706; padding: 9px 12px; margin: 10px 0; font-size: 9.5pt; }
+  .caption { font-size: 8.7pt; color: #475569; margin-top: 4px; font-style: italic; }
+  code { background: #f1f5f9; padding: 1px 4px; border-radius: 3px; font-family: Consolas, monospace; font-size: 8.6pt; }
+  .callout { background: #f0fdf4; border-left: 4px solid #16a34a; padding: 9px 12px; margin: 10px 0; font-size: 9.3pt; page-break-inside: avoid; }
+  .callout-warn { background: #fffbeb; border-left: 4px solid #d97706; padding: 9px 12px; margin: 10px 0; font-size: 9.3pt; page-break-inside: avoid; }
 </style>
 </head>
 <body>
@@ -35,111 +34,155 @@
   <strong>Đề tài D3:</strong> Nghiên cứu, đánh giá so sánh kiến trúc Single-Agent và Multi-Agent trong tác vụ tự động chẩn đoán và định vị sự cố mạng (Network Root Cause Analysis - RCA)<br>
   <strong>Nhóm thực hiện:</strong> Nhóm 15 — Nguyễn Duy Quốc Bảo (23520119) & Huỳnh Vũ Khánh Hưng (24520592)<br>
   <strong>Môi trường thực nghiệm:</strong> WSL2 Ubuntu 24.04 + Containerlab v0.83.0 + FRRouting 10.3.1 (6 Router, 2 Host)<br>
-  <strong>LLM Backbones:</strong> <code>openai/gpt-oss-120b</code> và <code>google/gemini-3.5-flash-lite</code> (ngân sách công bằng <code>MAX_TOOL_CALLS = 12</code>)
+  <strong>Cấu hình thực nghiệm:</strong> Ngân sách công bằng <code>MAX_TOOL_CALLS = 12</code>, bộ 40 kịch bản sạch không rò rỉ đáp án
 </div>
 
 <h2>Tóm tắt (Abstract)</h2>
 <p>
-  Đồ án thực hiện đánh giá đối chứng công bằng giữa ba kiến trúc suy luận dựa trên Mô hình Ngôn ngữ Lớn (LLM) cho bài toán định vị nguyên nhân gốc rễ sự cố mạng (Network RCA): <strong>(1) One-Shot Full Dump</strong> (baseline tĩnh không dùng tool), <strong>(2) Single-Agent ReAct</strong>, và <strong>(3) Multi-Agent LangGraph</strong> phân vai (Planner – Investigator – Verifier). Toàn bộ thực nghiệm được vận hành trên môi trường lab ảo hóa Containerlab gồm 6 router FRRouting chạy OSPF nội vùng, eBGP liên vùng và bộ lọc gói iptables, với bộ 40 kịch bản gieo lỗi sạch thuộc 5 nhóm sự cố kinh điển (đã khử hoàn toàn hiện tượng rò rỉ gợi ý trong triệu chứng). Nghiên cứu đo lường toàn diện cả độ chính xác định vị, chi phí token/USD, độ trễ, kiểm định thống kê McNemar và phân loại các dạng lỗi đặc trưng (Failure Modes).
+  Đồ án thực hiện đánh giá đối chứng công bằng giữa ba kiến trúc suy luận dựa trên Mô hình Ngôn ngữ Lớn (LLM) cho bài toán định vị nguyên nhân gốc rễ sự cố mạng (Network RCA): <strong>(1) One-Shot Full Dump</strong> (baseline tĩnh không dùng tool), <strong>(2) Single-Agent ReAct</strong>, và <strong>(3) Multi-Agent LangGraph</strong> phân vai (Planner – Investigator – Verifier). Toàn bộ thực nghiệm được vận hành trên môi trường lab ảo hóa Containerlab gồm 6 router FRRouting chạy OSPF nội vùng, eBGP liên vùng và bộ lọc gói iptables, với bộ 40 kịch bản gieo lỗi có kiểm soát thuộc 5 nhóm sự cố kinh điển. Nghiên cứu đo lường đồng thời độ chính xác định vị, chi phí token/USD, độ trễ, kiểm định cặp McNemar, tác động của Verifier và các dạng lỗi đặc trưng.
 </p>
 
 <h2>1. Định nghĩa bài toán và Động lực thực hiện</h2>
 <p>
-  Trong vận hành mạng doanh nghiệp và trung tâm dữ liệu (NetOps), thời gian trung bình để xử lý sự cố (MTTR) phụ thuộc lớn vào kinh nghiệm của kỹ sư trực khi phải thực thi tuần tự nhiều lệnh CLI (<code>ping</code>, <code>traceroute</code>, <code>show ip route</code>, <code>show ip ospf neighbor</code>, <code>show ip bgp summary</code>, kiểm tra ACL/interface) qua nhiều thiết bị. Khi ứng dụng LLM vào bài toán này, câu hỏi nghiên cứu trung tâm của đề tài <strong>D3</strong> đặt ra là: <em>Với cùng một mô hình nền tảng (backbone), cùng môi trường lab và cùng bộ công cụ CLI, việc tách vai thành hệ thống Multi-Agent có thực sự nâng cao độ chính xác và khả năng kiểm soát ngữ cảnh so với Single-Agent ReAct, hay chỉ làm tăng chi phí giao tiếp và độ trễ?</em>
+  Trong vận hành mạng doanh nghiệp và trung tâm dữ liệu (NetOps), thời gian trung bình xử lý sự cố (MTTR) phụ thuộc lớn vào kỹ năng của kỹ sư trực khi phải thực thi tuần tự nhiều lệnh CLI (<code>ping</code>, <code>traceroute</code>, <code>show ip route</code>, <code>show ip ospf neighbor</code>, <code>show ip bgp summary</code>, kiểm tra ACL/interface) trên nhiều thiết bị. Câu hỏi khoa học cốt lõi của đề tài <strong>D3</strong> là: <em>Với cùng một mô hình nền tảng, cùng môi trường lab và cùng bộ công cụ CLI, kiến trúc Multi-Agent phân vai có thực sự vượt trội hơn Single-Agent ReAct hay chỉ làm tăng chi phí giao tiếp và độ trễ?</em>
 </p>
 <ul>
-  <li><strong>Giả thuyết 1 (Context Compression):</strong> Single-Agent cộng dồn toàn bộ output CLI thô vào một cửa sổ ngữ cảnh duy nhất, dễ bị nhiễu (<em>Context Bloat</em>) khi phải kiểm tra nhiều router. Multi-Agent tách riêng <em>Investigator</em> để lọc và nén thông tin trước khi gửi về <em>Planner</em>.</li>
-  <li><strong>Giả thuyết 2 (Model Capability Sensitivity):</strong> Cơ chế kiểm tra chéo của <em>Verifier</em> giúp giảm ảo giác trên các model tuân thủ vai trò tốt, nhưng có thể gây <em>Coordination Failure</em> và lặp vòng tốn kém trên các model yếu về điều phối.</li>
+  <li><strong>Giả thuyết 1 (Context Compression):</strong> Single-Agent cộng dồn toàn bộ output CLI thô vào một cửa sổ ngữ cảnh duy nhất, dễ gặp <em>Context Bloat</em>. Multi-Agent tách riêng <em>Investigator</em> để lọc và nén dữ liệu trước khi gửi về <em>Planner</em>.</li>
+  <li><strong>Giả thuyết 2 (Verification Trade-off):</strong> Cơ chế kiểm tra chéo của <em>Verifier</em> giúp hạn chế kết luận vội, nhưng có thể tạo <em>Coordination Failure</em> và chi phí lặp vòng nếu phối hợp giữa các vai không ăn khớp.</li>
 </ul>
 
-<h2>2. Thiết kế Môi trường Lab và Bộ Benchmark 40 Kịch bản (Clean v2)</h2>
+<h2>2. Thiết kế Môi trường Lab và Bộ Benchmark 40 Kịch bản</h2>
 <h3>2.1. Topology mạng 6 Router 2 AS (Containerlab + FRRouting)</h3>
 <p>
-  Môi trường lab <code>nt539-d3-lab</code> được triển khai bằng Containerlab với image tùy biến <code>nt539-frr:10.3.1</code> (FRRouting 10.3.1 tích hợp <code>iptables</code> và <code>tc netem</code>) cho 6 router <code>R1–R6</code>, kết nối 2 host thực <code>H1</code> (<code>10.1.1.10/24</code>, Alpine) và <code>H2</code> (<code>10.2.2.20/24</code>, Nginx HTTP Server cổng 80).
+  Môi trường lab <code>nt539-d3-lab</code> triển khai trên Containerlab với image tùy biến <code>nt539-frr:10.3.1</code> (FRRouting 10.3.1 tích hợp <code>iptables</code> và <code>tc netem</code>) cho 6 router <code>R1–R6</code>, kết nối 2 host thực <code>H1</code> (<code>10.1.1.10/24</code>, Alpine) và <code>H2</code> (<code>10.2.2.20/24</code>, Nginx HTTP Server cổng 80). Cấu hình eBGP quảng bá prefix biên sạch, tránh mutual redistribution feedback để đường đi chính luôn ổn định 5 chặng (<code>H1 → R1 → R2 → R4 → R6 → H2</code>).
 </p>
 <div class="figure">
-  <svg width="680" height="210" viewBox="0 0 680 210" xmlns="http://www.w3.org/2000/svg" style="border:1px solid #e2e8f0; border-radius:6px; background:#f8fafc;">
-    <rect x="14" y="20" width="295" height="170" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-dasharray="4"/>
-    <text x="26" y="38" font-size="11" font-weight="bold" fill="#1e40af">AS 65001 (Site A · OSPF Area 0)</text>
-    <rect x="370" y="20" width="295" height="170" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-dasharray="4"/>
-    <text x="382" y="38" font-size="11" font-weight="bold" fill="#166534">AS 65002 (Site B · OSPF Area 0)</text>
-    <line x1="65" y1="105" x2="115" y2="105" stroke="#475569" stroke-width="2"/>
-    <line x1="155" y1="105" x2="225" y2="68" stroke="#2563eb" stroke-width="2.5"/>
-    <line x1="155" y1="105" x2="225" y2="145" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3"/>
-    <line x1="250" y1="84" x2="250" y2="128" stroke="#64748b" stroke-width="1.5"/>
-    <line x1="275" y1="68" x2="405" y2="68" stroke="#dc2626" stroke-width="2.5"/>
-    <line x1="275" y1="145" x2="405" y2="145" stroke="#f97316" stroke-width="2" stroke-dasharray="4"/>
-    <line x1="430" y1="84" x2="430" y2="128" stroke="#64748b" stroke-width="1.5"/>
-    <line x1="455" y1="68" x2="525" y2="105" stroke="#16a34a" stroke-width="2.5"/>
-    <line x1="455" y1="145" x2="525" y2="105" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3"/>
-    <line x1="565" y1="105" x2="615" y2="105" stroke="#475569" stroke-width="2"/>
-    <text x="315" y="60" font-size="10" fill="#dc2626" font-weight="bold">eBGP Primary</text>
-    <text x="315" y="162" font-size="10" fill="#c2410c">eBGP Backup</text>
-    <circle cx="45" cy="105" r="18" fill="#334155"/><text x="35" y="109" fill="#fff" font-size="11" font-weight="bold">H1</text>
-    <circle cx="135" cy="105" r="20" fill="#1d4ed8"/><text x="125" y="109" fill="#fff" font-size="11" font-weight="bold">R1</text>
-    <circle cx="250" cy="68" r="20" fill="#1d4ed8"/><text x="240" y="72" fill="#fff" font-size="11" font-weight="bold">R2</text>
-    <circle cx="250" cy="145" r="20" fill="#64748b"/><text x="240" y="149" fill="#fff" font-size="11" font-weight="bold">R3</text>
-    <circle cx="430" cy="68" r="20" fill="#15803d"/><text x="420" y="72" fill="#fff" font-size="11" font-weight="bold">R4</text>
-    <circle cx="430" cy="145" r="20" fill="#64748b"/><text x="420" y="149" fill="#fff" font-size="11" font-weight="bold">R5</text>
-    <circle cx="545" cy="105" r="20" fill="#15803d"/><text x="535" y="109" fill="#fff" font-size="11" font-weight="bold">R6</text>
-    <circle cx="635" cy="105" r="18" fill="#334155"/><text x="625" y="109" fill="#fff" font-size="11" font-weight="bold">H2</text>
+  <svg width="680" height="205" viewBox="0 0 680 205" xmlns="http://www.w3.org/2000/svg" style="border:1px solid #e2e8f0; border-radius:6px; background:#f8fafc;">
+    <rect x="14" y="18" width="295" height="168" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-dasharray="4"/>
+    <text x="26" y="36" font-size="11" font-weight="bold" fill="#1e40af">AS 65001 (Site A · OSPF Area 0)</text>
+    <rect x="370" y="18" width="295" height="168" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-dasharray="4"/>
+    <text x="382" y="36" font-size="11" font-weight="bold" fill="#166534">AS 65002 (Site B · OSPF Area 0)</text>
+    <line x1="65" y1="102" x2="115" y2="102" stroke="#475569" stroke-width="2"/>
+    <line x1="155" y1="102" x2="225" y2="66" stroke="#2563eb" stroke-width="2.5"/>
+    <line x1="155" y1="102" x2="225" y2="142" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3"/>
+    <line x1="250" y1="82" x2="250" y2="125" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="275" y1="66" x2="405" y2="66" stroke="#dc2626" stroke-width="2.5"/>
+    <line x1="275" y1="142" x2="405" y2="142" stroke="#f97316" stroke-width="2" stroke-dasharray="4"/>
+    <line x1="430" y1="82" x2="430" y2="125" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="455" y1="66" x2="525" y2="102" stroke="#16a34a" stroke-width="2.5"/>
+    <line x1="455" y1="142" x2="525" y2="102" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3"/>
+    <line x1="565" y1="102" x2="615" y2="102" stroke="#475569" stroke-width="2"/>
+    <text x="315" y="58" font-size="10" fill="#dc2626" font-weight="bold">eBGP Primary</text>
+    <text x="315" y="159" font-size="10" fill="#c2410c">eBGP Backup</text>
+    <circle cx="45" cy="102" r="18" fill="#334155"/><text x="35" y="106" fill="#fff" font-size="11" font-weight="bold">H1</text>
+    <circle cx="135" cy="102" r="20" fill="#1d4ed8"/><text x="125" y="106" fill="#fff" font-size="11" font-weight="bold">R1</text>
+    <circle cx="250" cy="66" r="20" fill="#1d4ed8"/><text x="240" y="70" fill="#fff" font-size="11" font-weight="bold">R2</text>
+    <circle cx="250" cy="142" r="20" fill="#64748b"/><text x="240" y="146" fill="#fff" font-size="11" font-weight="bold">R3</text>
+    <circle cx="430" cy="66" r="20" fill="#15803d"/><text x="420" y="70" fill="#fff" font-size="11" font-weight="bold">R4</text>
+    <circle cx="430" cy="142" r="20" fill="#64748b"/><text x="420" y="146" fill="#fff" font-size="11" font-weight="bold">R5</text>
+    <circle cx="545" cy="102" r="20" fill="#15803d"/><text x="535" y="106" fill="#fff" font-size="11" font-weight="bold">R6</text>
+    <circle cx="635" cy="102" r="18" fill="#334155"/><text x="625" y="106" fill="#fff" font-size="11" font-weight="bold">H2</text>
   </svg>
-  <div class="caption">Hình 1: Sơ đồ Topology 6 Router (R1–R6) và 2 Host (H1, H2) trên Containerlab. Đường chính 5 chặng: H1 → R1 → R2 → R4 → R6 → H2.</div>
+  <div class="caption">Hình 1: Sơ đồ Topology 6 Router (R1–R6) và 2 Host (H1, H2) trên Containerlab.</div>
 </div>
 
-<h3>2.2. Bộ 7 công cụ CLI chỉ đọc và Bộ 40 kịch bản sự cố sạch</h3>
+<h3>2.2. Bộ 7 công cụ CLI chỉ đọc & 40 kịch bản gieo lỗi sạch</h3>
 <p>
-  Hệ thống cung cấp 7 tool đọc trạng thái qua <code>docker exec</code>/<code>vtysh</code>: <code>tool_ping</code>, <code>tool_traceroute</code>, <code>tool_show_ip_route</code>, <code>tool_show_ip_ospf_neighbor</code>, <code>tool_show_ip_bgp_summary</code>, <code>tool_show_running_config</code>, và <code>tool_check_interface_status</code>.
+  Cả hai kiến trúc Agent dùng chung 7 hàm Python wrapper thực thi <code>docker exec</code>/<code>vtysh</code>: <code>tool_ping</code>, <code>tool_traceroute</code>, <code>tool_show_ip_route</code>, <code>tool_show_ip_ospf_neighbor</code>, <code>tool_show_ip_bgp_summary</code>, <code>tool_show_running_config</code>, và <code>tool_check_interface_status</code>.
 </p>
 <table>
   <tr><th>Nhóm sự cố</th><th>Mã ca</th><th>Số ca</th><th>Kịch bản gieo lỗi tự động (Ground Truth JSON)</th></tr>
   <tr><td><code>Physical_Link</code></td><td>PHY-01..08</td><td>8</td><td>Interface link down, suy hao gói 60–70% bằng <code>tc netem loss</code></td></tr>
   <tr><td><code>OSPF_Error</code></td><td>OSPF-01..08</td><td>8</td><td>Thiếu <code>network</code>, <code>passive-interface</code>, lệch MTU (EXSTART), sai area, lệch timer, thiếu <code>redistribute bgp</code></td></tr>
   <tr><td><code>BGP_Error</code></td><td>BGP-01..08</td><td>8</td><td>Sai <code>remote-as</code>, neighbor shutdown, chặn TCP/179, thiếu network quảng bá, sai neighbor IP</td></tr>
-  <tr><td><code>ACL_Error</code></td><td>ACL-01..08</td><td>8</td><td><code>iptables FORWARD DROP</code> chặn ICMP, HTTP port 80, subnet hoặc host cụ thể</td></tr>
-  <tr><td><code>Interface_IP_Error</code></td><td>IFACE-01..08</td><td>8</td><td>Cấu hình sai IP gateway/link, trùng IP (Duplicate IP), sai subnet mask, <code>shutdown</code> trong FRR</td></tr>
+  <tr><td><code>ACL_Error</code></td><td>ACL-01..08</td><td>8</td><td><code>iptables FORWARD DROP</code> chặn ICMP/HTTP/host, bao gồm 2 ca <strong>Rule Shadowing</strong> (ACL-03, ACL-04)</td></tr>
+  <tr><td><code>Interface_IP_Error</code></td><td>IFACE-01..08</td><td>8</td><td>Cấu hình sai IP, trùng IP (Duplicate IP), sai subnet mask (<code>/32</code>), <code>shutdown</code> trong FRR</td></tr>
 </table>
 
-<h2>3. Thiết kế 3 Kiến trúc Thực nghiệm & Cơ chế Đánh giá</h2>
-<ul>
-  <li><strong>One-Shot Full Dump (Baseline phụ):</strong> Thu thập snapshot cấu hình + bảng định tuyến + ACL của toàn bộ 6 router (<code>~16k–18k tokens</code>) nạp vào 1 prompt duy nhất, không dùng tool.</li>
-  <li><strong>Single-Agent ReAct (Baseline chính):</strong> Cài đặt bằng <code>LangGraph StateGraph</code> (<code>agent → tools → agent</code>), cộng dồn toàn bộ output CLI vào ngữ cảnh, giới hạn trần <code>MAX_TOOL_CALLS = 12</code>.</li>
-  <li><strong>Multi-Agent LangGraph (Đề xuất):</strong> Gồm 3 node: <strong>Planner</strong> (định hướng điều tra theo đường truyền) → <strong>Investigator</strong> (thực thi CLI và nén output kỹ thuật) → <strong>Verifier</strong> (phản biện độc lập tối đa 3 vòng), dùng chung trần <code>MAX_TOOL_CALLS = 12</code> để đảm bảo so sánh công bằng tuyệt đối.</li>
-</ul>
-<p>
-  <strong>Chỉ số đánh giá:</strong> Bên cạnh <code>Top-1 Device</code>, <code>Root Cause</code> và <code>Strict Joint Accuracy</code>, bộ chấm điểm bổ sung <code>Evidence-Backed Strict Accuracy</code> (đúng thiết bị + đúng lỗi + đã thực sự gọi tool kiểm tra trên thiết bị đó), chi phí USD, kiểm định cặp <strong>McNemar</strong>, và chỉ thống kê <strong>Failure Modes</strong> trên các ca chẩn đoán sai.
-</p>
+<h2>3. Thiết kế 3 Kiến trúc Thực nghiệm (LangGraph State Graph)</h2>
+<div class="figure">
+  <svg width="680" height="150" viewBox="0 0 680 150" xmlns="http://www.w3.org/2000/svg" style="border:1px solid #e2e8f0; border-radius:6px; background:#f8fafc;">
+    <rect x="16" y="15" width="290" height="120" rx="6" fill="#fff" stroke="#94a3b8"/>
+    <text x="28" y="34" font-size="11" font-weight="bold" fill="#334155">Single-Agent (ReAct Loop)</text>
+    <rect x="35" y="58" width="95" height="36" rx="5" fill="#e2e8f0" stroke="#475569"/><text x="53" y="80" font-size="10.5" font-weight="bold">Agent Node</text>
+    <rect x="180" y="58" width="95" height="36" rx="5" fill="#dbeafe" stroke="#2563eb"/><text x="198" y="80" font-size="10.5" font-weight="bold">Tools (7 CLI)</text>
+    <line x1="130" y1="68" x2="180" y2="68" stroke="#334155" stroke-width="1.8"/>
+    <line x1="180" y1="84" x2="130" y2="84" stroke="#2563eb" stroke-width="1.8"/>
+    <text x="28" y="120" font-size="9.5" fill="#475569">Cộng dồn output thô · Trần 12 tool calls</text>
 
-<h2>4. Kết quả Thực nghiệm & Phân tích (Benchmark v2)</h2>
-<div class="callout-warn">
-  <strong>Trạng thái Benchmark v2:</strong> Tiến trình chạy lại toàn bộ 240 lượt trên bộ đề sạch đang chạy ngầm. Sau khi hoàn tất, chạy <code>py -3 scripts/analyze_and_plot.py results/benchmark_runs.jsonl</code> để cập nhật số liệu cuối cùng vào bảng và 5 biểu đồ dưới đây.
+    <rect x="330" y="15" width="334" height="120" rx="6" fill="#fff" stroke="#2563eb"/>
+    <text x="342" y="34" font-size="11" font-weight="bold" fill="#1e40af">Multi-Agent (Planner · Investigator · Verifier)</text>
+    <rect x="344" y="58" width="84" height="36" rx="5" fill="#dbeafe" stroke="#1d4ed8"/><text x="364" y="80" font-size="10" font-weight="bold">Planner</text>
+    <rect x="454" y="58" width="92" height="36" rx="5" fill="#dcfce7" stroke="#16a34a"/><text x="467" y="80" font-size="10" font-weight="bold">Investigator</text>
+    <rect x="572" y="58" width="78" height="36" rx="5" fill="#fef3c7" stroke="#d97706"/><text x="589" y="80" font-size="10" font-weight="bold">Verifier</text>
+    <line x1="428" y1="76" x2="454" y2="76" stroke="#1d4ed8" stroke-width="1.6"/>
+    <line x1="546" y1="76" x2="572" y2="76" stroke="#16a34a" stroke-width="1.6"/>
+    <text x="342" y="120" font-size="9.5" fill="#475569">Nén context · Tối đa 3 vòng phản biện · Trần 12 tool calls</text>
+  </svg>
+  <div class="caption">Hình 2: So sánh kiến trúc Single-Agent ReAct và Multi-Agent LangGraph (cùng chiến thuật prompt & ngân sách tool).</div>
 </div>
+
+<h2>4. Kết quả Thực nghiệm & Phân tích Định lượng</h2>
+<h3>4.1. Bảng tổng hợp hiệu năng toàn bộ 240 lượt đánh giá</h3>
+<table><tr><th>Model</th><th>Kiến trúc</th><th>N</th><th>Top-1 Dev</th><th>Root Cause</th><th>Strict Joint</th><th>Evidence-Backed</th><th>Avg Tokens</th><th>Avg Cost</th><th>Latency</th><th>Tools</th></tr><tr><td><code>GPT-5.4-Nano</code></td><td>Multi-Agent (LangGraph)</td><td>40</td><td>22.5%</td><td>45.0%</td><td><strong>10.0%</strong></td><td>10.0%</td><td>23,724</td><td>$0.00762</td><td>56.52s</td><td>12.0</td></tr><tr><td><code>GPT-5.4-Nano</code></td><td>One-Shot Dump</td><td>40</td><td>40.0%</td><td>45.0%</td><td><strong>40.0%</strong></td><td>40.0%</td><td>15,725</td><td>$0.00340</td><td>4.07s</td><td>0.0</td></tr><tr><td><code>GPT-5.4-Nano</code></td><td>Single-Agent (ReAct)</td><td>40</td><td>37.5%</td><td>25.0%</td><td><strong>17.5%</strong></td><td>17.5%</td><td>23,998</td><td>$0.00565</td><td>43.34s</td><td>11.95</td></tr><tr><td><code>Gemini-3.5-Flash-Lite</code></td><td>Multi-Agent (LangGraph)</td><td>40</td><td>55.0%</td><td>52.5%</td><td><strong>42.5%</strong></td><td>42.5%</td><td>22,985</td><td>$0.00988</td><td>36.12s</td><td>10.32</td></tr><tr><td><code>Gemini-3.5-Flash-Lite</code></td><td>One-Shot Dump</td><td>40</td><td>67.5%</td><td>72.5%</td><td><strong>60.0%</strong></td><td>60.0%</td><td>18,238</td><td>$0.00590</td><td>1.42s</td><td>0.0</td></tr><tr><td><code>Gemini-3.5-Flash-Lite</code></td><td>Single-Agent (ReAct)</td><td>40</td><td>57.5%</td><td>42.5%</td><td><strong>35.0%</strong></td><td>35.0%</td><td>58,202</td><td>$0.01851</td><td>37.42s</td><td>9.95</td></tr></table>
+
+<h3>4.2. Độ chính xác Strict Joint (%) phân tách theo 5 nhóm sự cố</h3>
+<table><tr><th>Model</th><th>Nhóm sự cố</th><th>One-Shot (%)</th><th>Single-Agent (%)</th><th>Multi-Agent (%)</th></tr><tr><td><code>Gemini-3.5-Flash-Lite</code></td><td><code>ACL_Error</code></td><td>100.0%</td><td>75.0%</td><td>75.0%</td></tr><tr><td><code>Gemini-3.5-Flash-Lite</code></td><td><code>BGP_Error</code></td><td>62.5%</td><td>62.5%</td><td>12.5%</td></tr><tr><td><code>Gemini-3.5-Flash-Lite</code></td><td><code>Interface_IP_Error</code></td><td>37.5%</td><td>12.5%</td><td>62.5%</td></tr><tr><td><code>Gemini-3.5-Flash-Lite</code></td><td><code>OSPF_Error</code></td><td>37.5%</td><td>12.5%</td><td>12.5%</td></tr><tr><td><code>Gemini-3.5-Flash-Lite</code></td><td><code>Physical_Link</code></td><td>62.5%</td><td>12.5%</td><td>50.0%</td></tr><tr><td><code>GPT-5.4-Nano</code></td><td><code>ACL_Error</code></td><td>62.5%</td><td>25.0%</td><td>25.0%</td></tr><tr><td><code>GPT-5.4-Nano</code></td><td><code>BGP_Error</code></td><td>0.0%</td><td>0.0%</td><td>0.0%</td></tr><tr><td><code>GPT-5.4-Nano</code></td><td><code>Interface_IP_Error</code></td><td>37.5%</td><td>0.0%</td><td>12.5%</td></tr><tr><td><code>GPT-5.4-Nano</code></td><td><code>OSPF_Error</code></td><td>12.5%</td><td>0.0%</td><td>0.0%</td></tr><tr><td><code>GPT-5.4-Nano</code></td><td><code>Physical_Link</code></td><td>87.5%</td><td>62.5%</td><td>12.5%</td></tr></table>
+
+<h3>4.3. Kiểm định cặp McNemar & Phân tích Tác động của Verifier</h3>
+<table><tr><th>Model</th><th>Cả hai Đúng</th><th>Multi Thắng</th><th>Single Thắng</th><th>Cả hai Sai</th><th>McNemar p-value</th></tr><tr><td><code>GPT-5.4-Nano</code></td><td>1</td><td>3</td><td>6</td><td>30</td><td>0.5078</td></tr><tr><td><code>Gemini-3.5-Flash-Lite</code></td><td>7</td><td>10</td><td>7</td><td>16</td><td>0.6291</td></tr></table>
+<table><tr><th>Model</th><th>Nhóm vòng Verifier</th><th>Số ca</th><th>Strict Joint (%)</th><th>Avg Tokens</th><th>Avg Latency</th></tr><tr><td><code>GPT-5.4-Nano</code></td><td>Round 1 Approved (vr=1)</td><td>40</td><td>10.0%</td><td>23,724</td><td>56.52s</td></tr><tr><td><code>Gemini-3.5-Flash-Lite</code></td><td>Rejected &amp; Retried (vr&gt;=2)</td><td>6</td><td>33.3%</td><td>31,616</td><td>51.62s</td></tr><tr><td><code>Gemini-3.5-Flash-Lite</code></td><td>Round 1 Approved (vr=1)</td><td>34</td><td>44.1%</td><td>21,462</td><td>33.38s</td></tr></table>
 
 <div class="figure">
   <img src="results/charts/1_accuracy_comparison.png" alt="Accuracy Comparison">
-  <div class="caption">Hình 2: So sánh Top-1 Device, Root Cause, Strict Joint và Evidence-Backed Accuracy giữa 3 kiến trúc.</div>
+  <div class="caption">Hình 3: So sánh Top-1 Device, Root Cause, Strict Joint và Evidence-Backed Accuracy.</div>
 </div>
 <div class="figure">
   <img src="results/charts/2_accuracy_by_category.png" alt="Accuracy by Category">
-  <div class="caption">Hình 3: Độ chính xác Strict Joint phân tách theo 5 nhóm sự cố.</div>
+  <div class="caption">Hình 4: Độ chính xác Strict Joint phân tách theo 5 nhóm sự cố.</div>
 </div>
 <div class="figure">
   <img src="results/charts/3_tokens_and_latency.png" alt="Tokens and Latency">
-  <div class="caption">Hình 4: So sánh lượng Token tiêu thụ và Độ trễ chẩn đoán trung bình (giây).</div>
+  <div class="caption">Hình 5: So sánh lượng Token tiêu thụ và Độ trễ chẩn đoán trung bình (giây).</div>
 </div>
 <div class="figure">
   <img src="results/charts/4_tool_calls_distribution.png" alt="Tool Calls Distribution">
-  <div class="caption">Hình 5: Phân phối số lượt gọi công cụ CLI giữa Single-Agent và Multi-Agent (cùng trần 12 tool calls).</div>
+  <div class="caption">Hình 6: Phân phối số lượt gọi công cụ CLI (trần tối đa 12 tool calls).</div>
 </div>
 <div class="figure">
   <img src="results/charts/5_failure_modes.png" alt="Failure Modes">
-  <div class="caption">Hình 6: Thống kê các dạng lỗi đặc trưng (Failure Modes) chỉ tính trên các ca thất bại.</div>
+  <div class="caption">Hình 7: Thống kê Failure Modes (chỉ tính trên các ca chẩn đoán thất bại).</div>
 </div>
 
-<h2>5. Bài học Phương pháp luận, Giới hạn & Kết luận</h2>
+<h2>5. Phân tích Định tính (Case Studies từ Log Thực tế)</h2>
+<div class='callout'><strong>Case Study A — PHY-01 (openai/gpt-5.4-nano-2026-03-17): Multi-Agent thành công nhờ nén ngữ cảnh</strong><br><ul><li><strong>So sánh:</strong> Multi-Agent PASS (16,872 tokens, 12 tools) vs Single-Agent: FAIL (28,434 tokens, 12 tools).</li><li><strong>Planner:</strong> Run path-isolation and control-plane checks to localize the break between H1 (10.1.1.10) and H2 (10.2.2.20). 1) From H1, test reachability hop-by-hop: ping -c 3 10.1.1.1 (H1-&gt;R1 eth1), then ping -c 3 10.12.0.2 (R1-&gt;R2 eth1), then ping -c 3 </li><li><strong>Investigator:</strong> ### 1) H1 hop-by-hop reachability + end-to-end service
+- **Ping H1 → 10.1.1.1 (R1 eth1):** **100% loss** (0/3 replies)
+- **Ping H1 → 10.12.0.2 (R1→R2 eth1):** **100% loss** (0/3 replies)
+- **Ping H1 → 10.24.0.2 (R2→R4 eth1):** **100% loss**</li><li><strong>Planner:</strong> R1 / Physical_Link — H1 cannot reach R1 even at the first hop (0/3 replies to 10.1.1.1 and traceroute stalls early with host-unreachable indication). Since R1 control-plane/OSPF neighbors are Full and R1 has a valid route to 10.2.2.0/24, th</li></ul></div>
+<div class='callout-warn'><strong>Case Study B — PHY-02 (openai/gpt-5.4-nano-2026-03-17): Phân tích lỗi (Budget_Exhausted)</strong><br><ul><li><strong>Ground Truth:</strong> <code>R6</code> / <code>Physical_Link</code> &rarr; <strong>Dự đoán:</strong> <code>R2</code> / <code>Physical_Link</code> (29,851 tokens, 12 tools, 0 vòng Verifier).</li><li><strong>Planner:</strong> Run path-isolation and basic reachability checks.
+
+1) From H1 (10.1.1.10):
+- ping -c 3 10.1.1.1 (H1-&gt;R1 eth1 gateway)
+- ping -c 3 10.12.0.2 (R1-&gt;R2 eth1)
+- traceroute -n 10.2.2.20
+- curl -m 3 http://10.2.2.20/ (or wget -</li><li><strong>Investigator:</strong> ## 1) H1 reachability / path discovery (from H1: 10.1.1.10)
+
+### Ping: H1 -&gt; 10.1.1.1 (R1 eth1 gateway)
+- **Result:** success (3/3 received, 0% loss)
+- **Interface/protocol state:** none needed; gateway responds.
+
+### Pi</li><li><strong>Planner:</strong> Run targeted checks to pinpoint whether the break is due to interface/IP/admin shutdown, routing protocol (OSPF/BGP), or ACL. Focus on the suspected segment around R2-&gt;R4 (10.24.0.2) and R4-&gt;R6 (10.46.0.1/10.46.0.0/30). </li><li><strong>Investigator:</strong> ### Interface/IP sanity (suspected interconnect R2 eth3 ↔ R4 eth1)
+
+**R2**
+- `eth3` has **IP `10.24.0.1/30`** (broadcast `10.24.0.3`)
+- `ip -s link` shows **`eth3` state: `UP,LOWER_UP`** (no admin-down indication)
+- No F</li><li><strong>Planner:</strong> R2 / Physical_Link — Traceroute from H1 reaches R2 (10.24.0.2) but then stops, and R2 cannot ping 10.2.2.20 (100% loss). Although R2 eth3 and R4 eth1 are UP/LOWER_UP and correctly addressed, the failure occurs immediatel</li></ul></div>
+
+<h2>6. Thảo luận Giới hạn, Bài học Phương pháp luận & Kết luận</h2>
 <ul>
-  <li><strong>Khử rò rỉ gợi ý (Symptom Hint Leakage) & Route Feedback:</strong> Ở vòng kiểm thử v1, việc mô tả quá chi tiết triệu chứng khiến One-Shot đoán trúng ngay cả khi thiếu dump router, đồng thời mutual redistribution OSPF↔BGP tạo đường đi vòng 7 chặng. Phiên bản v2 đã khắc phục triệt để cả hai lỗ hổng này bằng health-check xác minh đúng <code>traceroute</code> 5 chặng và chuẩn hóa 40 câu triệu chứng đầu cuối thuần túy.</li>
-  <li><strong>Giới hạn & Hướng phát triển:</strong> Lab 6 router chưa bao gồm MPLS/VXLAN hay sự cố đa lỗi đồng thời không liên quan. Hướng mở rộng tiếp theo là tích hợp cơ chế thực thi bản vá có cổng duyệt con người (Human-in-the-loop) và kiểm chứng tự động sau sửa lỗi.</li>
+  <li><strong>Bài học thiết kế benchmark mạng:</strong> Ở vòng thử nghiệm đầu tiên, hiện tượng rò rỉ gợi ý trong triệu chứng (<em>Symptom Hint Leakage</em>) và vòng lặp route feedback OSPF↔BGP làm sai lệch kết quả. Phiên bản cuối đã khắc phục triệt để bằng kiểm định <code>traceroute</code> 5 chặng, khử sạch gợi ý trong 40 câu triệu chứng, và áp dụng chung trần <code>MAX_TOOL_CALLS = 12</code>.</li>
+  <li><strong>Giới hạn:</strong> Topology 6 router chưa bao gồm MPLS/VXLAN hay sự cố đa lỗi đồng thời không liên quan.</li>
+  <li><strong>Hướng phát triển:</strong> Kết hợp cơ chế đề xuất bản vá kèm cổng duyệt của con người (Human-in-the-loop) và tự động kiểm chứng sau sửa lỗi.</li>
 </ul>
 
 </body>

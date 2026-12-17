@@ -17,6 +17,7 @@ SYSTEM_LABELS = {
     "multi_agent": "Multi-Agent (LangGraph)",
 }
 MODEL_LABELS = {
+    "openai/gpt-5.4-nano-2026-03-17": "GPT-5.4-Nano",
     "openai/gpt-oss-120b": "GPT-OSS-120B",
     "google/gemini-3.5-flash-lite": "Gemini-3.5-Flash-Lite",
 }
@@ -210,6 +211,24 @@ def write_summary(df: pd.DataFrame) -> None:
             mcn_df.to_json(orient="records", indent=2, force_ascii=False), encoding="utf-8"
         )
 
+    # Verifier Impact Analysis (Multi-Agent)
+    ma_df = df[df["system"] == "multi_agent"].copy()
+    if not ma_df.empty:
+        ma_df["vr_bucket"] = ma_df["verifier_rounds"].apply(
+            lambda v: "Round 1 Approved (vr=1)" if v <= 1 else "Rejected & Retried (vr>=2)"
+        )
+        ver_df = ma_df.groupby(["model_label", "vr_bucket"], as_index=False).agg(
+            n=("case_id", "count"),
+            strict_joint_pct=("strict_joint", lambda s: round(s.mean() * 100, 1)),
+            avg_tokens=("total_tokens", lambda s: round(s.mean(), 0)),
+            avg_latency_s=("latency_s", lambda s: round(s.mean(), 2)),
+        )
+        (RESULTS_DIR / "verifier_impact.json").write_text(
+            ver_df.to_json(orient="records", indent=2, force_ascii=False), encoding="utf-8"
+        )
+    else:
+        ver_df = pd.DataFrame()
+
     md = [
         "# Benchmark Summary (NT539.R11 - D3 Clean v2)\n",
         "## 1. Overall Metrics\n",
@@ -218,6 +237,8 @@ def write_summary(df: pd.DataFrame) -> None:
         cat_tbl.to_markdown(index=False),
         "\n## 3. Paired McNemar Comparison (Single-Agent vs Multi-Agent)\n",
         mcn_df.to_markdown(index=False) if not mcn_df.empty else "N/A",
+        "\n## 4. Verifier Impact Analysis (Multi-Agent)\n",
+        ver_df.to_markdown(index=False) if not ver_df.empty else "N/A",
         "\n",
     ]
     (RESULTS_DIR / "summary_tables.md").write_text("\n".join(md), encoding="utf-8")
@@ -225,6 +246,9 @@ def write_summary(df: pd.DataFrame) -> None:
     if not mcn_df.empty:
         print("\n=== McNemar Paired Test ===")
         print(mcn_df.to_string(index=False))
+    if not ver_df.empty:
+        print("\n=== Verifier Impact ===")
+        print(ver_df.to_string(index=False))
 
 
 def main() -> None:

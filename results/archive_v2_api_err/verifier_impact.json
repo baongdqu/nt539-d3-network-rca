@@ -1,0 +1,34 @@
+[
+  {
+    "model_label":"GPT-OSS-120B",
+    "vr_bucket":"Rejected & Retried (vr>=2)",
+    "n":2,
+    "strict_joint_pct":0.0,
+    "avg_tokens":35740.0,
+    "avg_latency_s":53.76
+  },
+  {
+    "model_label":"GPT-OSS-120B",
+    "vr_bucket":"Round 1 Approved (vr=1)",
+    "n":38,
+    "strict_joint_pct":5.3,
+    "avg_tokens":38902.0,
+    "avg_latency_s":60.57
+  },
+  {
+    "model_label":"Gemini-3.5-Flash-Lite",
+    "vr_bucket":"Rejected & Retried (vr>=2)",
+    "n":7,
+    "strict_joint_pct":14.3,
+    "avg_tokens":31263.0,
+    "avg_latency_s":38.28
+  },
+  {
+    "model_label":"Gemini-3.5-Flash-Lite",
+    "vr_bucket":"Round 1 Approved (vr=1)",
+    "n":33,
+    "strict_joint_pct":48.5,
+    "avg_tokens":15873.0,
+    "avg_latency_s":26.53
+  }
+]

@@ -1,3 +1,5 @@
+import json
+import re
 from src.config import MODEL_PRICING_PER_1M
 from src.schemas import AgentRunResult
 
@@ -21,10 +23,10 @@ def normalize_device(dev: str) -> str:
     if not isinstance(dev, str):
         return ""
     d = dev.strip().upper()
-    for r in ["R1", "R2", "R3", "R4", "R5", "R6"]:
-        if r in d:
-            return r
-    return d
+    matches = set(re.findall(r"\bR[1-6]\b", d))
+    if len(matches) == 1:
+        return next(iter(matches))
+    return ""
 
 
 def normalize_category(cat: str) -> str:
@@ -37,6 +39,16 @@ def normalize_category(cat: str) -> str:
 def compute_cost_usd(model: str, prompt_tokens: int, completion_tokens: int) -> float:
     in_price, out_price = MODEL_PRICING_PER_1M.get(model, (0.0, 0.0))
     return round((prompt_tokens * in_price + completion_tokens * out_price) / 1_000_000.0, 6)
+
+
+def _has_repeated_tool_calls(tool_trace: list[dict]) -> bool:
+    seen: dict[str, int] = {}
+    for t in tool_trace:
+        sig = f"{t.get('tool')}:{json.dumps(t.get('args') or {}, sort_keys=True)}"
+        seen[sig] = seen.get(sig, 0) + 1
+        if seen[sig] >= 2:
+            return True
+    return False
 
 
 def evaluate_run(res: AgentRunResult) -> AgentRunResult:
@@ -60,10 +72,13 @@ def evaluate_run(res: AgentRunResult) -> AgentRunResult:
     # Failure Modes are recorded ONLY when the diagnosis failed (strict_joint_correct == False)
     modes = []
     if not res.strict_joint_correct:
+        has_loop = _has_repeated_tool_calls(res.tool_trace) or (res.system == "multi_agent" and res.verifier_rounds >= 3)
         if res.error or not res.prediction:
             modes.append("Tool_Or_Parse_Error")
-        elif res.hit_cutoff:
+        elif res.hit_cutoff and has_loop:
             modes.append("Infinite_Loop")
+        elif res.hit_cutoff:
+            modes.append("Budget_Exhausted")
         elif res.system != "oneshot" and res.tool_calls_count <= 2:
             modes.append("Premature_Conclusion")
         elif res.system == "multi_agent" and (res.verifier_rounds >= 3 or res.gt_device not in checked_devices):

@@ -19,12 +19,13 @@ KAGGLE_PROXY_BASE_URL = os.getenv("OPENAI_BASE_URL", "http://127.0.0.1:8789/v1")
 KAGGLE_PROXY_API_KEY = os.getenv("OPENAI_API_KEY", "local-auto-refresh")
 
 MODELS = [
-    "openai/gpt-oss-120b",
+    "openai/gpt-5.4-nano-2026-03-17",
     "google/gemini-3.5-flash-lite",
 ]
 
 # Pricing per 1M tokens (input, output) in USD
 MODEL_PRICING_PER_1M = {
+    "openai/gpt-5.4-nano-2026-03-17": (0.20, 1.25),
     "openai/gpt-oss-120b": (0.09, 0.36),
     "google/gemini-3.5-flash-lite": (0.30, 2.50),
 }

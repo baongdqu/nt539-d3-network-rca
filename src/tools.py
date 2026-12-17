@@ -56,13 +56,16 @@ def tool_show_running_config(node: str, section: str = "all") -> str:
     if node not in VALID_ROUTERS:
         return f"Invalid router '{node}'. Valid routers: {VALID_ROUTERS}"
     sec = section.strip().lower()
-    if sec == "acl":
+    if sec in ("acl", "iptables", "firewall"):
         rc, out = docker_exec(node, ["iptables", "-L", "-n", "-v", "--line-numbers"])
         return f"[iptables on {node} | rc={rc}]\n{_truncate(out)}"
-    rc, out = vtysh_exec(node, "show running-config")
     if sec == "all":
-        _, out_ipt = docker_exec(node, ["iptables", "-L", "-n", "-v", "--line-numbers"])
-        return f"[running-config + iptables on {node}]\n{_truncate(out, 2500)}\n\n[iptables]\n{_truncate(out_ipt, 1000)}"
+        rc, out = docker_exec(
+            node,
+            ["sh", "-c", 'echo "[running-config]"; vtysh -c "show running-config"; echo ""; echo "[iptables]"; iptables -L -n -v --line-numbers'],
+        )
+        return f"[running-config + iptables on {node} | rc={rc}]\n{_truncate(out, 3600)}"
+    rc, out = vtysh_exec(node, "show running-config")
     if sec in ("ospf", "bgp", "interface"):
         lines = out.splitlines()
         filtered = []
@@ -85,16 +88,12 @@ def tool_check_interface_status(node: str, iface: str = "all") -> str:
         return f"Invalid node '{node}'. Valid: {VALID_NODES}"
     if iface != "all" and not re.match(r"^(eth\d+|lo)$", iface.strip()):
         return f"Invalid interface '{iface}'. Example: 'eth1', 'eth2', 'all'."
-    cmd = ["ip", "-s", "link", "show"] if iface == "all" else ["ip", "-s", "link", "show", "dev", iface.strip()]
-    _, out_link = docker_exec(node, cmd)
-    _, out_addr = docker_exec(node, ["ip", "-o", "addr", "show"])
-    _, out_tc = docker_exec(node, ["tc", "qdisc", "show"])
-    return (
-        f"[interface status on {node} ({iface})]\n"
-        f"-- ip -o addr --\n{_truncate(out_addr, 1000)}\n"
-        f"-- ip -s link --\n{_truncate(out_link, 1600)}\n"
-        f"-- tc qdisc --\n{_truncate(out_tc, 600)}"
+    link_cmd = "ip -s link show" if iface == "all" else f"ip -s link show dev {iface.strip()}"
+    rc, out = docker_exec(
+        node,
+        ["sh", "-c", f'echo "-- ip -o addr --"; ip -o addr show; echo "-- ip -s link --"; {link_cmd}; echo "-- tc qdisc --"; tc qdisc show'],
     )
+    return f"[interface status on {node} ({iface}) | rc={rc}]\n{_truncate(out, 3400)}"
 
 
 TOOL_MAP: Dict[str, Callable[..., str]] = {

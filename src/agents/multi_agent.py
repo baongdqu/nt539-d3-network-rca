@@ -9,28 +9,45 @@ from src.schemas import AgentRunResult
 from src.tools import OPENAI_TOOLS, TOOL_MAP
 
 PLANNER_PROMPT = """You are the **Planner** (Lead NetOps Architect) in a 3-agent RCA team (Planner, Investigator, Verifier).
-Your job:
-1. Analyze the incident symptom, topology, and any Investigator findings so far (and Verifier feedback if rejected).
-2. Use binary-search / path-isolation logic along the active path (H1->R1->R2->R4->R6->H2, or backup R1->R3->R5->R6 if primary is in maintenance).
-   Note: If the symptom says a link is in "scheduled maintenance", do NOT blame that maintenance link.
-3. Decide NEXT action in strict JSON:
-   - If you need more CLI evidence, output:
-     {"action": "INVESTIGATE", "task": "Specific instructions for Investigator: which nodes/tools to run and what to check."}
-   - If you have enough verified evidence to pinpoint the exact faulty router (R1-R6) and category, output:
-     {
-       "action": "FINALIZE",
-       "diagnosis": {
-         "faulty_device": "R1|R2|R3|R4|R5|R6",
-         "fault_category": "Physical_Link|OSPF_Error|BGP_Error|ACL_Error|Interface_IP_Error",
-         "fault_subcategory": "short_name",
-         "root_cause_explanation": "concise technical explanation",
-         "evidence_commands": ["cmd1", "cmd2"],
-         "recommended_fix": "concise fix"
-       }
-     }"""
+Troubleshooting Strategy:
+1. Use binary-search / path-isolation along the active path (H1->R1->R2->R4->R6->H2, or backup R1->R3->R5->R6 if primary is in maintenance).
+2. If the symptom mentions a link is in "scheduled maintenance", do NOT blame that maintenance link—find the OTHER fault breaking connectivity.
+3. If routing tables and OSPF/BGP look healthy, instruct Investigator to check iptables ACLs using tool_show_running_config(node, section="acl").
+4. Distinguish root cause from protocol symptoms: if a router interface has a wrong IP, duplicate IP, or admin shutdown causing BGP/OSPF to drop, classify it as Interface_IP_Error (not BGP_Error/OSPF_Error).
+5. Interface DOWN disambiguation: if an interface is DOWN in `ip link` AND `shutdown` appears in FRR `show running-config`, classify as `Interface_IP_Error` (Admin_Shutdown). If an interface is DOWN in `ip link` WITHOUT `shutdown` in `running-config` (or has `tc netem` packet loss), classify as `Physical_Link`.
+
+Valid fault_category values (EXACT): Physical_Link, OSPF_Error, BGP_Error, ACL_Error, Interface_IP_Error.
+
+Decide NEXT action in strict JSON:
+- If you need more CLI evidence:
+  {"action": "INVESTIGATE", "task": "Specific instructions for Investigator: which nodes/tools to run and what to check."}
+- If you have enough verified evidence to pinpoint the exact faulty router (R1-R6) and category:
+  {
+    "action": "FINALIZE",
+    "diagnosis": {
+      "faulty_device": "R1|R2|R3|R4|R5|R6",
+      "fault_category": "Physical_Link|OSPF_Error|BGP_Error|ACL_Error|Interface_IP_Error",
+      "fault_subcategory": "short_name",
+      "root_cause_explanation": "concise technical explanation",
+      "evidence_commands": ["cmd1", "cmd2"],
+      "recommended_fix": "concise fix"
+    }
+  }"""
+
+FINAL_SYNTH_PROMPT = """You are a Network RCA synthesizer. Tools are DISABLED.
+Based ONLY on the collected Investigator findings, output a single valid JSON object with EXACT keys:
+{
+  "faulty_device": "R1|R2|R3|R4|R5|R6",
+  "fault_category": "Physical_Link|OSPF_Error|BGP_Error|ACL_Error|Interface_IP_Error",
+  "fault_subcategory": "short_name",
+  "root_cause_explanation": "concise technical explanation",
+  "evidence_commands": ["cmd1"],
+  "recommended_fix": "concise fix"
+}
+Use ONLY one of those 5 exact fault_category strings."""
 
 INVESTIGATOR_PROMPT = """You are the **Investigator** (CLI Execution Specialist).
-Execute the Planner's requested checks using your 7 read-only CLI tools (max 3-4 tool calls per round).
+Execute the Planner's requested checks using ONLY the 7 declared read-only CLI tools (max 3-4 tool calls per round).
 After running the tools, summarize ONLY the key technical facts, exact interface states, protocol states, ACL rules, or anomalies observed—strip out noise/boilerplate so the Planner's context stays clean and concise."""
 
 VERIFIER_PROMPT = """You are the **Verifier** (Independent Auditor).
@@ -38,7 +55,7 @@ Review the Planner's proposed diagnosis against the collected Investigator evide
 Check:
 1. Does the CLI evidence actually prove the named router (R1-R6) has the stated fault?
 2. Did the Planner accidentally blame a link that the symptom explicitly said is in "scheduled maintenance"?
-3. Is the fault_category one of: Physical_Link, OSPF_Error, BGP_Error, ACL_Error, Interface_IP_Error?
+3. Is fault_category one of the 5 EXACT values: Physical_Link, OSPF_Error, BGP_Error, ACL_Error, Interface_IP_Error? (Remember: wrong IP / duplicate IP / FRR admin shutdown is Interface_IP_Error, not BGP_Error).
 
 Respond ONLY in strict JSON:
 {"verdict": "APPROVED", "reason": "brief confirmation"}
@@ -92,8 +109,13 @@ def run_multi_agent(case: FaultCase, model_name: str) -> AgentRunResult:
             parsed = parse_json_object(content)
             dlog = list(state["dialogue_log"])
 
-            if parsed.get("action") == "FINALIZE" and isinstance(parsed.get("diagnosis"), dict):
-                diag = parsed["diagnosis"]
+            diag = parsed.get("diagnosis")
+            if (
+                parsed.get("action") == "FINALIZE"
+                and isinstance(diag, dict)
+                and diag.get("faulty_device")
+                and diag.get("fault_category")
+            ):
                 dlog.append({"role": "Planner", "turn": state["planner_turns"] + 1, "action": "FINALIZE", "content": diag})
                 return {
                     "proposed_diagnosis": diag,
@@ -105,14 +127,15 @@ def run_multi_agent(case: FaultCase, model_name: str) -> AgentRunResult:
                     "dialogue_log": dlog,
                 }
 
-            # Check if budget or planner turns exhausted -> force synthesis instead of hardcoded R1
             if budget_left <= 0 or state["planner_turns"] + 1 >= MULTI_AGENT_MAX_PLANNER_TURNS:
                 synth_prompt = (
                     f"Incident Symptom: {state['symptom']}\n\nCollected Findings:\n{findings_txt}\n\n"
-                    "Tool/turn budget exhausted. Output ONLY valid JSON diagnosis with keys 'faulty_device', 'fault_category', "
-                    "'fault_subcategory', 'root_cause_explanation', 'evidence_commands', 'recommended_fix'."
+                    "Tool/turn budget exhausted. Output ONLY valid JSON diagnosis now."
                 )
-                sc, _, spt, sct, stt = chat_completion(model_name, [{"role": "user", "content": synth_prompt}])
+                sc, _, spt, sct, stt = chat_completion(
+                    model_name,
+                    [{"role": "system", "content": FINAL_SYNTH_PROMPT}, {"role": "user", "content": synth_prompt}],
+                )
                 diag = parse_diagnosis_json(sc)
                 dlog.append({"role": "Planner", "turn": state["planner_turns"] + 1, "action": "FORCE_FINAL", "content": diag or sc[:300]})
                 return {
@@ -237,6 +260,8 @@ def run_multi_agent(case: FaultCase, model_name: str) -> AgentRunResult:
             }
 
         def route_after_planner(state: MultiAgentState) -> str:
+            if state["hit_cutoff"]:
+                return END
             return "investigator" if state["next_task"] else "verifier"
 
         def route_after_verifier(state: MultiAgentState) -> str:
@@ -249,7 +274,7 @@ def run_multi_agent(case: FaultCase, model_name: str) -> AgentRunResult:
         graph.add_node("investigator", investigator_node)
         graph.add_node("verifier", verifier_node)
         graph.add_edge(START, "planner")
-        graph.add_conditional_edges("planner", route_after_planner, {"investigator": "investigator", "verifier": "verifier"})
+        graph.add_conditional_edges("planner", route_after_planner, {"investigator": "investigator", "verifier": "verifier", END: END})
         graph.add_edge("investigator", "planner")
         graph.add_conditional_edges("verifier", route_after_verifier, {END: END, "planner": "planner"})
         app = graph.compile()

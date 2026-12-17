@@ -47,7 +47,7 @@
       </ul>
     </div>
   </div>
-  <div class="slide-footer"><span>NT539.R11 · Đề tài D3</span><span>2 / 12</span></div>
+  <div class="slide-footer"><span>NT539.R11 · Đề tài D3</span><span>2 / 13</span></div>
 </div>
 
 <div class="slide">
@@ -83,7 +83,7 @@
       </div>
     </div>
   </div>
-  <div class="slide-footer"><span>NT539.R11 · Đề tài D3</span><span>3 / 12</span></div>
+  <div class="slide-footer"><span>NT539.R11 · Đề tài D3</span><span>3 / 13</span></div>
 </div>
 
 <div class="slide">
@@ -95,13 +95,13 @@
         <tr><td><code>Physical_Link</code></td><td>8</td><td>Interface link down, suy hao gói 60–70% bằng <code>tc netem loss</code></td></tr>
         <tr><td><code>OSPF_Error</code></td><td>8</td><td>Thiếu network, passive-interface, lệch MTU (EXSTART), sai area, lệch timer, thiếu redistribute bgp</td></tr>
         <tr><td><code>BGP_Error</code></td><td>8</td><td>Sai remote-as, neighbor shutdown, chặn TCP/179, thiếu network quảng bá, sai neighbor IP</td></tr>
-        <tr><td><code>ACL_Error</code></td><td>8</td><td><code>iptables FORWARD DROP</code> chặn ICMP, HTTP port 80, subnet hoặc host</td></tr>
-        <tr><td><code>Interface_IP_Error</code></td><td>8</td><td>Sai IP gateway/link, trùng IP (Duplicate IP), sai subnet mask, admin shutdown</td></tr>
+        <tr><td><code>ACL_Error</code></td><td>8</td><td><code>iptables FORWARD DROP</code> chặn ICMP/HTTP/host, gồm 2 ca <strong>Rule Shadowing</strong></td></tr>
+        <tr><td><code>Interface_IP_Error</code></td><td>8</td><td>Sai IP gateway/link, trùng IP (Duplicate IP), sai subnet mask (<code>/32</code>), admin shutdown</td></tr>
       </table>
       <p style="margin-top:10px; font-size:11.5pt;"><strong>Khử rò rỉ đáp án:</strong> Toàn bộ 40 câu <code>symptom</code> chỉ mô tả triệu chứng đầu cuối từ H1→H2 (không lộ tên router lỗi hay giao thức).</p>
     </div>
   </div>
-  <div class="slide-footer"><span>NT539.R11 · Đề tài D3</span><span>4 / 12</span></div>
+  <div class="slide-footer"><span>NT539.R11 · Đề tài D3</span><span>4 / 13</span></div>
 </div>
 
 <div class="slide">
@@ -125,10 +125,10 @@
           </ul>
         </div>
       </div>
-      <p style="margin-top:12px; font-size:11.5pt;"><strong>Công bằng thực nghiệm:</strong> Cả Single-Agent và Multi-Agent đều bị giới hạn cùng ngân sách tối đa <code>MAX_TOOL_CALLS = 12</code> trên cùng 2 model (<code>Gemini-3.5-Flash-Lite</code> & <code>GPT-OSS-120B</code>).</p>
+      <p style="margin-top:12px; font-size:11.5pt;"><strong>Công bằng thực nghiệm:</strong> Cả Single-Agent và Multi-Agent đều bị giới hạn cùng ngân sách tối đa <code>MAX_TOOL_CALLS = 12</code> trên cùng 2 model (<code>Gemini-3.5-Flash-Lite</code> & <code>GPT-5.4-Nano</code>).</p>
     </div>
   </div>
-  <div class="slide-footer"><span>NT539.R11 · Đề tài D3</span><span>5 / 12</span></div>
+  <div class="slide-footer"><span>NT539.R11 · Đề tài D3</span><span>5 / 13</span></div>
 </div>
 
 <div class="slide">
@@ -142,52 +142,66 @@
       </ul>
     </div>
   </div>
-  <div class="slide-footer"><span>NT539.R11 · Đề tài D3</span><span>6 / 12</span></div>
+  <div class="slide-footer"><span>NT539.R11 · Đề tài D3</span><span>6 / 13</span></div>
 </div>
+
+<!-- SYNC_RESULTS_SLIDE_START -->
+<div class="slide">
+  <div>
+    <div class="slide-header"><h2>6. Bảng Tổng hợp Số liệu Thực nghiệm</h2><span class="tag">Tổng hợp</span></div>
+    <div class="slide-body">
+      <table><tr><th>Model</th><th>Kiến trúc</th><th>N</th><th>Top-1 Dev</th><th>Root Cause</th><th>Strict Joint</th><th>Evidence-Backed</th><th>Avg Tokens</th><th>Avg Cost</th><th>Latency</th><th>Tools</th></tr><tr><td><code>GPT-5.4-Nano</code></td><td>Multi-Agent (LangGraph)</td><td>40</td><td>22.5%</td><td>45.0%</td><td><strong>10.0%</strong></td><td>10.0%</td><td>23,724</td><td>$0.00762</td><td>56.52s</td><td>12.0</td></tr><tr><td><code>GPT-5.4-Nano</code></td><td>One-Shot Dump</td><td>40</td><td>40.0%</td><td>45.0%</td><td><strong>40.0%</strong></td><td>40.0%</td><td>15,725</td><td>$0.00340</td><td>4.07s</td><td>0.0</td></tr><tr><td><code>GPT-5.4-Nano</code></td><td>Single-Agent (ReAct)</td><td>40</td><td>37.5%</td><td>25.0%</td><td><strong>17.5%</strong></td><td>17.5%</td><td>23,998</td><td>$0.00565</td><td>43.34s</td><td>11.95</td></tr><tr><td><code>Gemini-3.5-Flash-Lite</code></td><td>Multi-Agent (LangGraph)</td><td>40</td><td>55.0%</td><td>52.5%</td><td><strong>42.5%</strong></td><td>42.5%</td><td>22,985</td><td>$0.00988</td><td>36.12s</td><td>10.32</td></tr><tr><td><code>Gemini-3.5-Flash-Lite</code></td><td>One-Shot Dump</td><td>40</td><td>67.5%</td><td>72.5%</td><td><strong>60.0%</strong></td><td>60.0%</td><td>18,238</td><td>$0.00590</td><td>1.42s</td><td>0.0</td></tr><tr><td><code>Gemini-3.5-Flash-Lite</code></td><td>Single-Agent (ReAct)</td><td>40</td><td>57.5%</td><td>42.5%</td><td><strong>35.0%</strong></td><td>35.0%</td><td>58,202</td><td>$0.01851</td><td>37.42s</td><td>9.95</td></tr></table>
+      <div style="margin-top:10px; font-size:10.5pt;"><strong>McNemar Paired Test (Single vs Multi):</strong></div>
+      <table><tr><th>Model</th><th>Cả hai Đúng</th><th>Multi Thắng</th><th>Single Thắng</th><th>Cả hai Sai</th><th>McNemar p-value</th></tr><tr><td><code>GPT-5.4-Nano</code></td><td>1</td><td>3</td><td>6</td><td>30</td><td>0.5078</td></tr><tr><td><code>Gemini-3.5-Flash-Lite</code></td><td>7</td><td>10</td><td>7</td><td>16</td><td>0.6291</td></tr></table>
+    </div>
+  </div>
+  <div class="slide-footer"><span>NT539.R11 · Đề tài D3</span><span>7 / 13</span></div>
+</div>
+<!-- SYNC_RESULTS_SLIDE_END -->
 
 <div class="slide">
   <div>
-    <div class="slide-header"><h2>6. Kết quả: Độ chính xác Chẩn đoán</h2><span class="tag">Số liệu</span></div>
+    <div class="slide-header"><h2>7. Kết quả: Độ chính xác Chẩn đoán</h2><span class="tag">Số liệu</span></div>
     <div class="slide-body">
       <img src="results/charts/1_accuracy_comparison.png" class="img-fit" alt="Accuracy">
     </div>
   </div>
-  <div class="slide-footer"><span>NT539.R11 · Đề tài D3</span><span>7 / 12</span></div>
+  <div class="slide-footer"><span>NT539.R11 · Đề tài D3</span><span>8 / 13</span></div>
 </div>
 
 <div class="slide">
   <div>
-    <div class="slide-header"><h2>7. Độ chính xác theo 5 Nhóm sự cố</h2><span class="tag">Số liệu</span></div>
+    <div class="slide-header"><h2>8. Độ chính xác theo 5 Nhóm sự cố</h2><span class="tag">Số liệu</span></div>
     <div class="slide-body">
       <img src="results/charts/2_accuracy_by_category.png" class="img-fit" alt="By Category">
     </div>
   </div>
-  <div class="slide-footer"><span>NT539.R11 · Đề tài D3</span><span>8 / 12</span></div>
+  <div class="slide-footer"><span>NT539.R11 · Đề tài D3</span><span>9 / 13</span></div>
 </div>
 
 <div class="slide">
   <div>
-    <div class="slide-header"><h2>8. Đánh đổi Token, Độ trễ & Số Tool Calls</h2><span class="tag">Chi phí</span></div>
+    <div class="slide-header"><h2>9. Đánh đổi Token, Độ trễ & Số Tool Calls</h2><span class="tag">Chi phí</span></div>
     <div class="slide-body">
       <img src="results/charts/3_tokens_and_latency.png" class="img-fit" alt="Tokens Latency">
     </div>
   </div>
-  <div class="slide-footer"><span>NT539.R11 · Đề tài D3</span><span>9 / 12</span></div>
+  <div class="slide-footer"><span>NT539.R11 · Đề tài D3</span><span>10 / 13</span></div>
 </div>
 
 <div class="slide">
   <div>
-    <div class="slide-header"><h2>9. Phân tích Failure Modes đặc trưng</h2><span class="tag">Phân tích lỗi</span></div>
+    <div class="slide-header"><h2>10. Phân tích Failure Modes đặc trưng</h2><span class="tag">Phân tích lỗi</span></div>
     <div class="slide-body">
       <img src="results/charts/5_failure_modes.png" class="img-fit" alt="Failure Modes">
     </div>
   </div>
-  <div class="slide-footer"><span>NT539.R11 · Đề tài D3</span><span>10 / 12</span></div>
+  <div class="slide-footer"><span>NT539.R11 · Đề tài D3</span><span>11 / 13</span></div>
 </div>
 
 <div class="slide">
   <div>
-    <div class="slide-header"><h2>10. Thảo luận: Giới hạn & Bài học Phương pháp luận</h2><span class="tag">Phản biện</span></div>
+    <div class="slide-header"><h2>11. Thảo luận: Giới hạn & Bài học Phương pháp luận</h2><span class="tag">Phản biện</span></div>
     <div class="slide-body">
       <ul>
         <li><strong>Năng lực model quyết định hiệu quả Multi-Agent:</strong> Model mạnh về tuân thủ vai trò (<code>Gemini-3.5-Flash-Lite</code>) tận dụng tốt cơ chế nén context của Investigator; ngược lại model yếu phối hợp dễ rơi vào vòng lặp Verifier.</li>
@@ -196,7 +210,7 @@
       </ul>
     </div>
   </div>
-  <div class="slide-footer"><span>NT539.R11 · Đề tài D3</span><span>11 / 12</span></div>
+  <div class="slide-footer"><span>NT539.R11 · Đề tài D3</span><span>12 / 13</span></div>
 </div>
 
 <div class="slide title-slide">

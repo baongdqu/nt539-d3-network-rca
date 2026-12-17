@@ -22,7 +22,15 @@ tab_live, tab_bench = st.tabs(["Live Lab Demo", "Benchmark Results & Charts"])
 
 with tab_live:
     cases = get_all_fault_cases()
-    case_map = {f"{c.case_id} | {c.category} ({c.subcategory}) [GT: {c.faulty_device}]": c for c in cases}
+    show_gt_before = st.checkbox("Hiện đáp án Ground Truth trước khi chạy", value=False)
+    case_map = {
+        (
+            f"{c.case_id} | {c.category} ({c.subcategory}) [GT: {c.faulty_device}]"
+            if show_gt_before
+            else f"{c.case_id} | {c.category}"
+        ): c
+        for c in cases
+    }
 
     col1, col2, col3 = st.columns([2, 1, 1])
     with col1:
@@ -40,13 +48,17 @@ with tab_live:
     st.info(f"**Triệu chứng (Symptom):** {case.symptom}")
 
     if st.button("Inject Fault & Run Live Diagnosis", type="primary"):
+        if not selected_systems:
+            st.warning("Vui lòng chọn ít nhất một kiến trúc để chạy chẩn đoán.")
+            st.stop()
+
         with st.status("Đang kiểm tra Lab & Gieo lỗi thật vào Containerlab...", expanded=True) as status:
             if not lab_health_check(wait_sec=8):
                 st.error("Lab chưa sẵn sàng. Hãy chạy `containerlab deploy -t lab/topology.clab.yml`.")
                 st.stop()
             case.inject_fn()
             time.sleep(2.5 if case.category in ("OSPF_Error", "BGP_Error") else 1.0)
-            st.write(f"Đã gieo lỗi `{case.case_id}` lên `{case.faulty_device}`.")
+            st.write(f"Đã gieo lỗi `{case.case_id}` lên Lab.")
 
             results = {}
             try:
@@ -61,11 +73,15 @@ with tab_live:
                 lab_health_check(wait_sec=25)
             status.update(label="Hoàn tất chẩn đoán & revert Lab sạch sẽ!", state="complete")
 
+        st.success(f"**Ground Truth:** `{case.faulty_device}` · `{case.category}/{case.subcategory}` — {case.ground_truth_explanation}")
+
         cols = st.columns(len(results))
         for col, (sys_name, res) in zip(cols, results.items()):
             with col:
                 badge = "PASS" if res.strict_joint_correct else "FAIL"
                 st.subheader(f"{sys_name} [{badge}]")
+                if res.error:
+                    st.error(f"Lỗi thực thi: {res.error}")
                 m1, m2, m3 = st.columns(3)
                 m1.metric("Tokens", res.total_tokens)
                 m2.metric("Latency (s)", res.latency_s)
@@ -89,15 +105,20 @@ with tab_bench:
     if summary_file.exists():
         st.subheader("Bảng tổng hợp số liệu Benchmark")
         df_sum = pd.read_json(summary_file)
-        st.dataframe(df_sum, use_container_width=True)
+        st.dataframe(df_sum, width="stretch")
     else:
         st.warning("Chưa có `results/summary_stats.json`. Hãy chạy `py -3 scripts/analyze_and_plot.py`.")
 
     mcn_file = RESULTS_DIR / "mcnemar_stats.json"
     if mcn_file.exists():
         st.subheader("Kiểm định cặp McNemar (Single-Agent vs Multi-Agent)")
-        st.dataframe(pd.read_json(mcn_file), use_container_width=True)
+        st.dataframe(pd.read_json(mcn_file), width="stretch")
+
+    ver_file = RESULTS_DIR / "verifier_impact.json"
+    if ver_file.exists():
+        st.subheader("Phân tích tác động Verifier (Multi-Agent)")
+        st.dataframe(pd.read_json(ver_file), width="stretch")
 
     if CHARTS_DIR.exists():
         for img in sorted(CHARTS_DIR.glob("*.png")):
-            st.image(str(img), caption=img.name, use_container_width=True)
+            st.image(str(img), caption=img.name, width="stretch")

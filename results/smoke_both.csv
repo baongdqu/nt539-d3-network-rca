@@ -1,7 +1,0 @@
-case_id,category,subcategory,gt_device,system,model,pred_device,pred_category,top1_device_correct,root_cause_correct,strict_joint_correct,prompt_tokens,completion_tokens,total_tokens,latency_s,tool_calls_count,verifier_rounds,hit_cutoff,failure_modes,error
-PHY-01,Physical_Link,Link_Down,R1,oneshot,openai/gpt-oss-120b,R1,Interface_IP_Error,True,False,False,1702,758,2460,34.143,0,0,False,Misdiagnosis_Reasoning,
-PHY-01,Physical_Link,Link_Down,R1,single_agent,openai/gpt-oss-120b,R1,Physical_Link,True,True,True,7142,432,7574,15.116,2,0,False,,
-PHY-01,Physical_Link,Link_Down,R1,multi_agent,openai/gpt-oss-120b,R1,Physical_Link,True,True,True,12667,2326,14993,25.392,4,1,False,,
-PHY-01,Physical_Link,Link_Down,R1,oneshot,google/gemini-3.5-flash-lite,R1,Interface_IP_Error,True,False,False,1915,169,2084,13.926,0,0,False,Misdiagnosis_Reasoning,
-PHY-01,Physical_Link,Link_Down,R1,single_agent,google/gemini-3.5-flash-lite,R1,Interface_IP_Error,True,False,False,49070,440,49510,34.772,9,0,True,Infinite_Loop|Context_Bloat,
-PHY-01,Physical_Link,Link_Down,R1,multi_agent,google/gemini-3.5-flash-lite,R1,Physical_Link,True,True,True,6684,416,7100,7.992,1,1,False,,

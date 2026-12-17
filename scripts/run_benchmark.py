@@ -9,7 +9,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from src.agents.multi_agent import run_multi_agent
-from src.agents.oneshot import run_oneshot
+from src.agents.oneshot import _collect_full_dump, run_oneshot
 from src.agents.single_agent import run_single_agent
 from src.config import MODELS, RESULTS_DIR
 from src.evaluator import evaluate_run
@@ -110,6 +110,16 @@ def main() -> None:
     csv_path = RESULTS_DIR / args.out.replace(".jsonl", ".csv")
 
     all_cases = get_all_fault_cases()
+    gt_out = [
+        {
+            "case_id": c.case_id, "category": c.category, "subcategory": c.subcategory,
+            "symptom": c.symptom, "faulty_device": c.faulty_device,
+            "ground_truth_explanation": c.ground_truth_explanation,
+            "evidence_commands": c.evidence_commands, "recommended_fix": c.recommended_fix,
+        }
+        for c in all_cases
+    ]
+    (RESULTS_DIR / "ground_truth_40.json").write_text(json.dumps(gt_out, indent=2, ensure_ascii=False), encoding="utf-8")
     if args.cases != "all":
         wanted = {c.strip() for c in args.cases.split(",")}
         selected_cases = [c for c in all_cases if c.case_id in wanted]
@@ -118,6 +128,8 @@ def main() -> None:
 
     models = [m.strip() for m in args.models.split(",") if m.strip()]
     systems = [s.strip() for s in args.systems.split(",") if s.strip()]
+    if args.no_resume and jsonl_path.exists():
+        jsonl_path.unlink()
     done_keys = set() if args.no_resume else load_completed_keys(jsonl_path)
 
     if not lab_health_check(wait_sec=10):
@@ -141,13 +153,22 @@ def main() -> None:
         time.sleep(2.5 if case.category in ("OSPF_Error", "BGP_Error") else 1.0)
 
         try:
+            cached_dump = None
+            if any(s == "oneshot" for s, _ in pending_runs):
+                try:
+                    cached_dump = _collect_full_dump()
+                except Exception as dump_err:
+                    print(f"  [!] Full dump warning: {dump_err}", flush=True)
             for sys_name, model in pending_runs:
-                runner = RUNNERS[sys_name]
-                res = runner(case, model)
+                if sys_name == "oneshot":
+                    res = run_oneshot(case, model, precomputed_dump=cached_dump)
+                else:
+                    res = RUNNERS[sys_name](case, model)
                 res = evaluate_run(res)
                 with jsonl_path.open("a", encoding="utf-8") as f:
                     f.write(json.dumps(asdict(res), ensure_ascii=False) + "\n")
-                done_keys.add((case.case_id, sys_name, model))
+                if not res.error:
+                    done_keys.add((case.case_id, sys_name, model))
                 pred_dev = (res.prediction or {}).get("faulty_device", "?")
                 pred_cat = (res.prediction or {}).get("fault_category", "?")
                 print(

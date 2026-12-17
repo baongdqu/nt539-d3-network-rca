@@ -1,0 +1,18 @@
+[
+  {
+    "model":"GPT-OSS-120B",
+    "both_pass":0,
+    "multi_wins":2,
+    "single_wins":6,
+    "both_fail":32,
+    "mcnemar_p":0.2891
+  },
+  {
+    "model":"Gemini-3.5-Flash-Lite",
+    "both_pass":13,
+    "multi_wins":4,
+    "single_wins":6,
+    "both_fail":17,
+    "mcnemar_p":0.7539
+  }
+]

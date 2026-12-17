@@ -10,14 +10,20 @@ from src.tools import OPENAI_TOOLS, TOOL_MAP
 
 SYSTEM_PROMPT = """You are an autonomous Network Troubleshooting Agent (ReAct).
 Given an incident symptom and topology metadata, use ONLY the 7 declared read-only CLI tools (tool_ping, tool_traceroute, tool_show_ip_route, tool_show_ip_ospf_neighbor, tool_show_ip_bgp_summary, tool_show_running_config, tool_check_interface_status) to isolate and identify the SINGLE faulty router (R1-R6) and root cause. Do NOT invent non-existent tools like tool_ssh.
-Note: If the symptom mentions a link is in "scheduled maintenance", do NOT blame that maintenance link—find the OTHER fault breaking connectivity.
 
-Categories:
+Troubleshooting Strategy:
+1. Use binary-search / path-isolation along the active path (H1->R1->R2->R4->R6->H2, or backup R1->R3->R5->R6 if primary is in maintenance).
+2. If the symptom mentions a link is in "scheduled maintenance", do NOT blame that maintenance link—find the OTHER fault breaking connectivity.
+3. If routing tables and OSPF/BGP look healthy, check iptables ACLs using tool_show_running_config(node, section="acl").
+4. Distinguish root cause from protocol symptoms: if a router interface has a wrong IP, duplicate IP, or admin shutdown causing BGP/OSPF to drop, classify it as Interface_IP_Error (not BGP_Error/OSPF_Error).
+5. Interface DOWN disambiguation: if an interface is DOWN in `ip link` AND `shutdown` appears in FRR `show running-config`, classify as `Interface_IP_Error` (Admin_Shutdown). If an interface is DOWN in `ip link` WITHOUT `shutdown` in `running-config` (or has `tc netem` packet loss), classify as `Physical_Link`.
+
+Valid fault_category values (EXACT):
 - Physical_Link (link down, packet loss via tc netem)
 - OSPF_Error (missing network, passive-interface, MTU mismatch, wrong area, timer mismatch, missing redistribute bgp)
 - BGP_Error (wrong remote-as, neighbor shutdown, TCP 179 blocked, missing advertisement, wrong neighbor IP)
 - ACL_Error (iptables FORWARD drop ICMP/HTTP/host/subnet)
-- Interface_IP_Error (wrong IP, duplicate IP, wrong subnet mask, admin shutdown)
+- Interface_IP_Error (wrong IP, duplicate IP, wrong subnet mask, admin shutdown in FRR)
 
 When you have verified the root cause with CLI evidence, respond ONLY with valid JSON:
 {
@@ -28,6 +34,18 @@ When you have verified the root cause with CLI evidence, respond ONLY with valid
   "evidence_commands": ["cmd1", "cmd2"],
   "recommended_fix": "concise fix"
 }"""
+
+FINAL_SYSTEM_PROMPT = """You are a Network RCA synthesizer. Tools are DISABLED—do NOT call or mention any tool syntax.
+Based ONLY on the collected CLI evidence, output a single valid JSON object with EXACT keys:
+{
+  "faulty_device": "R1|R2|R3|R4|R5|R6",
+  "fault_category": "Physical_Link|OSPF_Error|BGP_Error|ACL_Error|Interface_IP_Error",
+  "fault_subcategory": "short_name",
+  "root_cause_explanation": "concise technical explanation",
+  "evidence_commands": ["cmd1"],
+  "recommended_fix": "concise fix"
+}
+Use ONLY one of those 5 exact fault_category strings."""
 
 
 class SingleAgentState(TypedDict):
@@ -107,20 +125,20 @@ def run_single_agent(case: FaultCase, model_name: str) -> AgentRunResult:
                 for t in state["tool_trace"]
             ) or "(No tool outputs)"
             msgs = [
-                {"role": "system", "content": SYSTEM_PROMPT},
+                {"role": "system", "content": FINAL_SYSTEM_PROMPT},
                 {
                     "role": "user",
                     "content": (
                         f"Incident Symptom: {case.symptom}\n\n"
                         f"Collected CLI Evidence:\n{trace_summary}\n\n"
-                        "Output your final diagnosis NOW as valid JSON with keys 'faulty_device' and 'fault_category'."
+                        "Output your final diagnosis NOW as a raw JSON object only."
                     ),
                 },
             ]
             content, _, pt, ct, tt = chat_completion(model_name, msgs)
             if not parse_diagnosis_json(content):
-                msgs.append({"role": "assistant", "content": content})
-                msgs.append({"role": "user", "content": 'Invalid format. Reply with ONLY a raw JSON object: {"faulty_device": "R1", "fault_category": "Physical_Link", ...}'})
+                msgs.append({"role": "assistant", "content": content or "{}"})
+                msgs.append({"role": "user", "content": 'Invalid format. Output ONLY raw JSON: {"faulty_device": "R1", "fault_category": "Physical_Link", "fault_subcategory": "...", "root_cause_explanation": "...", "evidence_commands": [], "recommended_fix": "..."}'})
                 c2, _, pt2, ct2, tt2 = chat_completion(model_name, msgs)
                 pt += pt2; ct += ct2; tt += tt2
                 if parse_diagnosis_json(c2):
@@ -138,7 +156,6 @@ def run_single_agent(case: FaultCase, model_name: str) -> AgentRunResult:
                 if len(state["tool_trace"]) >= MAX_TOOL_CALLS or state["steps"] >= MAX_TOOL_CALLS:
                     return "force_final"
                 return "tools"
-            # Only exit cleanly if output actually contains a valid diagnosis JSON
             if parse_diagnosis_json(state["final_content"]):
                 return END
             return "force_final"

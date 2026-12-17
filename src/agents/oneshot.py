@@ -1,5 +1,6 @@
 import subprocess
 import time
+from typing import Optional
 from src.config import CLAB_PREFIX, VALID_ROUTERS, WSL_DISTRO
 from src.faults import FaultCase
 from src.lab_exec import IS_WINDOWS
@@ -14,6 +15,11 @@ Identify the SINGLE faulty router (R1-R6) and the root cause category from:
 - BGP_Error (wrong remote-as, neighbor shutdown, TCP 179 blocked, missing advertisement, wrong neighbor IP)
 - ACL_Error (iptables FORWARD drop ICMP/HTTP/host/subnet)
 - Interface_IP_Error (wrong IP, duplicate IP, wrong subnet mask, admin shutdown)
+
+Taxonomy Disambiguation:
+- If an interface is DOWN in `ip link` AND `shutdown` appears in FRR `show running-config`, classify as `Interface_IP_Error` (Admin_Shutdown).
+- If an interface is DOWN in `ip link` WITHOUT `shutdown` in `running-config` (or has `tc netem` packet loss), classify as `Physical_Link`.
+- If a router interface has a wrong IP, duplicate IP, or `shutdown` causing BGP/OSPF to drop, classify as `Interface_IP_Error` (not `BGP_Error`/`OSPF_Error`).
 
 Respond ONLY with valid JSON:
 {
@@ -30,11 +36,11 @@ def _collect_full_dump() -> str:
     script = (
         f'echo "=== H1 PROBES ==="\n'
         f'echo "[ping]"\n'
-        f'docker exec {CLAB_PREFIX}H1 ping -c 3 -W 1 10.2.2.20 2>&1 || true\n'
+        f'timeout 8 docker exec {CLAB_PREFIX}H1 ping -c 3 -W 1 10.2.2.20 2>&1 || true\n'
         f'echo "[traceroute]"\n'
-        f'docker exec {CLAB_PREFIX}H1 traceroute -n -m 8 -w 1 -q 1 10.2.2.20 2>&1 || true\n'
+        f'timeout 12 docker exec {CLAB_PREFIX}H1 traceroute -n -m 8 -w 1 -q 1 10.2.2.20 2>&1 || true\n'
         f'echo "[http]"\n'
-        f'docker exec {CLAB_PREFIX}H1 wget -qO- -T 2 http://10.2.2.20:80 2>&1 | head -c 200 || true\n'
+        f'timeout 5 docker exec {CLAB_PREFIX}H1 wget -qO- -T 2 http://10.2.2.20:80 2>&1 | head -c 200 || true\n'
         f'for r in {" ".join(VALID_ROUTERS)}; do\n'
         f'  c="{CLAB_PREFIX}$r"\n'
         f'  echo "=== $r ==="\n'
@@ -45,12 +51,12 @@ def _collect_full_dump() -> str:
         f'  echo "[ospf neighbor]"; docker exec $c vtysh -c "show ip ospf neighbor" 2>&1\n'
         f'  echo "[bgp summary]"; docker exec $c vtysh -c "show ip bgp summary" 2>&1\n'
         f'  echo "[ip route]"; docker exec $c vtysh -c "show ip route" 2>&1 | head -c 1200\n'
-        f'  echo "[running-config]"; docker exec $c vtysh -c "show running-config" 2>&1 | head -c 1500\n'
+        f'  echo "[running-config]"; docker exec $c vtysh -c "show running-config" 2>&1 | head -c 2500\n'
         f'done\n'
     )
     cmd = ["wsl", "-d", WSL_DISTRO, "-u", "root", "--", "bash", "-s"] if IS_WINDOWS else ["bash", "-s"]
     # Pass raw LF bytes so Windows never injects CR (\r) into bash
-    proc = subprocess.run(cmd, input=script.encode("utf-8"), capture_output=True, timeout=60)
+    proc = subprocess.run(cmd, input=script.encode("utf-8"), capture_output=True, timeout=120)
     out = proc.stdout.decode("utf-8", errors="replace").strip()
     if "=== R6 ===" not in out:
         err = proc.stderr.decode("utf-8", errors="replace")
@@ -58,7 +64,7 @@ def _collect_full_dump() -> str:
     return out
 
 
-def run_oneshot(case: FaultCase, model_name: str) -> AgentRunResult:
+def run_oneshot(case: FaultCase, model_name: str, precomputed_dump: Optional[str] = None) -> AgentRunResult:
     t0 = time.perf_counter()
     res = AgentRunResult(
         case_id=case.case_id,
@@ -69,7 +75,7 @@ def run_oneshot(case: FaultCase, model_name: str) -> AgentRunResult:
         model=model_name,
     )
     try:
-        dump = _collect_full_dump()
+        dump = precomputed_dump if precomputed_dump is not None else _collect_full_dump()
         topo = load_topology_meta_str()
         user_msg = f"Incident Symptom: {case.symptom}\n\nTopology:\n{topo}\n\nFull Network Dump:\n{dump}"
         content, _, pt, ct, tt = chat_completion(

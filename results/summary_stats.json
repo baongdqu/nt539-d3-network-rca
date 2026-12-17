@@ -1,0 +1,80 @@
+[
+  {
+    "model_label":"GPT-5.4-Nano",
+    "system_label":"Multi-Agent (LangGraph)",
+    "n":40,
+    "top1_device_pct":22.5,
+    "root_cause_pct":45.0,
+    "strict_joint_pct":10.0,
+    "evidence_backed_pct":10.0,
+    "avg_tokens":23724.0,
+    "avg_cost_usd":0.00762,
+    "avg_latency_s":56.52,
+    "avg_tools":12.0
+  },
+  {
+    "model_label":"GPT-5.4-Nano",
+    "system_label":"One-Shot Dump",
+    "n":40,
+    "top1_device_pct":40.0,
+    "root_cause_pct":45.0,
+    "strict_joint_pct":40.0,
+    "evidence_backed_pct":40.0,
+    "avg_tokens":15725.0,
+    "avg_cost_usd":0.0034,
+    "avg_latency_s":4.07,
+    "avg_tools":0.0
+  },
+  {
+    "model_label":"GPT-5.4-Nano",
+    "system_label":"Single-Agent (ReAct)",
+    "n":40,
+    "top1_device_pct":37.5,
+    "root_cause_pct":25.0,
+    "strict_joint_pct":17.5,
+    "evidence_backed_pct":17.5,
+    "avg_tokens":23998.0,
+    "avg_cost_usd":0.00565,
+    "avg_latency_s":43.34,
+    "avg_tools":11.95
+  },
+  {
+    "model_label":"Gemini-3.5-Flash-Lite",
+    "system_label":"Multi-Agent (LangGraph)",
+    "n":40,
+    "top1_device_pct":55.0,
+    "root_cause_pct":52.5,
+    "strict_joint_pct":42.5,
+    "evidence_backed_pct":42.5,
+    "avg_tokens":22985.0,
+    "avg_cost_usd":0.00988,
+    "avg_latency_s":36.12,
+    "avg_tools":10.32
+  },
+  {
+    "model_label":"Gemini-3.5-Flash-Lite",
+    "system_label":"One-Shot Dump",
+    "n":40,
+    "top1_device_pct":67.5,
+    "root_cause_pct":72.5,
+    "strict_joint_pct":60.0,
+    "evidence_backed_pct":60.0,
+    "avg_tokens":18238.0,
+    "avg_cost_usd":0.0059,
+    "avg_latency_s":1.42,
+    "avg_tools":0.0
+  },
+  {
+    "model_label":"Gemini-3.5-Flash-Lite",
+    "system_label":"Single-Agent (ReAct)",
+    "n":40,
+    "top1_device_pct":57.5,
+    "root_cause_pct":42.5,
+    "strict_joint_pct":35.0,
+    "evidence_backed_pct":35.0,
+    "avg_tokens":58202.0,
+    "avg_cost_usd":0.01851,
+    "avg_latency_s":37.42,
+    "avg_tools":9.95
+  }
+]

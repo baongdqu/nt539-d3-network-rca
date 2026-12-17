@@ -328,26 +328,26 @@
   {
     "case_id": "ACL-03",
     "category": "ACL_Error",
-    "subcategory": "ACL_Deny_Subnet",
+    "subcategory": "ACL_Rule_Shadowing",
     "symptom": "Incident Alert: Host H1 (10.1.1.10) cannot ping or access HTTP on Server H2 (10.2.2.20).",
     "faulty_device": "R2",
-    "ground_truth_explanation": "R2 iptables FORWARD chain drops traffic from 10.1.1.0/24 to 10.2.2.0/24.",
+    "ground_truth_explanation": "R2 iptables FORWARD chain has a DROP rule for 10.1.1.0/24 -> 10.2.2.0/24 at line 1 shadowing the ACCEPT rule at line 2.",
     "evidence_commands": [
       "R2: show running-config acl"
     ],
-    "recommended_fix": "Delete the iptables FORWARD DROP rule for 10.1.1.0/24 -> 10.2.2.0/24 on R2."
+    "recommended_fix": "Delete the shadowing DROP rule at line 1 in R2 iptables FORWARD chain."
   },
   {
     "case_id": "ACL-04",
     "category": "ACL_Error",
-    "subcategory": "ACL_Deny_HTTP",
+    "subcategory": "ACL_Rule_Shadowing",
     "symptom": "Incident Alert: Host H1 (10.1.1.10) can ping H2 (10.2.2.20), but HTTP port 80 connections time out.",
     "faulty_device": "R4",
-    "ground_truth_explanation": "R4 iptables FORWARD chain drops TCP port 80 destined for 10.2.2.20.",
+    "ground_truth_explanation": "R4 iptables FORWARD chain has a DROP rule for TCP port 80 to 10.2.2.20 at line 1 shadowing the ACCEPT rule at line 2.",
     "evidence_commands": [
       "R4: show running-config acl"
     ],
-    "recommended_fix": "Delete the iptables FORWARD rule dropping TCP port 80 to 10.2.2.20 on R4."
+    "recommended_fix": "Delete the shadowing DROP rule for TCP port 80 at line 1 in R4 iptables FORWARD chain."
   },
   {
     "case_id": "ACL-05",
@@ -479,11 +479,11 @@
     "subcategory": "Wrong_Subnet_Mask",
     "symptom": "Incident Alert: H1 (10.1.1.10) cannot ping H2 (10.2.2.20). Note: Primary border link R2-R4 is in scheduled maintenance (down).",
     "faulty_device": "R3",
-    "ground_truth_explanation": "R3 interface eth3 IP was misconfigured to 10.35.0.5/30 instead of 10.35.0.1/30.",
+    "ground_truth_explanation": "R3 interface eth3 subnet mask was misconfigured as 10.35.0.1/32 instead of 10.35.0.1/30.",
     "evidence_commands": [
       "R3: check_interface_status(eth3)"
     ],
-    "recommended_fix": "Restore R3 eth3 IP address to 10.35.0.1/30."
+    "recommended_fix": "Restore R3 eth3 IP address and subnet mask to 10.35.0.1/30."
   },
   {
     "case_id": "IFACE-08",

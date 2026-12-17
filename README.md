@@ -41,6 +41,7 @@ So sánh thực nghiệm 3 kiến trúc (**One-Shot Full Dump**, **Single-Agent 
 5. **Phân tích số liệu, kiểm định McNemar & vẽ biểu đồ:**
    ```bash
    python scripts/analyze_and_plot.py results/benchmark_runs.jsonl
+   python scripts/build_report.py
    ```
 6. **Mở giao diện Demo Live:**
    ```bash
