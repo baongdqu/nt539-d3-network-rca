@@ -116,8 +116,13 @@ with tab_bench:
 
     ver_file = RESULTS_DIR / "verifier_impact.json"
     if ver_file.exists():
-        st.subheader("Phân tích tác động Verifier (Multi-Agent)")
+        st.subheader("Phân tích Verifier (Multi-Agent) theo số vòng kiểm chứng thực tế")
         st.dataframe(pd.read_json(ver_file), width="stretch")
+        st.caption(
+            "Not Verified (vr=0): Planner hết ngân sách trước khi FINALIZE nên đi thẳng FORCE_FINAL, "
+            "chưa từng đến Verifier — không phải được duyệt vòng 1. Đây là thống kê mô tả có selection bias, "
+            "không phải bằng chứng nhân quả Verifier làm tăng độ chính xác."
+        )
 
     if CHARTS_DIR.exists():
         for img in sorted(CHARTS_DIR.glob("*.png")):

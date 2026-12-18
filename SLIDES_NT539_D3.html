@@ -88,7 +88,7 @@
 
 <div class="slide">
   <div>
-    <div class="slide-header"><h2>3. Bộ Benchmark 40 Kịch bản sự cố (Clean v2)</h2><span class="tag">Dữ liệu</span></div>
+    <div class="slide-header"><h2>3. Bộ Benchmark 40 Kịch bản sự cố (Bản cuối v3)</h2><span class="tag">Dữ liệu</span></div>
     <div class="slide-body">
       <table>
         <tr><th>Nhóm sự cố</th><th>Số ca</th><th>Kịch bản gieo lỗi tự động (Ground Truth JSON)</th></tr>
@@ -202,11 +202,12 @@
 <div class="slide">
   <div>
     <div class="slide-header"><h2>11. Thảo luận: Giới hạn & Bài học Phương pháp luận</h2><span class="tag">Phản biện</span></div>
-    <div class="slide-body">
+    <div class="slide-body" style="font-size:11.5pt; line-height:1.45;">
       <ul>
-        <li><strong>Năng lực model quyết định hiệu quả Multi-Agent:</strong> Model mạnh về tuân thủ vai trò (<code>Gemini-3.5-Flash-Lite</code>) tận dụng tốt cơ chế nén context của Investigator; ngược lại model yếu phối hợp dễ rơi vào vòng lặp Verifier.</li>
-        <li><strong>Bài học thiết kế benchmark:</strong> Phát hiện và khắc phục lỗi <em>Symptom Hint Leakage</em> (lộ gợi ý trong đề bài) và <em>Mutual OSPF↔BGP Route Feedback</em> giúp kết quả phản ánh đúng năng lực thực chất.</li>
-        <li><strong>Giới hạn:</strong> Lab 6 router chưa mô phỏng MPLS/VXLAN hay đa lỗi đồng thời không liên quan.</li>
+        <li><strong>Kết quả lớn:</strong> One-Shot dẫn đầu trên mạng 6 router (60.0% Gemini, 40.0% GPT-5.4-Nano) vì toàn bộ dump chỉ ~15.7–18.2k token, vẫn nằm gọn trong context window.</li>
+        <li><strong>Single vs Multi:</strong> Trên Gemini, Multi hơn Single +7.5 điểm % (42.5% vs 35.0%) nhưng McNemar p = 0.6291 — chưa có ý nghĩa thống kê; đổi lại Multi giảm 60.5% token và 46.6% chi phí. Trên GPT-5.4-Nano, Multi chỉ đạt 10.0%.</li>
+        <li><strong>Verifier thực tế:</strong> Chỉ <strong>24/80 lượt</strong> Multi-Agent thực sự đến Verifier; <strong>56/80 lượt</strong> hết ngân sách trước khi <code>FINALIZE</code> và đi thẳng <code>FORCE_FINAL</code>. Nhóm <code>vr=0</code> <strong>không phải</strong> “đã được duyệt vòng 1”; tương quan với độ chính xác có <em>selection bias</em>, chưa phải quan hệ nhân quả.</li>
+        <li><strong>Bài học:</strong> Đã khử <em>Symptom Hint Leakage</em> và <em>OSPF↔BGP Route Feedback</em>; cần minh bạch rằng Failure Modes là heuristic, <code>Evidence-Backed</code> trùng <code>Strict Joint</code>, và chưa có lặp nhiều seed/độ tin cậy.</li>
       </ul>
     </div>
   </div>

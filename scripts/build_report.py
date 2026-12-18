@@ -4,7 +4,12 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from scripts.analyze_and_plot import MODEL_LABELS
+from scripts.analyze_and_plot import (
+    MODEL_LABELS,
+    VERIFIER_APPROVED_FIRST,
+    VERIFIER_NOT_VERIFIED,
+    VERIFIER_RETRIED,
+)
 from src.config import PROJECT_ROOT, RESULTS_DIR
 
 
@@ -120,9 +125,32 @@ def build_report() -> None:
         for r in ver_imp
     ]
     ver_table = _render_table(
-        ["Model", "Nhóm vòng Verifier", "Số ca", "Strict Joint (%)", "Avg Tokens", "Avg Latency"],
+        ["Model", "Trạng thái Verifier thực tế", "Số ca", "Strict Joint (%)", "Avg Tokens", "Avg Latency"],
         ver_rows,
     ) if ver_rows else "<p>Chưa có dữ liệu Verifier Impact.</p>"
+
+    total_multi = sum(int(r["n"]) for r in ver_imp)
+    not_verified = sum(int(r["n"]) for r in ver_imp if r["vr_bucket"] == VERIFIER_NOT_VERIFIED)
+    approved_first = sum(int(r["n"]) for r in ver_imp if r["vr_bucket"] == VERIFIER_APPROVED_FIRST)
+    retried = sum(int(r["n"]) for r in ver_imp if r["vr_bucket"] == VERIFIER_RETRIED)
+    verified = total_multi - not_verified
+    coverage_pct = round(100.0 * verified / total_multi, 1) if total_multi else 0.0
+    if ver_imp:
+        ver_note = (
+            '<div class="callout"><strong>Cách đọc bảng Verifier:</strong> '
+            '<code>Not Verified (vr=0)</code> là các lượt Planner chưa kịp <code>FINALIZE</code> '
+            'trước khi hết ngân sách tool/lượt, phải đi thẳng <code>FORCE_FINAL</code> rồi kết thúc; '
+            '<strong>không được xem là đã được Verifier duyệt</strong>. '
+            f'Trong {total_multi} lượt Multi-Agent, chỉ <strong>{verified}/{total_multi} ({coverage_pct}%)</strong> '
+            f'thực sự đến Verifier: {approved_first} lượt được duyệt ngay vòng 1, '
+            f'{retried} lượt bị bác bỏ/lặp lại, và {not_verified} lượt không có Verifier. '
+            'Các ca đến được Verifier có độ chính xác cao hơn, nhưng đây là thống kê mô tả kèm '
+            '<em>selection bias</em> (ca dễ hoặc Planner kết luận sớm mới kịp đến Verifier), '
+            'không phải bằng chứng nhân quả rằng Verifier làm tăng độ chính xác.'
+            '</div>'
+        )
+    else:
+        ver_note = ""
 
     # Per-category breakdown directly from jsonl
     cat_table = "<p>Chưa có dữ liệu theo nhóm lỗi.</p>"
@@ -187,7 +215,7 @@ def build_report() -> None:
 
 <h2>Tóm tắt (Abstract)</h2>
 <p>
-  Đồ án thực hiện đánh giá đối chứng công bằng giữa ba kiến trúc suy luận dựa trên Mô hình Ngôn ngữ Lớn (LLM) cho bài toán định vị nguyên nhân gốc rễ sự cố mạng (Network RCA): <strong>(1) One-Shot Full Dump</strong> (baseline tĩnh không dùng tool), <strong>(2) Single-Agent ReAct</strong>, và <strong>(3) Multi-Agent LangGraph</strong> phân vai (Planner – Investigator – Verifier). Toàn bộ thực nghiệm được vận hành trên môi trường lab ảo hóa Containerlab gồm 6 router FRRouting chạy OSPF nội vùng, eBGP liên vùng và bộ lọc gói iptables, với bộ 40 kịch bản gieo lỗi có kiểm soát thuộc 5 nhóm sự cố kinh điển. Nghiên cứu đo lường đồng thời độ chính xác định vị, chi phí token/USD, độ trễ, kiểm định cặp McNemar, tác động của Verifier và các dạng lỗi đặc trưng.
+  Đồ án thực hiện đánh giá đối chứng công bằng giữa ba kiến trúc suy luận dựa trên Mô hình Ngôn ngữ Lớn (LLM) cho bài toán định vị nguyên nhân gốc rễ sự cố mạng (Network RCA): <strong>(1) One-Shot Full Dump</strong> (baseline tĩnh không dùng tool), <strong>(2) Single-Agent ReAct</strong>, và <strong>(3) Multi-Agent LangGraph</strong> phân vai (Planner – Investigator – Verifier). Toàn bộ thực nghiệm được vận hành trên môi trường lab ảo hóa Containerlab gồm 6 router FRRouting chạy OSPF nội vùng, eBGP liên vùng và bộ lọc gói iptables, với bộ 40 kịch bản gieo lỗi có kiểm soát thuộc 5 nhóm sự cố kinh điển. Nghiên cứu đo lường đồng thời độ chính xác định vị, chi phí token/USD, độ trễ, kiểm định cặp McNemar, mức độ thực sự được kiểm chứng bởi Verifier và các dạng lỗi đặc trưng.
 </p>
 
 <h2>1. Định nghĩa bài toán và Động lực thực hiện</h2>
@@ -277,9 +305,10 @@ def build_report() -> None:
 <h3>4.2. Độ chính xác Strict Joint (%) phân tách theo 5 nhóm sự cố</h3>
 {cat_table}
 
-<h3>4.3. Kiểm định cặp McNemar & Phân tích Tác động của Verifier</h3>
+<h3>4.3. Kiểm định cặp McNemar &amp; Mức độ kiểm chứng thực tế của Verifier</h3>
 {mcn_table}
 {ver_table}
+{ver_note}
 
 <div class="figure">
   <img src="results/charts/1_accuracy_comparison.png" alt="Accuracy Comparison">
@@ -309,7 +338,10 @@ def build_report() -> None:
 <h2>6. Thảo luận Giới hạn, Bài học Phương pháp luận & Kết luận</h2>
 <ul>
   <li><strong>Bài học thiết kế benchmark mạng:</strong> Ở vòng thử nghiệm đầu tiên, hiện tượng rò rỉ gợi ý trong triệu chứng (<em>Symptom Hint Leakage</em>) và vòng lặp route feedback OSPF↔BGP làm sai lệch kết quả. Phiên bản cuối đã khắc phục triệt để bằng kiểm định <code>traceroute</code> 5 chặng, khử sạch gợi ý trong 40 câu triệu chứng, và áp dụng chung trần <code>MAX_TOOL_CALLS = 12</code>.</li>
-  <li><strong>Giới hạn:</strong> Topology 6 router chưa bao gồm MPLS/VXLAN hay sự cố đa lỗi đồng thời không liên quan.</li>
+  <li><strong>Độ phủ của Verifier:</strong> Chỉ <strong>{verified}/{total_multi} lượt ({coverage_pct}%)</strong> Multi-Agent thực sự đến Verifier; <strong>{not_verified} lượt</strong> hết ngân sách trước khi <code>FINALIZE</code> nên không được kiểm chứng. Bảng Verifier ở mục 4.3 vì vậy chỉ là thống kê quan sát có điều kiện, chưa đủ để kết luận nhân quả về hiệu quả của Verifier.</li>
+  <li><strong>Tính dư thừa của chỉ số &amp; Failure Modes:</strong> Trong dữ liệu v3, <code>Evidence-Backed Strict</code> bằng đúng <code>Strict Joint</code> ở cả 240 lượt (82/240 đúng), nên không tạo thêm khả năng phân biệt. Failure Modes là phân loại heuristic theo luật, mỗi ca thất bại một nhãn (ví dụ toàn bộ 26 ca sai của Gemini Single-Agent bị gắn <code>Context_Bloat</code>), không phải chẩn đoán nhân quả độc lập.</li>
+  <li><strong>Độ ổn định &amp; khả năng suy rộng:</strong> Mỗi ô chỉ gồm 40 ca, chưa lặp nhiều seed hay tính khoảng tin cậy; McNemar kiểm định khác biệt trên từng cặp ca nhưng không thay thế việc lặp thí nghiệm. Topology 6 router cũng khiến toàn bộ dump chỉ ~15,7–18,2k token, vẫn vừa context window, nên lợi thế của One-Shot không nhất thiết giữ nguyên trên mạng lớn hơn.</li>
+  <li><strong>Giới hạn phạm vi:</strong> Topology 6 router chưa bao gồm MPLS/VXLAN hay sự cố đa lỗi đồng thời không liên quan.</li>
   <li><strong>Hướng phát triển:</strong> Kết hợp cơ chế đề xuất bản vá kèm cổng duyệt của con người (Human-in-the-loop) và tự động kiểm chứng sau sửa lỗi.</li>
 </ul>
 

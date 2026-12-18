@@ -1,11 +1,35 @@
 [
   {
     "model_label":"GPT-5.4-Nano",
+    "vr_bucket":"Not Verified (vr=0)",
+    "n":37,
+    "strict_joint_pct":8.1,
+    "avg_tokens":22944.0,
+    "avg_latency_s":55.28
+  },
+  {
+    "model_label":"GPT-5.4-Nano",
     "vr_bucket":"Round 1 Approved (vr=1)",
-    "n":40,
-    "strict_joint_pct":10.0,
-    "avg_tokens":23724.0,
-    "avg_latency_s":56.52
+    "n":3,
+    "strict_joint_pct":33.3,
+    "avg_tokens":33342.0,
+    "avg_latency_s":71.88
+  },
+  {
+    "model_label":"Gemini-3.5-Flash-Lite",
+    "vr_bucket":"Not Verified (vr=0)",
+    "n":19,
+    "strict_joint_pct":15.8,
+    "avg_tokens":23682.0,
+    "avg_latency_s":39.82
+  },
+  {
+    "model_label":"Gemini-3.5-Flash-Lite",
+    "vr_bucket":"Round 1 Approved (vr=1)",
+    "n":15,
+    "strict_joint_pct":80.0,
+    "avg_tokens":18650.0,
+    "avg_latency_s":25.24
   },
   {
     "model_label":"Gemini-3.5-Flash-Lite",
@@ -14,13 +38,5 @@
     "strict_joint_pct":33.3,
     "avg_tokens":31616.0,
     "avg_latency_s":51.62
-  },
-  {
-    "model_label":"Gemini-3.5-Flash-Lite",
-    "vr_bucket":"Round 1 Approved (vr=1)",
-    "n":34,
-    "strict_joint_pct":44.1,
-    "avg_tokens":21462.0,
-    "avg_latency_s":33.38
   }
 ]

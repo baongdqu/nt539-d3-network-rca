@@ -1,3 +1,4 @@
+import json
 import sys
 import unittest
 from collections import Counter
@@ -6,7 +7,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from src.agents.oneshot import _collect_full_dump
-from src.config import CHARTS_DIR, RESULTS_DIR
+from src.config import CHARTS_DIR, PROJECT_ROOT, RESULTS_DIR
 from src.evaluator import evaluate_run, normalize_device
 from src.faults import get_all_fault_cases
 from src.lab_exec import lab_health_check
@@ -133,6 +134,52 @@ class TestProjectSuite(unittest.TestCase):
         for c in cases:
             for phrase in forbidden:
                 self.assertNotIn(phrase.lower(), c.symptom.lower(), f"Leakage in {c.case_id}: {phrase}")
+
+    def test_verifier_impact_buckets_and_final_labels(self):
+        from scripts.analyze_and_plot import (
+            VERIFIER_APPROVED_FIRST,
+            VERIFIER_NOT_VERIFIED,
+            VERIFIER_RETRIED,
+            classify_verifier_bucket,
+        )
+
+        self.assertEqual(classify_verifier_bucket(0), VERIFIER_NOT_VERIFIED)
+        self.assertEqual(classify_verifier_bucket(1), VERIFIER_APPROVED_FIRST)
+        self.assertEqual(classify_verifier_bucket(2), VERIFIER_RETRIED)
+        self.assertEqual(classify_verifier_bucket(3), VERIFIER_RETRIED)
+
+        ver_rows = json.loads((RESULTS_DIR / "verifier_impact.json").read_text(encoding="utf-8"))
+        actual = {(r["model_label"], r["vr_bucket"]): r for r in ver_rows}
+        expected_counts = {
+            ("GPT-5.4-Nano", VERIFIER_NOT_VERIFIED): 37,
+            ("GPT-5.4-Nano", VERIFIER_APPROVED_FIRST): 3,
+            ("Gemini-3.5-Flash-Lite", VERIFIER_NOT_VERIFIED): 19,
+            ("Gemini-3.5-Flash-Lite", VERIFIER_APPROVED_FIRST): 15,
+            ("Gemini-3.5-Flash-Lite", VERIFIER_RETRIED): 6,
+        }
+        self.assertEqual({key: row["n"] for key, row in actual.items()}, expected_counts)
+        self.assertEqual(sum(row["n"] for row in ver_rows), 80)
+
+        # vr=0 is a budget cutoff BEFORE the Verifier, not a round-1 approval.
+        self.assertEqual(actual[("GPT-5.4-Nano", VERIFIER_NOT_VERIFIED)]["strict_joint_pct"], 8.1)
+        self.assertEqual(actual[("GPT-5.4-Nano", VERIFIER_APPROVED_FIRST)]["strict_joint_pct"], 33.3)
+        self.assertEqual(actual[("Gemini-3.5-Flash-Lite", VERIFIER_NOT_VERIFIED)]["strict_joint_pct"], 15.8)
+        self.assertEqual(actual[("Gemini-3.5-Flash-Lite", VERIFIER_APPROVED_FIRST)]["strict_joint_pct"], 80.0)
+        self.assertEqual(actual[("Gemini-3.5-Flash-Lite", VERIFIER_RETRIED)]["strict_joint_pct"], 33.3)
+
+        summary_md = (RESULTS_DIR / "summary_tables.md").read_text(encoding="utf-8")
+        self.assertIn("D3 Final v3", summary_md)
+        self.assertNotIn("Clean v2", summary_md)
+        self.assertIn(VERIFIER_NOT_VERIFIED, summary_md)
+
+        slides_html = (PROJECT_ROOT / "SLIDES_NT539_D3.html").read_text(encoding="utf-8")
+        self.assertNotIn("Clean v2", slides_html)
+        self.assertIn("Bản cuối v3", slides_html)
+
+        report_html = (PROJECT_ROOT / "REPORT_NT539_D3.html").read_text(encoding="utf-8")
+        self.assertIn(VERIFIER_NOT_VERIFIED, report_html)
+        self.assertIn("24/80 (30.0%)", report_html)
+        self.assertIn("selection bias", report_html)
 
     def test_oneshot_collect_full_dump(self):
         dump = _collect_full_dump()

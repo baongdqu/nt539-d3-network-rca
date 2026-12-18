@@ -1,4 +1,6 @@
-# Benchmark Summary (NT539.R11 - D3 Clean v2)
+# Benchmark Summary (NT539.R11 - D3 Final v3)
+
+Kết quả chính thức: 240/240 lượt sạch, 0 lỗi API (40 ca × 3 kiến trúc × 2 model).
 
 ## 1. Overall Metrics
 
@@ -35,9 +37,14 @@
 
 ## 4. Verifier Impact Analysis (Multi-Agent)
 
+Chỉ số dưới đây chỉ có ý nghĩa với các lượt **thực sự đến Verifier**. `Not Verified (vr=0)` là các lượt Planner hết ngân sách tool/lượt trước khi `FINALIZE`, phải đi thẳng nhánh `FORCE_FINAL` và kết thúc nên **chưa từng được Verifier kiểm chứng**; không được gộp các lượt này vào nhóm `Round 1 Approved (vr=1)`.
+
 | model_label           | vr_bucket                  |   n |   strict_joint_pct |   avg_tokens |   avg_latency_s |
 |:----------------------|:---------------------------|----:|-------------------:|-------------:|----------------:|
-| GPT-5.4-Nano          | Round 1 Approved (vr=1)    |  40 |               10   |        23724 |           56.52 |
+| GPT-5.4-Nano          | Not Verified (vr=0)        |  37 |                8.1 |        22944 |           55.28 |
+| GPT-5.4-Nano          | Round 1 Approved (vr=1)    |   3 |               33.3 |        33342 |           71.88 |
+| Gemini-3.5-Flash-Lite | Not Verified (vr=0)        |  19 |               15.8 |        23682 |           39.82 |
+| Gemini-3.5-Flash-Lite | Round 1 Approved (vr=1)    |  15 |               80   |        18650 |           25.24 |
 | Gemini-3.5-Flash-Lite | Rejected & Retried (vr>=2) |   6 |               33.3 |        31616 |           51.62 |
-| Gemini-3.5-Flash-Lite | Round 1 Approved (vr=1)    |  34 |               44.1 |        21462 |           33.38 |
 
+Lưu ý: đây là thống kê mô tả có điều kiện trên các lượt đến được Verifier. Việc chỉ các ca dễ/kết luận sớm mới đến được Verifier tạo ra selection bias, nên không thể diễn giải là bằng chứng nhân quả rằng Verifier làm tăng độ chính xác.

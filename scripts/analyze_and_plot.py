@@ -22,6 +22,48 @@ MODEL_LABELS = {
     "google/gemini-3.5-flash-lite": "Gemini-3.5-Flash-Lite",
 }
 
+VERIFIER_NOT_VERIFIED = "Not Verified (vr=0)"
+VERIFIER_APPROVED_FIRST = "Round 1 Approved (vr=1)"
+VERIFIER_RETRIED = "Rejected & Retried (vr>=2)"
+VERIFIER_BUCKETS = [VERIFIER_NOT_VERIFIED, VERIFIER_APPROVED_FIRST, VERIFIER_RETRIED]
+
+
+def classify_verifier_bucket(rounds: int) -> str:
+    """Map actual verifier rounds to three mutually exclusive states.
+
+    ``vr=0`` means the Multi-Agent run never reached the Verifier: the Planner
+    exhausted its tool/turn budget first, produced a FORCE_FINAL diagnosis and
+    routed straight to END. It must never be reported as a round-1 approval.
+    """
+    value = int(rounds)
+    if value <= 0:
+        return VERIFIER_NOT_VERIFIED
+    if value == 1:
+        return VERIFIER_APPROVED_FIRST
+    return VERIFIER_RETRIED
+
+
+def summarize_verifier_impact(df: pd.DataFrame) -> pd.DataFrame:
+    """Descriptive Verifier statistics for Multi-Agent, kept in a stable order."""
+    ma_df = df[df["system"] == "multi_agent"].copy()
+    if ma_df.empty:
+        return pd.DataFrame()
+    ma_df["vr_bucket"] = ma_df["verifier_rounds"].map(classify_verifier_bucket)
+    ver_df = ma_df.groupby(["model_label", "vr_bucket"], as_index=False).agg(
+        n=("case_id", "count"),
+        strict_joint_pct=("strict_joint", lambda s: round(s.mean() * 100, 1)),
+        avg_tokens=("total_tokens", lambda s: round(s.mean(), 0)),
+        avg_latency_s=("latency_s", lambda s: round(s.mean(), 2)),
+    )
+    order = {bucket: index for index, bucket in enumerate(VERIFIER_BUCKETS)}
+    ver_df = (
+        ver_df.assign(_bucket_order=ver_df["vr_bucket"].map(order))
+        .sort_values(["model_label", "_bucket_order"], kind="stable")
+        .drop(columns="_bucket_order")
+        .reset_index(drop=True)
+    )
+    return ver_df
+
 
 def load_dataframe(jsonl_path: Path) -> pd.DataFrame:
     latest = {}
@@ -100,7 +142,7 @@ def generate_charts(df: pd.DataFrame) -> None:
         ax.tick_params(axis="x", rotation=14)
         for c in ax.containers:
             ax.bar_label(c, fmt="%.1f", fontsize=7.5, padding=2)
-    g.fig.suptitle("Diagnostic Accuracy Comparison (Clean Benchmark v2)", y=1.03, fontweight="bold")
+    g.fig.suptitle("Diagnostic Accuracy Comparison (Final Benchmark v3, 240 clean runs)", y=1.03, fontweight="bold")
     g.savefig(CHARTS_DIR / "1_accuracy_comparison.png", dpi=240, bbox_inches="tight")
     plt.close(g.fig)
 
@@ -211,26 +253,17 @@ def write_summary(df: pd.DataFrame) -> None:
             mcn_df.to_json(orient="records", indent=2, force_ascii=False), encoding="utf-8"
         )
 
-    # Verifier Impact Analysis (Multi-Agent)
-    ma_df = df[df["system"] == "multi_agent"].copy()
-    if not ma_df.empty:
-        ma_df["vr_bucket"] = ma_df["verifier_rounds"].apply(
-            lambda v: "Round 1 Approved (vr=1)" if v <= 1 else "Rejected & Retried (vr>=2)"
-        )
-        ver_df = ma_df.groupby(["model_label", "vr_bucket"], as_index=False).agg(
-            n=("case_id", "count"),
-            strict_joint_pct=("strict_joint", lambda s: round(s.mean() * 100, 1)),
-            avg_tokens=("total_tokens", lambda s: round(s.mean(), 0)),
-            avg_latency_s=("latency_s", lambda s: round(s.mean(), 2)),
-        )
+    # Verifier Impact Analysis (Multi-Agent). Keep vr=0 (never reached the
+    # Verifier because of budget cutoff) separate from real round-1 approvals.
+    ver_df = summarize_verifier_impact(df)
+    if not ver_df.empty:
         (RESULTS_DIR / "verifier_impact.json").write_text(
             ver_df.to_json(orient="records", indent=2, force_ascii=False), encoding="utf-8"
         )
-    else:
-        ver_df = pd.DataFrame()
 
     md = [
-        "# Benchmark Summary (NT539.R11 - D3 Clean v2)\n",
+        "# Benchmark Summary (NT539.R11 - D3 Final v3)\n",
+        "Kết quả chính thức: 240/240 lượt sạch, 0 lỗi API (40 ca × 3 kiến trúc × 2 model).\n",
         "## 1. Overall Metrics\n",
         agg.to_markdown(index=False),
         "\n## 2. Strict Joint Accuracy (%) by Category\n",
@@ -238,10 +271,17 @@ def write_summary(df: pd.DataFrame) -> None:
         "\n## 3. Paired McNemar Comparison (Single-Agent vs Multi-Agent)\n",
         mcn_df.to_markdown(index=False) if not mcn_df.empty else "N/A",
         "\n## 4. Verifier Impact Analysis (Multi-Agent)\n",
+        "Chỉ số dưới đây chỉ có ý nghĩa với các lượt **thực sự đến Verifier**. "
+        "`Not Verified (vr=0)` là các lượt Planner hết ngân sách tool/lượt trước khi `FINALIZE`, "
+        "phải đi thẳng nhánh `FORCE_FINAL` và kết thúc nên **chưa từng được Verifier kiểm chứng**; "
+        "không được gộp các lượt này vào nhóm `Round 1 Approved (vr=1)`.\n",
         ver_df.to_markdown(index=False) if not ver_df.empty else "N/A",
+        "\nLưu ý: đây là thống kê mô tả có điều kiện trên các lượt đến được Verifier. "
+        "Việc chỉ các ca dễ/kết luận sớm mới đến được Verifier tạo ra selection bias, "
+        "nên không thể diễn giải là bằng chứng nhân quả rằng Verifier làm tăng độ chính xác.\n",
         "\n",
     ]
-    (RESULTS_DIR / "summary_tables.md").write_text("\n".join(md), encoding="utf-8")
+    (RESULTS_DIR / "summary_tables.md").write_text("\n".join(md).rstrip() + "\n", encoding="utf-8")
     print(agg.to_string(index=False))
     if not mcn_df.empty:
         print("\n=== McNemar Paired Test ===")
