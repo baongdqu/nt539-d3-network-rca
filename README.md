@@ -20,7 +20,8 @@ So sánh thực nghiệm 3 kiến trúc (**One-Shot Full Dump**, **Single-Agent 
 - `scripts/run_benchmark.py`: Chạy benchmark 240 lượt (hỗ trợ resume).
 - `scripts/analyze_and_plot.py`: Tổng hợp số liệu, kiểm định McNemar và sinh 5 biểu đồ.
 - `app.py`: Giao diện Streamlit demo trực tiếp (hiển thị cả `dialogue_log` của Planner/Investigator/Verifier).
-- `REPORT_NT539_D3.html` & `SLIDES_NT539_D3.html`: Báo cáo kỹ thuật & Slide thuyết trình.
+- `REPORT_NT539_D3.html` & `SLIDES_NT539_D3.html`: Báo cáo kỹ thuật & Slide thuyết trình bảo vệ cuối kỳ (13 slide).
+- `PROGRESS_SLIDES_NT539_D3.html` & `PROGRESS_SLIDES_NT539_D3.pdf`: Bộ **11 slide Báo cáo tiến độ NT539.R11 D3 – Nhóm 15** (1920 × 1080), đồng bộ nội dung, bố cục, bảng và sơ đồ từ [Canva – Báo cáo tiến độ NT539.R11 D3](https://canva.link/sx7la4nsh01al5t). Hai tệp được dựng lại ngoại tuyến từ dữ liệu public embed của Canva (không phải bản xuất native từ Canva): HTML tự chứa với font Montserrat và Arimo nhúng sẵn, PDF 11 trang để in/thuyết trình. Đây là báo cáo tiến độ bổ sung, **không thay thế** bộ slide bảo vệ cuối kỳ trong `SLIDES_NT539_D3.html`.
 
 ## 2. Hướng dẫn cài đặt & chạy lại
 1. **Cấu hình LLM Proxy / API (tùy chọn, mặc định dùng local proxy `127.0.0.1:8789/v1`):**
