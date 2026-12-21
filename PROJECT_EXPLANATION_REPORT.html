@@ -45,7 +45,7 @@
 <li><strong>Đề tài D3:</strong> Nghiên cứu, đánh giá so sánh kiến trúc <strong>Single-Agent</strong> và <strong>Multi-Agent</strong> trong tác vụ tự động chẩn đoán và định vị nguyên nhân gốc rễ sự cố mạng (<strong>Network Root Cause Analysis - RCA</strong>).</li>
 <li><strong>Nhóm thực hiện:</strong> Nhóm 15 — Nguyễn Duy Quốc Bảo (MSSV: 23520119) &amp; Huỳnh Vũ Khánh Hưng (MSSV: 24520592).</li>
 <li><strong>Môi trường hạ tầng:</strong> WSL2 Ubuntu 24.04 LTS + Containerlab v0.83.0 + FRRouting 10.3.1 (6 Router, 2 Host).</li>
-<li><strong>Bộ dữ liệu thực nghiệm:</strong> 240 lượt đánh giá sạch (40 kịch bản sự cố × 3 kiến trúc × 2 mô hình LLM backbone).</li>
+<li><strong>Bộ dữ liệu thực nghiệm:</strong> 240 bản ghi hợp lệ cuối cùng sạch (40 kịch bản sự cố × 3 kiến trúc × 2 mô hình LLM backbone; log thô <code>results/benchmark_runs.jsonl</code> có 242 lần chạy do 2 lần thu thập dump One-Shot bị timeout WSL được chạy lại thành công).</li>
 </ul>
 <h3 id="12-ong-luc-bai-toan-khoa-hoc">1.2. Động lực &amp; Bài toán Khoa học</h3>
 <p>Trong vận hành mạng doanh nghiệp và trung tâm dữ liệu (NetOps/SRE), chỉ số <strong>MTTR (Mean Time to Repair)</strong> phụ thuộc tới 70–80% vào giai đoạn khoanh vùng và tìm nguyên nhân gốc rễ (RCA). Quy trình truyền thống yêu cầu kỹ sư phải chạy hàng chục lệnh CLI thủ công (như <code>ping</code>, <code>traceroute</code>, <code>show ip route</code>, <code>show running-config</code>, kiểm tra OSPF, BGP, ACL/iptables) trên nhiều router, đọc các file cấu hình và log thô cồng kềnh.</p>

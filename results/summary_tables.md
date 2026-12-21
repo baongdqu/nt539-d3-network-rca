@@ -1,6 +1,6 @@
 # Benchmark Summary (NT539.R11 - D3 Final v3)
 
-Kết quả chính thức: 240/240 lượt sạch, 0 lỗi API (40 ca × 3 kiến trúc × 2 model).
+Kết quả chính thức: 240 bản ghi hợp lệ cuối cùng sạch, 0 lỗi API (40 ca × 3 kiến trúc × 2 model; log thô `results/benchmark_runs.jsonl` có 242 lần chạy do 2 lần thu thập dump One-Shot bị timeout WSL ở dòng 193 và 196 đã được chạy lại sạch ở dòng 241 và 242).
 
 ## 1. Overall Metrics
 

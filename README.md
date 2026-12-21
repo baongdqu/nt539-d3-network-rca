@@ -3,7 +3,7 @@
 Đồ án cuối kỳ môn **NT539.R11 — AI ứng dụng trong Mạng & Truyền thông (UIT – ĐHQG-HCM)**.
 So sánh thực nghiệm 3 kiến trúc (**One-Shot Full Dump**, **Single-Agent ReAct**, **Multi-Agent LangGraph: Planner / Investigator / Verifier**) trên cùng môi trường Lab **Containerlab + FRRouting (6 router R1–R6, 2 host H1–H2)**, cùng **7 CLI tools chỉ đọc** và ngân sách tool công bằng (`MAX_TOOL_CALLS = 12`), trên bộ **40 kịch bản gieo lỗi sạch có Ground Truth**.
 
-> **Trạng thái kết quả:** Bộ số liệu chính thức là **Benchmark v3 – 240/240 lượt sạch, 0 lỗi API** (40 ca × 3 kiến trúc × 2 model `Gemini-3.5-Flash-Lite` và `GPT-5.4-Nano`). Hai bản `results/archive_v1_leaky/` và `results/archive_v2_api_err/` chỉ được giữ lại làm hồ sơ kiểm toán phương pháp luận, không dùng để kết luận.
+> **Trạng thái kết quả:** Bộ số liệu chính thức là **Benchmark v3 – 240 bản ghi hợp lệ cuối cùng sạch, 0 lỗi API** (40 ca × 3 kiến trúc × 2 model `Gemini-3.5-Flash-Lite` và `GPT-5.4-Nano`; tệp thô `results/benchmark_runs.jsonl` có 242 lần chạy gồm 2 lần thu thập dump One-Shot bị timeout WSL ở dòng 193 và 196 đã được chạy lại sạch ở dòng 241 và 242). Hai bản `results/archive_v1_leaky/` và `results/archive_v2_api_err/` chỉ được giữ lại làm hồ sơ kiểm toán phương pháp luận, không dùng để kết luận.
 >
 > **Verifier Impact:** `results/verifier_impact.json` tách đúng 3 trạng thái: `Not Verified (vr=0)` (hết ngân sách trước khi `FINALIZE`, **chưa từng đến Verifier**), `Round 1 Approved (vr=1)` và `Rejected & Retried (vr>=2)`. `vr=0` không được gộp vào nhóm được duyệt vòng 1; bảng này là thống kê mô tả có selection bias, không phải kết luận nhân quả.
 
@@ -21,7 +21,7 @@ So sánh thực nghiệm 3 kiến trúc (**One-Shot Full Dump**, **Single-Agent 
 - `scripts/analyze_and_plot.py`: Tổng hợp số liệu, kiểm định McNemar và sinh 5 biểu đồ.
 - `app.py`: Giao diện Streamlit demo trực tiếp (hiển thị cả `dialogue_log` của Planner/Investigator/Verifier).
 - `REPORT_NT539_D3.html` & `SLIDES_NT539_D3.html`: Báo cáo kỹ thuật & Slide thuyết trình bảo vệ cuối kỳ (13 slide).
-- `PROGRESS_SLIDES_NT539_D3.html` & `PROGRESS_SLIDES_NT539_D3.pdf`: Bộ **11 slide Báo cáo tiến độ NT539.R11 D3 – Nhóm 15** (1920 × 1080), đồng bộ nội dung, bố cục, bảng và sơ đồ từ [Canva – Báo cáo tiến độ NT539.R11 D3](https://canva.link/sx7la4nsh01al5t). Hai tệp được dựng lại ngoại tuyến từ dữ liệu public embed của Canva (không phải bản xuất native từ Canva): HTML tự chứa với font Montserrat và Arimo nhúng sẵn, PDF 11 trang để in/thuyết trình. Đây là báo cáo tiến độ bổ sung, **không thay thế** bộ slide bảo vệ cuối kỳ trong `SLIDES_NT539_D3.html`.
+- `PROGRESS_SLIDES_NT539_D3.html` & `PROGRESS_SLIDES_NT539_D3.pdf`: Bộ **11 slide Báo cáo tiến độ NT539.R11 D3 – Nhóm 15** (1920 × 1080), dựng lại ngoại tuyến từ [Canva – Báo cáo tiến độ NT539.R11 D3](https://canva.link/sx7la4nsh01al5t) (không phải bản xuất native từ Canva), đã hiệu đính: đánh số trang liên tục `01`–`11`, bổ sung ghi chú tỷ lệ đến Verifier ở trang 8 và ghi chú One-Shot/McNemar/log thô 242 lần chạy ở trang 10. HTML tự chứa với font Montserrat và Arimo nhúng sẵn, PDF 11 trang để in/thuyết trình. Đây là báo cáo tiến độ bổ sung, **không thay thế** bộ slide bảo vệ cuối kỳ trong `SLIDES_NT539_D3.html`.
 
 ## 2. Hướng dẫn cài đặt & chạy lại
 1. **Cấu hình LLM Proxy / API (tùy chọn, mặc định dùng local proxy `127.0.0.1:8789/v1`):**
