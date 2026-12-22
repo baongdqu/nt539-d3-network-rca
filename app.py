@@ -1,3 +1,5 @@
+import base64
+import html
 import sys
 import time
 from pathlib import Path
@@ -10,19 +12,490 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from src.agents.multi_agent import run_multi_agent
 from src.agents.oneshot import run_oneshot
 from src.agents.single_agent import run_single_agent
-from src.config import CHARTS_DIR, MODELS, RESULTS_DIR
+from src.config import CHARTS_DIR, MAX_TOOL_CALLS, MODELS, RESULTS_DIR
 from src.evaluator import evaluate_run
 from src.faults import get_all_fault_cases
-from src.lab_exec import lab_health_check
+from src.lab_exec import lab_health_check, lab_redeploy
 
-st.set_page_config(page_title="NT539 D3 - Network RCA Agent Demo", layout="wide")
-st.title("NT539.R11 · D3: Single-Agent vs Multi-Agent Network RCA")
+st.set_page_config(
+    page_title="NT539.R11 · D3 — Network RCA Research Console",
+    page_icon="🔬",
+    layout="wide",
+    initial_sidebar_state="collapsed",
+)
 
-tab_live, tab_bench = st.tabs(["Live Lab Demo", "Benchmark Results & Charts"])
+# ── Academic Research Console Styling ────────────────────────────────────────
+st.markdown(
+    """
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:wght@600;700&display=swap');
+
+:root {
+    --bg-page: #f8fafc;
+    --bg-card: #ffffff;
+    --border-subtle: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
+    --accent-navy: #1e3a5f;
+    --accent-teal: #0f766e;
+    --pass-bg: #ecfdf5;
+    --pass-fg: #065f46;
+    --pass-bd: #a7f3d0;
+    --fail-bg: #fef2f2;
+    --fail-fg: #991b1b;
+    --fail-bd: #fecaca;
+}
+
+.stApp {
+    background-color: var(--bg-page);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--text-primary);
+}
+
+.block-container {
+    padding-top: 1.5rem;
+    padding-bottom: 2.5rem;
+    max-width: 1380px;
+}
+
+.acad-header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 60%, #134e4a 100%);
+    color: #f8fafc;
+    padding: 1.5rem 1.85rem;
+    border-radius: 12px;
+    border: 1px solid #1e293b;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+    margin-bottom: 1rem;
+}
+
+.acad-kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #5eead4;
+    margin-bottom: 0.4rem;
+}
+
+.acad-title {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.25;
+    margin: 0 0 0.45rem 0;
+    color: #ffffff;
+}
+
+.acad-subtitle {
+    font-size: 0.92rem;
+    color: #cbd5e1;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.acad-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.9rem;
+}
+
+.acad-pill {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #e2e8f0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.74rem;
+    padding: 0.22rem 0.65rem;
+    border-radius: 999px;
+}
+
+.topo-bar {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    padding: 0.75rem 1.1rem;
+    margin-bottom: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.topo-flow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--accent-navy);
+}
+
+.symptom-box {
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    border-left: 4px solid #0284c7;
+    border-radius: 8px;
+    padding: 0.85rem 1.05rem;
+    margin: 0.6rem 0 0.9rem 0;
+}
+
+.symptom-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #0369a1;
+    margin-bottom: 0.25rem;
+}
+
+.symptom-text {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.86rem;
+    color: #0c4a6e;
+}
+
+.gt-box {
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    border-left: 4px solid #059669;
+    border-radius: 8px;
+    padding: 0.85rem 1.05rem;
+    margin: 0.8rem 0 1.1rem 0;
+}
+
+.result-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 1.05rem 1.15rem;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+    margin-bottom: 0.75rem;
+}
+
+.result-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border-subtle);
+    padding-bottom: 0.65rem;
+    margin-bottom: 0.75rem;
+}
+
+.arch-name {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 1.18rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.badge-pass {
+    background: var(--pass-bg);
+    color: var(--pass-fg);
+    border: 1px solid var(--pass-bd);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+}
+
+.badge-fail {
+    background: var(--fail-bg);
+    color: var(--fail-fg);
+    border: 1px solid var(--fail-bd);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+}
+
+.eval-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem;
+    margin-bottom: 0.75rem;
+}
+
+.eval-chip {
+    font-size: 0.78rem;
+    padding: 0.32rem 0.55rem;
+    border-radius: 6px;
+    font-weight: 500;
+    border: 1px solid var(--border-subtle);
+    background: #f8fafc;
+}
+
+.eval-ok {
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+    color: #166534;
+}
+
+.eval-bad {
+    background: #fef2f2;
+    border-color: #fecaca;
+    color: #991b1b;
+}
+
+.section-sub {
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    margin: 0.7rem 0 0.25rem 0;
+}
+
+.prose-box {
+    background: #f8fafc;
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 0.65rem 0.85rem;
+    font-size: 0.86rem;
+    line-height: 1.5;
+    color: var(--text-primary);
+}
+
+.turn-card {
+    background: #ffffff;
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 0.65rem 0.85rem;
+    margin-bottom: 0.55rem;
+    font-size: 0.84rem;
+    line-height: 1.48;
+}
+
+.turn-planner { border-left: 4px solid #2563eb; }
+.turn-investigator { border-left: 4px solid #0d9488; }
+.turn-verifier-ok { border-left: 4px solid #16a34a; }
+.turn-verifier-rej { border-left: 4px solid #d97706; }
+
+.turn-head {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+    color: var(--accent-navy);
+}
+
+.stat-banner {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    padding: 0.85rem 1.05rem;
+    margin-bottom: 1rem;
+}
+</style>
+""",
+    unsafe_allow_html=True,
+)
+
+ARCH_LABELS = {
+    "oneshot": "One-Shot Full Dump",
+    "single_agent": "Single-Agent ReAct",
+    "multi_agent": "Multi-Agent LangGraph",
+}
+
+
+def _esc(val: object) -> str:
+    return html.escape(str(val or ""))
+
+
+# ── Header ───────────────────────────────────────────────────────────────────
+st.markdown(
+    f"""
+<div class="acad-header">
+  <div class="acad-kicker">UIT – ĐHQG-HCM · NT539.R11 (AI Ứng Dụng Trong Mạng &amp; Truyền Thông) · Đề Tài D3 · Nhóm 15</div>
+  <h1 class="acad-title">Single-Agent vs Multi-Agent Network Root Cause Analysis (RCA)</h1>
+  <p class="acad-subtitle">
+    Nền tảng thực nghiệm so sánh công bằng ba kiến trúc chẩn đoán sự cố mạng tự động trên môi trường
+    Containerlab + FRRouting 10.3.1 (6 router R1–R6, 2 host H1–H2, 2 AS chạy OSPF + eBGP).
+  </p>
+  <div class="acad-pills">
+    <span class="acad-pill">Topology: AS65001 (R1–R3) ↔ AS65002 (R4–R6)</span>
+    <span class="acad-pill">40 Clean Fault Cases (5 Categories)</span>
+    <span class="acad-pill">7 Read-Only CLI Tools</span>
+    <span class="acad-pill">Fair Budget: MAX_TOOL_CALLS = {MAX_TOOL_CALLS}</span>
+  </div>
+</div>
+""",
+    unsafe_allow_html=True,
+)
+
+# ── Lab Topology & Quick Recovery Bar ────────────────────────────────────────
+bar_col1, bar_col2, bar_col3 = st.columns([3.4, 0.8, 0.8])
+with bar_col1:
+    st.markdown(
+        """
+<div class="topo-bar">
+  <div class="topo-flow">
+    <strong>Primary Path:</strong> H1 (10.1.1.10) → R1 → R2 ═[eBGP]═ R4 → R6 → H2 (10.2.2.20)
+    &nbsp;|&nbsp; <strong>Backup:</strong> R1 → R3 —[eBGP]— R5 → R6
+  </div>
+</div>
+""",
+        unsafe_allow_html=True,
+    )
+with bar_col2:
+    if st.button("Kiểm tra Lab", use_container_width=True, help="Kiểm tra nhanh ping, HTTP:80 và traceroute 5 chặng"):
+        with st.spinner("Đang kiểm tra sức khỏe Lab..."):
+            ok = lab_health_check(wait_sec=8)
+        if ok:
+            st.toast("Lab khỏe mạnh & thông suốt 5 chặng!", icon="✅")
+        else:
+            st.toast("Lab chưa thông suốt — hãy bấm Dựng lại Lab.", icon="⚠️")
+with bar_col3:
+    if st.button("Dựng lại Lab", use_container_width=True, help="Redeploy Containerlab sạch sẽ nếu bị kẹt lỗi"):
+        with st.spinner("Đang redeploy Containerlab (~35s)..."):
+            ok = lab_redeploy()
+        if ok:
+            st.toast("Đã dựng lại Lab sạch sẽ!", icon="✅")
+        else:
+            st.toast("Redeploy thất bại — kiểm tra WSL/Docker.", icon="❌")
+
+with st.expander("Sơ đồ Topology Mạng Lab (Containerlab · FRRouting 10.3.1)", expanded=True):
+    _topo_svg = """<svg viewBox="0 0 1160 285" width="1160" height="285" xmlns="http://www.w3.org/2000/svg"
+       style="font-family:'Segoe UI',Arial,sans-serif;display:block;background:#ffffff;">
+    <defs>
+      <filter id="nodeShadow" x="-10%" y="-10%" width="120%" height="125%">
+        <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.08"/>
+      </filter>
+    </defs>
+
+    <!-- AS 65001 Region -->
+    <rect x="195" y="18" width="340" height="225" rx="14" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <text x="212" y="39" font-size="12" font-weight="700" fill="#0369a1">AS 65001 · Site A (OSPF Area 0)</text>
+
+    <!-- AS 65002 Region -->
+    <rect x="625" y="18" width="340" height="225" rx="14" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <text x="642" y="39" font-size="12" font-weight="700" fill="#15803d">AS 65002 · Site B (OSPF Area 0)</text>
+
+    <!-- Links: Host <-> Edge -->
+    <line x1="125" y1="142" x2="225" y2="142" stroke="#334155" stroke-width="2.5"/>
+    <rect x="140" y="122" width="72" height="16" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+    <text x="176" y="133" text-anchor="middle" font-size="9.5" font-family="Consolas,monospace" fill="#334155">10.1.1.0/24</text>
+
+    <line x1="935" y1="142" x2="1035" y2="142" stroke="#334155" stroke-width="2.5"/>
+    <rect x="949" y="122" width="72" height="16" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+    <text x="985" y="133" text-anchor="middle" font-size="9.5" font-family="Consolas,monospace" fill="#334155">10.2.2.0/24</text>
+
+    <!-- Links: AS 65001 OSPF -->
+    <line x1="275" y1="130" x2="430" y2="78" stroke="#0f766e" stroke-width="2.6"/>
+    <rect x="307" y="83" width="94" height="16" rx="4" fill="#ffffff" stroke="#99f6e4" stroke-width="0.9"/>
+    <text x="354" y="94" text-anchor="middle" font-size="9.5" font-family="Consolas,monospace" fill="#0f766e">10.12.0.0/30 (c10)</text>
+
+    <line x1="275" y1="154" x2="430" y2="206" stroke="#64748b" stroke-width="1.8" stroke-dasharray="5 4"/>
+    <rect x="304" y="182" width="100" height="16" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+    <text x="354" y="193" text-anchor="middle" font-size="9.5" font-family="Consolas,monospace" fill="#475569">10.13.0.0/30 (c100)</text>
+
+    <line x1="465" y1="98" x2="465" y2="186" stroke="#64748b" stroke-width="1.8"/>
+    <rect x="417" y="134" width="96" height="16" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+    <text x="465" y="145" text-anchor="middle" font-size="9.5" font-family="Consolas,monospace" fill="#475569">10.23.0.0/30 (c20)</text>
+
+    <!-- Links: Inter-AS eBGP -->
+    <line x1="505" y1="78" x2="655" y2="78" stroke="#0f766e" stroke-width="3.2"/>
+    <rect x="525" y="54" width="110" height="19" rx="9" fill="#ccfbf1" stroke="#0f766e" stroke-width="1"/>
+    <text x="580" y="67" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e">eBGP Primary</text>
+    <text x="580" y="92" text-anchor="middle" font-size="9.5" font-family="Consolas,monospace" fill="#0f766e">10.24.0.0/30</text>
+
+    <line x1="505" y1="206" x2="655" y2="206" stroke="#d97706" stroke-width="2.2" stroke-dasharray="6 4"/>
+    <rect x="525" y="182" width="110" height="19" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+    <text x="580" y="195" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309">eBGP Backup</text>
+    <text x="580" y="220" text-anchor="middle" font-size="9.5" font-family="Consolas,monospace" fill="#b45309">10.35.0.0/30</text>
+
+    <!-- Links: AS 65002 OSPF -->
+    <line x1="695" y1="98" x2="695" y2="186" stroke="#64748b" stroke-width="1.8"/>
+    <rect x="647" y="134" width="96" height="16" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+    <text x="695" y="145" text-anchor="middle" font-size="9.5" font-family="Consolas,monospace" fill="#475569">10.45.0.0/30 (c20)</text>
+
+    <line x1="730" y1="78" x2="885" y2="130" stroke="#0f766e" stroke-width="2.6"/>
+    <rect x="759" y="83" width="94" height="16" rx="4" fill="#ffffff" stroke="#99f6e4" stroke-width="0.9"/>
+    <text x="806" y="94" text-anchor="middle" font-size="9.5" font-family="Consolas,monospace" fill="#0f766e">10.46.0.0/30 (c10)</text>
+
+    <line x1="730" y1="206" x2="885" y2="154" stroke="#64748b" stroke-width="1.8" stroke-dasharray="5 4"/>
+    <rect x="756" y="182" width="100" height="16" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+    <text x="806" y="193" text-anchor="middle" font-size="9.5" font-family="Consolas,monospace" fill="#475569">10.56.0.0/30 (c100)</text>
+
+    <!-- Node: H1 -->
+    <g filter="url(#nodeShadow)">
+      <rect x="20" y="114" width="105" height="56" rx="10" fill="#1e293b"/>
+      <text x="72" y="137" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">H1 (Client)</text>
+      <text x="72" y="155" text-anchor="middle" font-size="10.5" font-family="Consolas,monospace" fill="#94a3b8">10.1.1.10/24</text>
+    </g>
+
+    <!-- Node: R1 -->
+    <g filter="url(#nodeShadow)">
+      <rect x="220" y="114" width="84" height="56" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>
+      <text x="262" y="137" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">R1</text>
+      <text x="262" y="155" text-anchor="middle" font-size="10" font-family="Consolas,monospace" fill="#475569">lo 1.1.1.1</text>
+    </g>
+
+    <!-- Node: R2 -->
+    <g filter="url(#nodeShadow)">
+      <rect x="423" y="50" width="84" height="56" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+      <text x="465" y="73" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">R2</text>
+      <text x="465" y="91" text-anchor="middle" font-size="10" font-family="Consolas,monospace" fill="#475569">lo 2.2.2.2</text>
+    </g>
+
+    <!-- Node: R3 -->
+    <g filter="url(#nodeShadow)">
+      <rect x="423" y="178" width="84" height="56" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="1.8"/>
+      <text x="465" y="201" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">R3</text>
+      <text x="465" y="219" text-anchor="middle" font-size="10" font-family="Consolas,monospace" fill="#475569">lo 3.3.3.3</text>
+    </g>
+
+    <!-- Node: R4 -->
+    <g filter="url(#nodeShadow)">
+      <rect x="653" y="50" width="84" height="56" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+      <text x="695" y="73" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">R4</text>
+      <text x="695" y="91" text-anchor="middle" font-size="10" font-family="Consolas,monospace" fill="#475569">lo 4.4.4.4</text>
+    </g>
+
+    <!-- Node: R5 -->
+    <g filter="url(#nodeShadow)">
+      <rect x="653" y="178" width="84" height="56" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="1.8"/>
+      <text x="695" y="201" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">R5</text>
+      <text x="695" y="219" text-anchor="middle" font-size="10" font-family="Consolas,monospace" fill="#475569">lo 5.5.5.5</text>
+    </g>
+
+    <!-- Node: R6 -->
+    <g filter="url(#nodeShadow)">
+      <rect x="856" y="114" width="84" height="56" rx="10" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+      <text x="898" y="137" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">R6</text>
+      <text x="898" y="155" text-anchor="middle" font-size="10" font-family="Consolas,monospace" fill="#475569">lo 6.6.6.6</text>
+    </g>
+
+    <!-- Node: H2 -->
+    <g filter="url(#nodeShadow)">
+      <rect x="1035" y="114" width="105" height="56" rx="10" fill="#1e293b"/>
+      <text x="1087" y="137" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">H2 (HTTP:80)</text>
+      <text x="1087" y="155" text-anchor="middle" font-size="10.5" font-family="Consolas,monospace" fill="#94a3b8">10.2.2.20/24</text>
+    </g>
+
+    <!-- Legend -->
+    <line x1="205" y1="266" x2="235" y2="266" stroke="#0f766e" stroke-width="3"/>
+    <text x="242" y="270" font-size="11" fill="#334155">Đường chính (Primary Path: H1 → R1 → R2 → R4 → R6 → H2)</text>
+    <line x1="620" y1="266" x2="650" y2="266" stroke="#d97706" stroke-width="2.2" stroke-dasharray="6 4"/>
+    <text x="657" y="270" font-size="11" fill="#334155">Đường dự phòng (Backup Path: R1 → R3 → R5 → R6)</text>
+  </svg>"""
+    _topo_b64 = base64.b64encode(_topo_svg.encode("utf-8")).decode("ascii")
+    st.markdown(
+        f'<div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:10px;padding:10px 14px;">'
+        f'<img src="data:image/svg+xml;base64,{_topo_b64}" alt="Network Topology Diagram" '
+        f'style="width:100%;height:auto;display:block;" /></div>',
+        unsafe_allow_html=True,
+    )
+
+# ── Main Tabs ────────────────────────────────────────────────────────────────
+tab_live, tab_bench = st.tabs(["🔬 Live Lab Experiment", "📊 Benchmark v3 & Statistical Analysis"])
 
 with tab_live:
     cases = get_all_fault_cases()
-    show_gt_before = st.checkbox("Hiện đáp án Ground Truth trước khi chạy", value=False)
+    show_gt_before = st.checkbox("Hiện đáp án Ground Truth trong danh sách chọn", value=False)
     case_map = {
         (
             f"{c.case_id} | {c.category} ({c.subcategory}) [GT: {c.faulty_device}]"
@@ -32,98 +505,241 @@ with tab_live:
         for c in cases
     }
 
-    col1, col2, col3 = st.columns([2, 1, 1])
+    col1, col2, col3 = st.columns([2.1, 1.1, 1.2])
     with col1:
-        selected_label = st.selectbox("Chọn kịch bản sự cố (40 Benchmark Cases):", list(case_map.keys()))
+        selected_label = st.selectbox("Kịch bản sự cố (40 Benchmark Cases):", list(case_map.keys()))
     with col2:
         selected_model = st.selectbox("LLM Backbone:", MODELS)
     with col3:
         selected_systems = st.multiselect(
-            "Kiến trúc chạy so sánh:",
+            "Kiến trúc so sánh:",
             ["oneshot", "single_agent", "multi_agent"],
             default=["single_agent", "multi_agent"],
+            format_func=lambda x: ARCH_LABELS.get(x, x),
         )
 
     case = case_map[selected_label]
-    st.info(f"**Triệu chứng (Symptom):** {case.symptom}")
+    st.markdown(
+        f"""
+<div class="symptom-box">
+  <div class="symptom-label">Observed Incident Symptom · Case {_esc(case.case_id)} ({_esc(case.category)})</div>
+  <div class="symptom-text">{_esc(case.symptom)}</div>
+</div>
+""",
+        unsafe_allow_html=True,
+    )
 
     if st.button("Inject Fault & Run Live Diagnosis", type="primary"):
         if not selected_systems:
-            st.warning("Vui lòng chọn ít nhất một kiến trúc để chạy chẩn đoán.")
+            st.warning("Vui lòng chọn ít nhất một kiến trúc để chạy thực nghiệm.")
             st.stop()
 
         with st.status("Đang kiểm tra Lab & Gieo lỗi thật vào Containerlab...", expanded=True) as status:
             if not lab_health_check(wait_sec=8):
-                st.error("Lab chưa sẵn sàng. Hãy chạy `containerlab deploy -t lab/topology.clab.yml`.")
+                st.error(
+                    "Lab chưa sẵn sàng (có thể còn kẹt lỗi từ lượt trước). "
+                    "Hãy bấm nút **Dựng lại Lab** ở góc trên bên phải rồi chạy lại."
+                )
                 st.stop()
+
             case.inject_fn()
             time.sleep(2.5 if case.category in ("OSPF_Error", "BGP_Error") else 1.0)
-            st.write(f"Đã gieo lỗi `{case.case_id}` lên Lab.")
+            st.write(f"Đã gieo lỗi `{case.case_id}` (`{case.category}`) lên Containerlab.")
 
             results = {}
             try:
-                runners = {"oneshot": run_oneshot, "single_agent": run_single_agent, "multi_agent": run_multi_agent}
+                runners = {
+                    "oneshot": run_oneshot,
+                    "single_agent": run_single_agent,
+                    "multi_agent": run_multi_agent,
+                }
                 for sys_name in selected_systems:
-                    st.write(f"Đang chạy `{sys_name}` với `{selected_model}`...")
+                    st.write(f"Đang chạy `{ARCH_LABELS.get(sys_name, sys_name)}` với `{selected_model}`...")
                     res = evaluate_run(runners[sys_name](case, selected_model))
                     results[sys_name] = res
             finally:
                 st.write("Đang revert cấu hình Lab về trạng thái sạch...")
                 case.revert_fn()
                 lab_health_check(wait_sec=25)
-            status.update(label="Hoàn tất chẩn đoán & revert Lab sạch sẽ!", state="complete")
+            status.update(label="Hoàn tất thực nghiệm & revert Lab sạch sẽ!", state="complete")
 
-        st.success(f"**Ground Truth:** `{case.faulty_device}` · `{case.category}/{case.subcategory}` — {case.ground_truth_explanation}")
+        st.markdown(
+            f"""
+<div class="gt-box">
+  <strong>Ground Truth Reference:</strong>
+  <code>{_esc(case.faulty_device)}</code> · <code>{_esc(case.category)} / {_esc(case.subcategory)}</code><br/>
+  <span style="font-size:0.88rem;color:#065f46;">{_esc(case.ground_truth_explanation)}</span>
+</div>
+""",
+            unsafe_allow_html=True,
+        )
 
         cols = st.columns(len(results))
         for col, (sys_name, res) in zip(cols, results.items()):
             with col:
-                badge = "PASS" if res.strict_joint_correct else "FAIL"
-                st.subheader(f"{sys_name} [{badge}]")
+                badge_html = (
+                    '<span class="badge-pass">STRICT JOINT: PASS</span>'
+                    if res.strict_joint_correct
+                    else '<span class="badge-fail">STRICT JOINT: FAIL</span>'
+                )
+                arch_title = ARCH_LABELS.get(sys_name, sys_name)
+
+                top1_cls = "eval-ok" if res.top1_device_correct else "eval-bad"
+                rc_cls = "eval-ok" if res.root_cause_correct else "eval-bad"
+                sj_cls = "eval-ok" if res.strict_joint_correct else "eval-bad"
+                eb_cls = "eval-ok" if res.evidence_backed_correct else "eval-bad"
+
+                st.markdown(
+                    f"""
+<div class="result-card">
+  <div class="result-card-header">
+    <span class="arch-name">{_esc(arch_title)}</span>
+    {badge_html}
+  </div>
+  <div class="eval-grid">
+    <div class="eval-chip {top1_cls}">{"✓" if res.top1_device_correct else "✗"} Top-1 Device</div>
+    <div class="eval-chip {rc_cls}">{"✓" if res.root_cause_correct else "✗"} Root Cause</div>
+    <div class="eval-chip {sj_cls}">{"✓" if res.strict_joint_correct else "✗"} Strict Joint</div>
+    <div class="eval-chip {eb_cls}">{"✓" if res.evidence_backed_correct else "✗"} Evidence-Backed</div>
+  </div>
+</div>
+""",
+                    unsafe_allow_html=True,
+                )
+
                 if res.error:
                     st.error(f"Lỗi thực thi: {res.error}")
-                m1, m2, m3 = st.columns(3)
-                m1.metric("Tokens", res.total_tokens)
-                m2.metric("Latency (s)", res.latency_s)
-                m3.metric("Tools", res.tool_calls_count)
-                st.json(res.prediction)
+
+                m1, m2, m3, m4 = st.columns(4)
+                m1.metric("Tokens", f"{res.total_tokens:,}")
+                m2.metric("Latency", f"{res.latency_s:.2f}s")
+                m3.metric("Tools", f"{res.tool_calls_count}/{MAX_TOOL_CALLS}")
+                m4.metric("Cost", f"${res.cost_usd:.4f}")
+
+                if res.failure_modes:
+                    st.warning(f"Failure Mode(s): `{', '.join(res.failure_modes)}`")
+
+                pred = res.prediction or {}
+                pred_dev = pred.get("faulty_device", "—")
+                pred_cat = pred.get("fault_category", "—")
+                pred_sub = pred.get("fault_subcategory", "—")
+                pred_exp = pred.get("root_cause_explanation", "—")
+                pred_fix = pred.get("recommended_fix", "—")
+                pred_ev = pred.get("evidence_commands") or []
+
+                st.markdown(
+                    f"""
+<div class="section-sub">Predicted Diagnosis</div>
+<div class="prose-box">
+  <strong>Device:</strong> <code>{_esc(pred_dev)}</code> &nbsp;·&nbsp;
+  <strong>Category:</strong> <code>{_esc(pred_cat)}</code> &nbsp;·&nbsp;
+  <strong>Subcategory:</strong> <code>{_esc(pred_sub)}</code>
+</div>
+<div class="section-sub">Root Cause Explanation</div>
+<div class="prose-box">{_esc(pred_exp)}</div>
+<div class="section-sub">Recommended Fix</div>
+<div class="prose-box">{_esc(pred_fix)}</div>
+""",
+                    unsafe_allow_html=True,
+                )
+
+                if pred_ev:
+                    with st.expander("Cited Evidence Commands", expanded=False):
+                        for cmd in pred_ev:
+                            st.code(str(cmd), language="text")
+
                 if res.dialogue_log:
-                    with st.expander("Multi-Agent Dialogue (Planner ↔ Investigator ↔ Verifier)", expanded=True):
+                    with st.expander("Multi-Agent Coordination Trace (Planner ↔ Investigator ↔ Verifier)", expanded=True):
                         for entry in res.dialogue_log:
                             role = entry.get("role", "")
                             if role == "Planner":
-                                st.markdown(f"**[Planner · Turn {entry.get('turn')}]** `{entry.get('action')}`: {entry.get('content')}")
+                                st.markdown(
+                                    f"""
+<div class="turn-card turn-planner">
+  <div class="turn-head">PLANNER · Turn {_esc(entry.get('turn'))} · Action: {_esc(entry.get('action'))}</div>
+  <div>{_esc(entry.get('content'))}</div>
+</div>
+""",
+                                    unsafe_allow_html=True,
+                                )
                             elif role == "Investigator":
-                                st.markdown(f"**[Investigator · Round {entry.get('round')}]**: {entry.get('content')}")
+                                st.markdown(
+                                    f"""
+<div class="turn-card turn-investigator">
+  <div class="turn-head">INVESTIGATOR · Round {_esc(entry.get('round'))}</div>
+  <div style="white-space:pre-wrap;">{_esc(entry.get('content'))}</div>
+</div>
+""",
+                                    unsafe_allow_html=True,
+                                )
                             elif role == "Verifier":
-                                st.markdown(f"**[Verifier · Round {entry.get('round')}]** `{entry.get('verdict')}`: {entry.get('reason')}")
-                with st.expander("CLI Tool Trace"):
+                                verdict = str(entry.get("verdict", ""))
+                                v_cls = "turn-verifier-ok" if "APPROV" in verdict.upper() else "turn-verifier-rej"
+                                st.markdown(
+                                    f"""
+<div class="turn-card {v_cls}">
+  <div class="turn-head">VERIFIER · Round {_esc(entry.get('round'))} · Verdict: {_esc(verdict)}</div>
+  <div>{_esc(entry.get('reason'))}</div>
+</div>
+""",
+                                    unsafe_allow_html=True,
+                                )
+
+                with st.expander("Raw Prediction JSON", expanded=False):
+                    st.json(pred)
+
+                with st.expander(f"CLI Tool Execution Trace ({len(res.tool_trace)} calls)", expanded=False):
                     st.json(res.tool_trace)
 
 with tab_bench:
+    st.markdown(
+        """
+<div class="stat-banner">
+  <strong>Bộ số liệu chính thức — Benchmark v3:</strong> <code>240</code> bản ghi hợp lệ cuối cùng sạch, <code>0</code> lỗi API
+  (<code>40</code> kịch bản × <code>3</code> kiến trúc × <code>2</code> LLM backbones: <code>GPT-5.4-Nano</code> &amp; <code>Gemini-3.5-Flash-Lite</code>).
+  Tệp thô <code>results/benchmark_runs.jsonl</code> có 242 dòng gồm 2 lần thu thập One-Shot bị timeout WSL ở dòng 193 &amp; 196 đã được chạy lại sạch ở dòng 241 &amp; 242.
+</div>
+""",
+        unsafe_allow_html=True,
+    )
+
     summary_file = RESULTS_DIR / "summary_stats.json"
     if summary_file.exists():
-        st.subheader("Bảng tổng hợp số liệu Benchmark")
+        st.subheader("1. Bảng tổng hợp hiệu năng & độ chính xác (Summary Statistics)")
         df_sum = pd.read_json(summary_file)
         st.dataframe(df_sum, width="stretch")
     else:
         st.warning("Chưa có `results/summary_stats.json`. Hãy chạy `py -3 scripts/analyze_and_plot.py`.")
 
-    mcn_file = RESULTS_DIR / "mcnemar_stats.json"
-    if mcn_file.exists():
-        st.subheader("Kiểm định cặp McNemar (Single-Agent vs Multi-Agent)")
-        st.dataframe(pd.read_json(mcn_file), width="stretch")
+    col_stat1, col_stat2 = st.columns(2)
+    with col_stat1:
+        mcn_file = RESULTS_DIR / "mcnemar_stats.json"
+        if mcn_file.exists():
+            st.subheader("2. Kiểm định cặp McNemar (Single-Agent vs Multi-Agent)")
+            st.dataframe(pd.read_json(mcn_file), width="stretch")
+            st.caption(
+                "Kiểm định McNemar chính xác (two-sided exact binomial test) trên cùng 40 kịch bản ghép cặp. "
+                "Giá trị p > 0.05 ở cả hai model cho thấy chưa có khác biệt có ý nghĩa thống kê giữa Single-Agent và Multi-Agent."
+            )
 
-    ver_file = RESULTS_DIR / "verifier_impact.json"
-    if ver_file.exists():
-        st.subheader("Phân tích Verifier (Multi-Agent) theo số vòng kiểm chứng thực tế")
-        st.dataframe(pd.read_json(ver_file), width="stretch")
-        st.caption(
-            "Not Verified (vr=0): Planner hết ngân sách trước khi FINALIZE nên đi thẳng FORCE_FINAL, "
-            "chưa từng đến Verifier — không phải được duyệt vòng 1. Đây là thống kê mô tả có selection bias, "
-            "không phải bằng chứng nhân quả Verifier làm tăng độ chính xác."
-        )
+    with col_stat2:
+        ver_file = RESULTS_DIR / "verifier_impact.json"
+        if ver_file.exists():
+            st.subheader("3. Phân tích Verifier (Multi-Agent) theo số vòng kiểm chứng")
+            st.dataframe(pd.read_json(ver_file), width="stretch")
+            st.caption(
+                "Not Verified (vr=0): Planner hết ngân sách trước khi FINALIZE nên đi thẳng FORCE_FINAL, "
+                "chưa từng đến Verifier — không phải được duyệt vòng 1. Đây là thống kê mô tả có selection bias, "
+                "không phải bằng chứng nhân quả."
+            )
 
     if CHARTS_DIR.exists():
-        for img in sorted(CHARTS_DIR.glob("*.png")):
-            st.image(str(img), caption=img.name, width="stretch")
+        st.subheader("4. Biểu đồ phân tích thực nghiệm (Benchmark v3)")
+        imgs = sorted(CHARTS_DIR.glob("*.png"))
+        for i in range(0, len(imgs), 2):
+            c_left, c_right = st.columns(2)
+            with c_left:
+                st.image(str(imgs[i]), caption=imgs[i].name, width="stretch")
+            if i + 1 < len(imgs):
+                with c_right:
+                    st.image(str(imgs[i + 1]), caption=imgs[i + 1].name, width="stretch")
