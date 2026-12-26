@@ -1,0 +1,18 @@
+test_analyze_and_plot_outputs_exist (test_project.TestProjectSuite.test_analyze_and_plot_outputs_exist) ... ok
+test_analyzer_separates_unanswered_api_errors (test_project.TestProjectSuite.test_analyzer_separates_unanswered_api_errors) ... ok
+test_evaluate_run_rules (test_project.TestProjectSuite.test_evaluate_run_rules) ... ok
+test_extract_harmony_tool_calls (test_project.TestProjectSuite.test_extract_harmony_tool_calls) ... ok
+test_fault_cases_count_and_no_hint_leakage (test_project.TestProjectSuite.test_fault_cases_count_and_no_hint_leakage) ... ok
+test_oneshot_collect_full_dump (test_project.TestProjectSuite.test_oneshot_collect_full_dump) ... ok
+test_parse_diagnosis_json_accepts_valid_fenced_and_plain (test_project.TestProjectSuite.test_parse_diagnosis_json_accepts_valid_fenced_and_plain) ... ok
+test_parse_diagnosis_json_rejects_tool_args (test_project.TestProjectSuite.test_parse_diagnosis_json_rejects_tool_args) ... ok
+test_tools_and_lab_health (test_project.TestProjectSuite.test_tools_and_lab_health) ... ok
+test_topology_generator_scales (test_project.TestProjectSuite.test_topology_generator_scales) ... ok
+test_verifier_impact_buckets_and_final_labels (test_project.TestProjectSuite.test_verifier_impact_buckets_and_final_labels) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 3.864s
+
+OK
+ model_label  system_label  n  n_answered  n_errors  top1_device_pct  root_cause_pct  strict_joint_pct  strict_joint_answered_pct  evidence_backed_pct  avg_tokens  avg_cost_usd  avg_latency_s  avg_tools
+GPT-5.4-Nano One-Shot Dump  2           1         1             50.0            50.0              50.0                      100.0                 50.0        50.0           0.0            1.0        0.0

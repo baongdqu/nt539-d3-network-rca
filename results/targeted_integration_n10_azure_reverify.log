@@ -1,0 +1,7 @@
+test_oneshot_collect_full_dump (tests.test_project.TestProjectSuite.test_oneshot_collect_full_dump) ... ok
+test_tools_and_lab_health (tests.test_project.TestProjectSuite.test_tools_and_lab_health) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 2.941s
+
+OK
