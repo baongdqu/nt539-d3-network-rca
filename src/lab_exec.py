@@ -2,7 +2,15 @@ import os
 import subprocess
 import time
 from typing import List, Tuple
-from src.config import CLAB_PREFIX, DEFAULT_TIMEOUT_SEC, LAB_DIR, VALID_NODES, WSL_DISTRO
+from src.config import (
+    CLAB_PREFIX,
+    DEFAULT_TIMEOUT_SEC,
+    LAB_DIR,
+    ROUTER_COUNT,
+    VALID_NODES,
+    VALID_ROUTERS,
+    WSL_DISTRO,
+)
 
 IS_WINDOWS = os.name == "nt"
 
@@ -42,7 +50,7 @@ def docker_exec(node: str, cmd_args: List[str], timeout: int = DEFAULT_TIMEOUT_S
 def vtysh_exec(node: str, vtysh_cmd: str, timeout: int = DEFAULT_TIMEOUT_SEC) -> Tuple[int, str]:
     """Run a FRR vtysh command on a router node."""
     node = _validate_node(node)
-    if node not in ["R1", "R2", "R3", "R4", "R5", "R6"]:
+    if node not in VALID_ROUTERS:
         return 1, f"Node {node} is a host, not an FRR router."
     return docker_exec(node, ["vtysh", "-c", vtysh_cmd], timeout=timeout)
 
@@ -66,12 +74,21 @@ def lab_health_check(wait_sec: int = 25, check_primary_path: bool = True) -> boo
 
 def lab_redeploy() -> bool:
     """Destroy and redeploy the Containerlab topology, then wait for convergence."""
-    bash_cmd = "service docker status >/dev/null 2>&1 || service docker start; containerlab deploy -t topology.clab.yml --reconfigure"
+    # A fresh clean redeploy is more reliable than --reconfigure on a partially
+    # running large lab (observed to hang with 72 containers already present).
+    bash_cmd = (
+        "service docker status >/dev/null 2>&1 || service docker start; "
+        "containerlab destroy -t topology.clab.yml --cleanup >/dev/null 2>&1 || true; "
+        "containerlab deploy -t topology.clab.yml --reconfigure"
+    )
     if IS_WINDOWS:
         cmd = ["wsl", "-d", WSL_DISTRO, "-u", "root", "--cd", str(LAB_DIR), "--", "bash", "-c", bash_cmd]
     else:
-        cmd = ["bash", "-c", f"cd '{LAB_DIR}' && containerlab deploy -t topology.clab.yml --reconfigure"]
-    proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=180)
+        # Dùng cùng quy trình destroy sạch rồi deploy lại như trên Windows;
+        # chỉ chạy --reconfigure trên lab đang dở dang đã từng bị treo ở quy mô lớn.
+        cmd = ["bash", "-c", f"cd '{LAB_DIR}' && {bash_cmd}"]
+    deploy_timeout = max(360, 300 + 8 * ROUTER_COUNT)
+    proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=deploy_timeout)
     if proc.returncode != 0:
         return False
-    return lab_health_check(wait_sec=60, check_primary_path=True)
+    return lab_health_check(wait_sec=max(90, 90 + 2 * ROUTER_COUNT), check_primary_path=True)

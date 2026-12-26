@@ -1,0 +1,18 @@
+[
+  {
+    "model":"GPT-5.4-Nano",
+    "both_pass":1,
+    "multi_wins":4,
+    "single_wins":5,
+    "both_fail":30,
+    "mcnemar_p":1.0
+  },
+  {
+    "model":"Gemini-3.5-Flash-Lite",
+    "both_pass":8,
+    "multi_wins":6,
+    "single_wins":7,
+    "both_fail":19,
+    "mcnemar_p":1.0
+  }
+]

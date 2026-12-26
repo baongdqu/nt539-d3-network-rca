@@ -2,14 +2,15 @@ import json
 import time
 from typing import Any, Dict, List, TypedDict
 from langgraph.graph import END, START, StateGraph
-from src.config import MAX_TOOL_CALLS
+from src.config import MAX_TOOL_CALLS, ROUTER_RANGE
 from src.faults import FaultCase
 from src.llm import chat_completion, load_topology_meta_str, parse_diagnosis_json
 from src.schemas import AgentRunResult
 from src.tools import OPENAI_TOOLS, TOOL_MAP
 
 SYSTEM_PROMPT = """You are an autonomous Network Troubleshooting Agent (ReAct).
-Given an incident symptom and topology metadata, use ONLY the 7 declared read-only CLI tools (tool_ping, tool_traceroute, tool_show_ip_route, tool_show_ip_ospf_neighbor, tool_show_ip_bgp_summary, tool_show_running_config, tool_check_interface_status) to isolate and identify the SINGLE faulty router (R1-R6) and root cause. Do NOT invent non-existent tools like tool_ssh.
+Given an incident symptom and topology metadata, use ONLY the 7 declared read-only CLI tools (tool_ping, tool_traceroute, tool_show_ip_route, tool_show_ip_ospf_neighbor, tool_show_ip_bgp_summary, tool_show_running_config, tool_check_interface_status) to isolate and identify the SINGLE faulty router (__RANGE__) and root cause. Do NOT invent non-existent tools like tool_ssh.
+Scale note: R1-R6 are the two-AS core; additional routers up to __RANGE__ are OSPF-only aggregation/access sites attached to that core. If evidence points to one of them, inspect it and its neighbors too.
 
 Troubleshooting Strategy:
 1. Use binary-search / path-isolation along the active path (H1->R1->R2->R4->R6->H2, or backup R1->R3->R5->R6 if primary is in maintenance).
@@ -27,7 +28,7 @@ Valid fault_category values (EXACT):
 
 When you have verified the root cause with CLI evidence, respond ONLY with valid JSON:
 {
-  "faulty_device": "R1|R2|R3|R4|R5|R6",
+  "faulty_device": "single router name in __RANGE__, e.g. R2",
   "fault_category": "Physical_Link|OSPF_Error|BGP_Error|ACL_Error|Interface_IP_Error",
   "fault_subcategory": "short_name",
   "root_cause_explanation": "concise technical explanation",
@@ -38,7 +39,7 @@ When you have verified the root cause with CLI evidence, respond ONLY with valid
 FINAL_SYSTEM_PROMPT = """You are a Network RCA synthesizer. Tools are DISABLED—do NOT call or mention any tool syntax.
 Based ONLY on the collected CLI evidence, output a single valid JSON object with EXACT keys:
 {
-  "faulty_device": "R1|R2|R3|R4|R5|R6",
+  "faulty_device": "single router name in __RANGE__, e.g. R2",
   "fault_category": "Physical_Link|OSPF_Error|BGP_Error|ACL_Error|Interface_IP_Error",
   "fault_subcategory": "short_name",
   "root_cause_explanation": "concise technical explanation",
@@ -46,6 +47,8 @@ Based ONLY on the collected CLI evidence, output a single valid JSON object with
   "recommended_fix": "concise fix"
 }
 Use ONLY one of those 5 exact fault_category strings."""
+SYSTEM_PROMPT = SYSTEM_PROMPT.replace("__RANGE__", ROUTER_RANGE)
+FINAL_SYSTEM_PROMPT = FINAL_SYSTEM_PROMPT.replace("__RANGE__", ROUTER_RANGE)
 
 
 class SingleAgentState(TypedDict):

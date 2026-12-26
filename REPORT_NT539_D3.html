@@ -5,31 +5,31 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BÁO CÁO ĐỒ ÁN CUỐI KỲ NT539.R11 - ĐỀ TÀI D3</title>
 <style>
-  @page { size: A4 portrait; margin: 16mm 14mm 16mm 14mm; }
+  @page { size: A4 portrait; margin: 11mm 11mm 11mm 11mm; }
   *, *::before, *::after { box-sizing: border-box; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     font-size: 10pt;
     line-height: 1.6;
-    color: #1e293b;
+    color: #000000;
     max-width: 860px;
     margin: 0 auto;
     padding: 30px 24px;
-    background: #fff;
+    background: #ffffff;
   }
   
   /* Header & Document Title */
-  .doc-header { text-align: center; border-bottom: 3px double #1e3a8a; padding-bottom: 12px; margin-bottom: 20px; }
-  .institution { font-size: 10pt; font-weight: 700; color: #1e3a8a; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
-  .doc-title { font-size: 16pt; font-weight: 800; color: #0f172a; margin: 10px 0 6px; line-height: 1.35; }
-  .doc-subtitle { font-size: 11pt; font-weight: 600; color: #2563eb; margin-bottom: 12px; }
+  .doc-header { text-align: center; border-bottom: 3px double #000000; padding-bottom: 12px; margin-bottom: 20px; }
+  .institution { font-size: 10pt; font-weight: 700; color: #000000; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+  .doc-title { font-size: 16pt; font-weight: 800; color: #000000; margin: 10px 0 6px; line-height: 1.35; }
+  .doc-subtitle { font-size: 11pt; font-weight: 600; color: #111111; margin-bottom: 12px; }
   
   /* Metadata Card */
   .meta-grid {
-    background: #f8fafc;
-    border: 1px solid #cbd5e1;
-    border-left: 5px solid #1d4ed8;
-    border-radius: 6px;
+    background: #ffffff;
+    border: 1px solid #444444;
+    border-left: 4px solid #000000;
+    border-radius: 4px;
     padding: 12px 18px;
     margin-bottom: 24px;
     font-size: 9.5pt;
@@ -38,64 +38,97 @@
     gap: 8px 16px;
   }
   .meta-grid div { line-height: 1.45; }
-  .meta-grid strong { color: #0f172a; }
+  .meta-grid strong { color: #000000; }
 
   /* Table of Contents */
   .toc-box {
-    background: #f1f5f9;
-    border: 1px solid #e2e8f0;
-    border-radius: 6px;
+    background: #ffffff;
+    border: 1px solid #444444;
+    border-radius: 4px;
     padding: 14px 20px;
     margin-bottom: 28px;
     font-size: 9.2pt;
   }
-  .toc-title { font-weight: 700; color: #1e3a8a; font-size: 10pt; text-transform: uppercase; margin-bottom: 8px; border-bottom: 1px solid #cbd5e1; padding-bottom: 4px; }
+  .toc-title { font-weight: 700; color: #000000; font-size: 10pt; text-transform: uppercase; margin-bottom: 8px; border-bottom: 1px solid #444444; padding-bottom: 4px; }
   .toc-list { list-style: none; padding-left: 0; margin: 0; column-count: 2; column-gap: 24px; }
   .toc-list li { margin-bottom: 5px; }
-  .toc-list a { color: #2563eb; text-decoration: none; font-weight: 500; }
-  .toc-list a:hover { text-decoration: underline; color: #1d4ed8; }
+  .toc-list a { color: #000000; text-decoration: none; font-weight: 500; }
+  .toc-list a:hover { text-decoration: underline; color: #000000; }
 
   /* Headings */
-  h1, h2, h3, h4 { color: #1e3a8a; font-weight: 700; }
-  h2 { font-size: 12.5pt; border-bottom: 1.5px solid #94a3b8; padding-bottom: 4px; margin-top: 26px; margin-bottom: 12px; page-break-after: avoid; }
-  h3 { font-size: 10.8pt; margin-top: 18px; margin-bottom: 8px; color: #1e40af; page-break-after: avoid; }
-  h4 { font-size: 10pt; margin-top: 12px; margin-bottom: 6px; color: #334155; page-break-after: avoid; }
+  h1, h2, h3, h4 { color: #000000; font-weight: 700; }
+  h2 { font-size: 12.5pt; border-bottom: 1.5px solid #000000; padding-bottom: 4px; margin-top: 26px; margin-bottom: 12px; page-break-after: avoid; }
+  #refs { break-before: page; page-break-before: always; }
+  h3 { font-size: 10.8pt; margin-top: 18px; margin-bottom: 8px; color: #000000; page-break-after: avoid; }
+  h4 { font-size: 10pt; margin-top: 12px; margin-bottom: 6px; color: #111111; page-break-after: avoid; }
   p { text-align: justify; margin: 8px 0; }
   ul, ol { margin: 6px 0 10px; padding-left: 22px; }
   li { margin-bottom: 4px; text-align: justify; }
 
   /* Data Tables */
   table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 8.8pt; page-break-inside: avoid; }
-  th, td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: left; vertical-align: middle; }
-  th { background: #f1f5f9; font-weight: 700; color: #0f172a; border-bottom: 2px solid #94a3b8; }
-  tbody tr:nth-child(even) { background: #f8fafc; }
-  tbody tr:hover { background: #f1f5f9; }
+  th, td { border: 1px solid #444444; padding: 6px 8px; text-align: left; vertical-align: middle; color: #000000; }
+  th { background: #f2f2f2; font-weight: 700; color: #000000; border-bottom: 2px solid #000000; }
+  tbody tr:nth-child(even) { background: #fafafa; }
+  tbody tr:hover { background: #f2f2f2; }
 
   /* Figures & Diagrams */
   .figure { text-align: center; margin: 18px 0; page-break-inside: avoid; }
-  .figure img { max-width: 98%; border: 1px solid #cbd5e1; border-radius: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
-  .caption { font-size: 8.8pt; color: #475569; margin-top: 6px; font-style: italic; font-weight: 500; }
+  .figure img { max-width: 98%; border: 1px solid #666666; border-radius: 6px; }
+  .caption { font-size: 8.8pt; color: #111111; margin-top: 6px; font-style: italic; font-weight: 500; }
 
   /* Code & Syntax */
-  code { background: #f1f5f9; color: #0f172a; padding: 1.5px 5px; border-radius: 3.5px; font-family: "Cascadia Code", Consolas, "Courier New", monospace; font-size: 8.6pt; border: 1px solid #e2e8f0; }
-  pre { background: #0f172a; color: #f8fafc; padding: 12px 16px; border-radius: 6px; font-family: "Cascadia Code", Consolas, monospace; font-size: 8.5pt; overflow-x: auto; line-height: 1.45; margin: 10px 0; }
+  code { background: #f4f4f4; color: #000000; padding: 1.5px 5px; border-radius: 3.5px; font-family: "Cascadia Code", Consolas, "Courier New", monospace; font-size: 8.6pt; border: 1px solid #cccccc; }
+  pre { background: #fafafa; color: #000000; border: 1px solid #444444; padding: 12px 16px; border-radius: 4px; font-family: "Cascadia Code", Consolas, monospace; font-size: 8.5pt; white-space: pre-wrap; overflow-wrap: anywhere; overflow-x: visible; line-height: 1.45; margin: 10px 0; }
+  pre code { background: transparent; color: inherit; border: none; padding: 0; font-size: inherit; }
 
   /* Callouts & Case Studies */
-  .callout-note { background: #eff6ff; border-left: 4px solid #2563eb; padding: 10px 14px; margin: 12px 0; font-size: 9.2pt; border-radius: 0 4px 4px 0; page-break-inside: avoid; }
-  .case-box { border-radius: 6px; padding: 12px 16px; margin: 14px 0; font-size: 9.2pt; page-break-inside: avoid; }
-  .case-box.success { background: #f0fdf4; border: 1px solid #bbf7d0; border-left: 5px solid #16a34a; }
-  .case-box.info { background: #eff6ff; border: 1px solid #bfdbfe; border-left: 5px solid #2563eb; }
-  .case-box.warning { background: #fffbeb; border: 1px solid #fef08a; border-left: 5px solid #d97706; }
-  .case-header { font-weight: 700; font-size: 9.8pt; margin-bottom: 6px; color: #0f172a; }
-  .trace-title { font-weight: 700; font-size: 9pt; margin-top: 8px; color: #334155; text-transform: uppercase; letter-spacing: 0.3px; }
-  .trace-list { padding-left: 18px; margin: 4px 0; font-size: 8.8pt; color: #334155; }
+  .callout-note { background: #ffffff; border: 1px solid #888888; border-left: 4px solid #000000; color: #000000; padding: 10px 14px; margin: 12px 0; font-size: 9.2pt; border-radius: 0 4px 4px 0; page-break-inside: avoid; }
+  .case-box { background: #ffffff; border: 1px solid #666666; border-left: 4px solid #000000; border-radius: 4px; padding: 12px 16px; margin: 14px 0; font-size: 9.2pt; page-break-inside: avoid; color: #000000; }
+  .case-box.success, .case-box.info, .case-box.warning { background: #ffffff; border: 1px solid #666666; border-left: 4px solid #000000; }
+  .case-header { font-weight: 700; font-size: 9.8pt; margin-bottom: 6px; color: #000000; }
+  .trace-title { font-weight: 700; font-size: 9pt; margin-top: 8px; color: #000000; text-transform: uppercase; letter-spacing: 0.3px; }
+  .trace-list { padding-left: 18px; margin: 4px 0; font-size: 8.8pt; color: #111111; }
   .trace-list li { margin-bottom: 3px; font-family: system-ui, -apple-system, sans-serif; }
 
-  /* Print Optimization */
+  .fig-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 10px 0;
+    page-break-inside: avoid;
+  }
+  .fig-grid .figure { margin: 0; }
+  .fig-grid .figure img { max-width: 100%; max-height: 205px; object-fit: contain; }
+  .figure-compact img { max-height: 195px; width: auto; }
+
+  /* Print Optimization (Compact <= 10 pages A4) */
   @media print {
-    body { max-width: 100%; padding: 0; font-size: 9.5pt; }
+    @page { size: A4 portrait; margin: 11mm 11mm 11mm 11mm; }
+    body { max-width: 100%; padding: 0; font-size: 8.8pt; line-height: 1.42; }
+    .doc-header { padding-bottom: 8px; margin-bottom: 10px; }
+    .doc-title { font-size: 14pt; margin: 6px 0 4px; }
+    .doc-subtitle { font-size: 9.8pt; margin-bottom: 6px; }
+    .meta-grid { padding: 8px 12px; margin-bottom: 12px; gap: 4px 12px; font-size: 8.5pt; }
     .toc-box { display: none; }
-    h2 { page-break-after: avoid; }
+    h2 { font-size: 11.2pt; margin-top: 14px; margin-bottom: 6px; page-break-after: avoid; }
+    h3 { font-size: 9.8pt; margin-top: 10px; margin-bottom: 4px; page-break-after: avoid; }
+    p { margin: 5px 0; }
+    ul, ol { margin: 4px 0 6px; }
+    li { margin-bottom: 2px; }
+    table { margin: 8px 0; font-size: 8.1pt; }
+    th, td { padding: 4px 6px; }
+    .figure { margin: 8px 0; page-break-inside: avoid; }
+    .fig-grid { gap: 10px; margin: 8px 0; }
+    .fig-grid .figure img { max-height: 180px; }
+    .figure-compact img { max-height: 175px; }
+    .caption { font-size: 8pt; margin-top: 3px; }
+    .callout-note { padding: 7px 10px; margin: 8px 0; font-size: 8.4pt; }
+    .case-box { padding: 8px 12px; margin: 8px 0; font-size: 8.4pt; page-break-inside: avoid; }
+    .case-header { font-size: 9pt; margin-bottom: 4px; }
+    .trace-list { font-size: 8pt; }
+    pre { padding: 8px 12px; font-size: 8pt; margin: 6px 0; }
+    h2, h3 { page-break-after: avoid; }
     .figure, table, .case-box { page-break-inside: avoid; }
   }
 </style>
@@ -114,8 +147,8 @@
   <div><strong>Thành viên 1:</strong> Nguyễn Duy Quốc Bảo (23520119)</div>
   <div><strong>Thành viên 2:</strong> Huỳnh Vũ Khánh Hưng (24520592)</div>
   <div><strong>Môi trường Thực nghiệm:</strong> Containerlab v0.83.0 + FRRouting 10.3.1</div>
-  <div><strong>Hạ tầng Thực thi:</strong> WSL2 Ubuntu 24.04 LTS (6 Router, 2 Host)</div>
-  <div><strong>Quy mô Thực nghiệm:</strong> 240 bản ghi hợp lệ cuối cùng sạch (40 ca × 3 kiến trúc × 2 model; log thô có 242 lần chạy gồm 2 lần timeout WSL đã chạy lại)</div>
+  <div><strong>Hạ tầng Thực thi:</strong> Baseline/N10/pilot: WSL2 Ubuntu 24.04 LTS; N70/N150 đầy đủ: Azure Standard_B4ms (4 vCPU, 15 GiB, Ubuntu 24.04.5)</div>
+  <div><strong>Quy mô Thực nghiệm:</strong> Baseline 240 bản ghi sạch (có 2 timeout WSL đã chạy lại); N10 đủ 240/240; N70 đủ 240/240 trên Azure; N150 đủ 240/240 dòng thô, trong đó 200 lượt trả lời và 40 lỗi HTTP 400 giới hạn context của Nano One-Shot (không phải ma trận 240 câu trả lời)</div>
   <div><strong>Mô hình Nền tảng:</strong> Gemini-3.5-Flash-Lite & GPT-5.4-Nano</div>
 </div>
 
@@ -142,18 +175,19 @@
     <li><a href="#sec5">5. Phân tích Định tính (Case Studies Thực tế)</a></li>
     <li><a href="#sec6">6. Thảo luận, Bài học & Định hướng</a></li>
     <li><a href="#sec7">7. Hướng dẫn Vận hành & Cài đặt</a></li>
+    <li><a href="#sec8">8. Mở rộng quy mô: N10, N70 &amp; N150 (bổ sung)</a></li>
     <li><a href="#refs">Tài liệu Tham khảo (References)</a></li>
   </ul>
 </div>
 
 <h2 id="abstract">Tóm tắt Báo cáo (Abstract)</h2>
 <p>
-  Đồ án thực hiện nghiên cứu thực nghiệm đối chứng định lượng và định tính giữa ba kiến trúc suy luận dựa trên Mô hình Ngôn ngữ Lớn (LLM) áp dụng cho bài toán tự động chẩn đoán và định vị nguyên nhân gốc rễ sự cố mạng (Network Root Cause Analysis - RCA): <strong>(1) One-Shot Full Dump</strong> (baseline nạp ngữ cảnh tĩnh không gọi công cụ), <strong>(2) Single-Agent ReAct</strong> (tác tử đơn tương tác theo vòng lặp Thought-Action-Observation), và <strong>(3) Multi-Agent LangGraph System</strong> (hệ đa tác tử phân vai Planner – Investigator – Verifier). Toàn bộ thực nghiệm được vận hành trên môi trường lab ảo hóa Containerlab với 6 router FRRouting 10.3.1 phân chia thành 2 Vùng Tự trị (Autonomous System - AS), chạy đồng thời giao thức OSPF nội vùng, eBGP liên vùng và bộ lọc gói <code>iptables</code>. Bộ benchmark bao gồm 40 kịch bản sự cố có kiểm soát thuộc 5 nhóm lỗi điển hình (Physical Link, OSPF, BGP, ACL, Interface IP) được thiết kế sạch không rò rỉ gợi ý đáp án. Thực nghiệm đánh giá 240 lượt chạy trên hai mô hình <code>google/gemini-3.5-flash-lite</code> và <code>openai/gpt-5.4-nano-2026-03-17</code> với ngân sách công bằng <code>MAX_TOOL_CALLS = 12</code>. Kết quả chỉ ra rằng trên mạng quy mô nhỏ (6 router), kiến trúc One-Shot Full Dump đạt độ chính xác cao nhất (60.0% trên Gemini) nhờ tận dụng cửa sổ ngữ cảnh lớn; trong khi ở nhóm Agent tương tác, Multi-Agent vượt Single-Agent +7.5% về độ chính xác Strict Joint trên Gemini (42.5% vs 35.0%) đồng thời <strong>tiết kiệm 60.5% lượng token tiêu thụ</strong> (22,985 vs 58,202) và <strong>giảm 46.6% chi phí USD</strong> nhờ cơ chế nén ngữ cảnh của Investigator.
+  Đồ án thực hiện nghiên cứu thực nghiệm đối chứng định lượng và định tính giữa ba kiến trúc suy luận dựa trên Mô hình Ngôn ngữ Lớn (LLM) áp dụng cho bài toán tự động chẩn đoán và định vị nguyên nhân gốc rễ sự cố mạng (Network Root Cause Analysis - RCA): <strong>(1) One-Shot Full Dump</strong> (baseline nạp ngữ cảnh tĩnh không gọi công cụ), <strong>(2) Single-Agent ReAct</strong> (tác tử đơn tương tác theo vòng lặp Thought-Action-Observation), và <strong>(3) Multi-Agent LangGraph System</strong> (hệ đa tác tử phân vai Planner – Investigator – Verifier). Toàn bộ thực nghiệm được vận hành trên môi trường lab ảo hóa Containerlab với 6 router FRRouting 10.3.1 phân chia thành 2 Vùng Tự trị (Autonomous System - AS), chạy đồng thời giao thức OSPF nội vùng, eBGP liên vùng và bộ lọc gói <code>iptables</code>. Bộ benchmark bao gồm 40 kịch bản sự cố có kiểm soát thuộc 5 nhóm lỗi điển hình (Physical Link, OSPF, BGP, ACL, Interface IP) được thiết kế sạch không rò rỉ gợi ý đáp án. Thực nghiệm đánh giá 240 lượt chạy trên hai mô hình <code>google/gemini-3.5-flash-lite</code> và <code>openai/gpt-5.4-nano-2026-03-17</code> với ngân sách công bằng <code>MAX_TOOL_CALLS = 12</code>. <strong>Trên baseline 6 router</strong> (Mục 1–7, giữ nguyên), One-Shot Full Dump dẫn Strict Joint (60.0% ở Gemini); trong nhóm Agent tương tác, Multi-Agent hơn Single-Agent +7.5 điểm Strict Joint trên Gemini (42.5% so với 35.0%) và <strong>tiết kiệm 60.5% token</strong> (22,985 so với 58,202) cùng <strong>46.6% chi phí</strong>. <strong>Chương trình mở rộng N150 trên Azure</strong> (Mục 8.7) có đủ 240 dòng thô nhưng chỉ 200 câu trả lời: 40 lỗi HTTP 400 đầu vào của Nano One-Shot vượt trần 272,000 token được báo N/A, không phải 0%. Trong các ô đo được, Gemini One-Shot dẫn Strict Joint 47.5% (Single 37.5%, Multi 35.0%); Nano Single 15.0% &gt; Multi 12.5% còn One-Shot N/A. Kiểm định McNemar cặp Single–Multi đều p=1.0; không suy rộng từ 40 ca cố định hay diễn giải N70–N150 như suy giảm năng lực.
 </p>
 
 <h2 id="sec1">1. Giới thiệu & Bối cảnh Nghiên cứu</h2>
 <p>
-  Trong hạ tầng mạng doanh nghiệp và Trung tâm Dữ liệu (Data Center) hiện đại, các sự cố gián đoạn kết nối gây ra thiệt hại tài chính và uy tín nghiêm trọng. Chỉ số Thời gian Trung bình Khôi phục Dịch vụ (Mean Time to Repair - MTTR) phụ thuộc tới 70–80% vào giai đoạn **định vị nguyên nhân gốc rễ (Root Cause Analysis - RCA)**. Truyền thống, kỹ sư vận hành mạng (NetOps/SRE) phải thực thi hàng chục lệnh CLI kiểm tra thủ công trên nhiều thiết bị mạng, đọc log cấu hình cồng kềnh và tổng hợp thông tin bằng kinh nghiệm cá nhân.
+  Trong hạ tầng mạng doanh nghiệp và Trung tâm Dữ liệu (Data Center) hiện đại, các sự cố gián đoạn kết nối gây ra thiệt hại tài chính và uy tín nghiêm trọng. Chỉ số Thời gian Trung bình Khôi phục Dịch vụ (Mean Time to Repair - MTTR) phụ thuộc tới 70–80% vào giai đoạn <strong>định vị nguyên nhân gốc rễ (Root Cause Analysis - RCA)</strong>. Truyền thống, kỹ sư vận hành mạng (NetOps/SRE) phải thực thi hàng chục lệnh CLI kiểm tra thủ công trên nhiều thiết bị mạng, đọc log cấu hình cồng kềnh và tổng hợp thông tin bằng kinh nghiệm cá nhân.
 </p>
 <p>
   Sự phát triển của Mô hình Ngôn ngữ Lớn (LLM) mở ra khả năng tự động hóa quy trình RCA thông qua các Tác tử Thông minh (Autonomous Agents). Tuy nhiên, câu hỏi khoa học cốt lõi cần giải quyết trong Đề tài <strong>D3</strong> là: <em>Với cùng một mô hình nền tảng, cùng môi trường lab và cùng bộ công cụ CLI chỉ đọc, kiến trúc Multi-Agent phân vai chuyên biệt có thực sự vượt trội hơn Single-Agent ReAct truyền thống hay chỉ làm gia tăng chi phí giao tiếp và độ trễ?</em>
@@ -230,7 +264,7 @@
 
 <h3 id="sec2-3">2.3. Bộ 40 Kịch bản Sự cố Mạng (Clean Benchmark v3)</h3>
 <p>
-  Bộ dữ liệu benchmark gồm 40 kịch bản sự cố có kiểm soát được gieo tự động bằng code Python và khôi phục sạch sẽ sau mỗi lượt kiểm thử. Nhằm đảm bảo tính khách quan tuyệt đối, câu triệu chứng (symptom) truyền cho Agent **đã được loại bỏ hoàn toàn các gợi ý lộ đáp án (Hint-Leakage Free)**, chỉ mô tả hiện tượng góc nhìn end-user (ví dụ: <em>"Host H1 (10.1.1.10) cannot reach HTTP server H2 (10.2.2.20) on port 80"</em>).
+  Bộ dữ liệu benchmark gồm 40 kịch bản sự cố có kiểm soát được gieo tự động bằng code Python và khôi phục sạch sẽ sau mỗi lượt kiểm thử. Nhằm đảm bảo tính khách quan tuyệt đối, câu triệu chứng (symptom) truyền cho Agent <strong>đã được loại bỏ hoàn toàn các gợi ý lộ đáp án (Hint-Leakage Free)</strong>, chỉ mô tả hiện tượng góc nhìn end-user (ví dụ: <em>"Host H1 (10.1.1.10) cannot reach HTTP server H2 (10.2.2.20) on port 80"</em>).
 </p>
 <table>
   <thead>
@@ -254,7 +288,7 @@
 
 <h3 id="sec3-2">3.2. Single-Agent ReAct Loop</h3>
 <p>
-  Kiến trúc Single-Agent vận hành theo vòng lặp ReAct (Reasoning + Acting) chuẩn. Tác tử nhận mô tả triệu chứng, tự lập luận (Thought) và phát lệnh gọi công cụ (Action). Toàn bộ kết quả CLI thô được nối dồn vào biến `messages` của cửa sổ ngữ cảnh. Trần ngắt cứng được khống chế ở `MAX_TOOL_CALLS = 12`. Khi chạm trần, tác tử chuyển sang nút `force_final_node` với prompt đặc thù cấm gọi tool để ép ra kết luận JSON cuối cùng.
+  Kiến trúc Single-Agent vận hành theo vòng lặp ReAct (Reasoning + Acting) chuẩn. Tác tử nhận mô tả triệu chứng, tự lập luận (Thought) và phát lệnh gọi công cụ (Action). Toàn bộ kết quả CLI thô được nối dồn vào biến messages của cửa sổ ngữ cảnh. Trần ngắt cứng được khống chế ở MAX_TOOL_CALLS = 12. Khi chạm trần, tác tử chuyển sang nút force_final_node với prompt đặc thù cấm gọi tool để ép ra kết luận JSON cuối cùng.
 </p>
 
 <h3 id="sec3-3">3.3. Multi-Agent LangGraph System</h3>
@@ -262,9 +296,9 @@
   Hệ thống Multi-Agent được thiết kế trên framework LangGraph dưới dạng Máy Trạng thái (State Machine) gồm 3 tác tử phối hợp nhịp nhàng:
 </p>
 <ul>
-  <li><strong>Planner Node (Lead Architect):</strong> Tiếp nhận triệu chứng, thực thi chiến thuật khoanh vùng nhị phân (binary-search) theo đường truyền mạng, phân công nhiệm vụ cụ thể cho Investigator. Đưa ra quyết định `INVESTIGATE` hoặc `FINALIZE`.</li>
-  <li><strong>Investigator Node (CLI Specialist):</strong> Tiếp nhận nhiệm vụ từ Planner, trực tiếp gọi các công cụ CLI (tối đa 3-4 tools/lượt), sau đó thực hiện **nén ngữ cảnh (Context Summarization)** — trích xuất sự thật kỹ thuật thuần túy, loại bỏ hoàn toàn nhiễu và ký tự thừa trước khi phản hồi Planner.</li>
-  <li><strong>Verifier Node (Independent Auditor):</strong> Thẩm định độc lập bằng chứng CLI thu thập được đối chiếu với đề xuất chẩn đoán của Planner. Trả về `APPROVED` nếu bằng chứng đắc lực, hoặc `REJECTED` kèm lý do kỹ thuật bắt buộc Planner phải điều tra tiếp.</li>
+  <li><strong>Planner Node (Lead Architect):</strong> Tiếp nhận triệu chứng, thực thi chiến thuật khoanh vùng nhị phân (binary-search) theo đường truyền mạng, phân công nhiệm vụ cụ thể cho Investigator. Đưa ra quyết định INVESTIGATE hoặc FINALIZE.</li>
+  <li><strong>Investigator Node (CLI Specialist):</strong> Tiếp nhận nhiệm vụ từ Planner, trực tiếp gọi các công cụ CLI (tối đa 3-4 tools/lượt), sau đó thực hiện <strong>nén ngữ cảnh (Context Summarization)</strong> — trích xuất sự thật kỹ thuật thuần túy, loại bỏ hoàn toàn nhiễu và ký tự thừa trước khi phản hồi Planner.</li>
+  <li><strong>Verifier Node (Independent Auditor):</strong> Thẩm định độc lập bằng chứng CLI thu thập được đối chiếu với đề xuất chẩn đoán của Planner. Trả về APPROVED nếu bằng chứng đắc lực, hoặc REJECTED kèm lý do kỹ thuật bắt buộc Planner phải điều tra tiếp.</li>
 </ul>
 
 <div class="figure">
@@ -289,11 +323,11 @@
   <div class="caption">Hình 2: So sánh Luồng thực thi của Single-Agent ReAct và Multi-Agent LangGraph System.</div>
 </div>
 
-<h2 id="sec4">4. Kết quả Thực nghiệm & Phân tích Định lượng</h2>
+<h2 id="sec4">4. Kết quả Thực nghiệm &amp; Phân tích Định lượng (baseline 6 router)</h2>
 
 <h3 id="sec4-1">4.1. Bảng Số liệu Hiệu năng Toàn cục</h3>
 <p>
-  Bảng 1 tổng hợp toàn bộ kết quả đo lường từ 240 lượt đánh giá thực nghiệm sạch (40 ca × 3 kiến trúc × 2 mô hình backbone LLM):
+  Bảng 1 tổng hợp toàn bộ kết quả đo lường baseline 6 router từ 240 lượt đánh giá thực nghiệm sạch (40 ca × 3 kiến trúc × 2 mô hình backbone LLM); các kết quả mở rộng và bản N150 cuối nằm riêng ở Mục 8:
 </p>
 <table><thead><tr><th>Model Backbone</th><th>Kiến trúc Agent</th><th>N</th><th>Top-1 Dev</th><th>Root Cause</th><th>Strict Joint</th><th>Evidence-Backed</th><th>Avg Tokens</th><th>Avg Cost ($)</th><th>Latency (s)</th><th>Avg Tools</th></tr></thead><tbody><tr><td><code>GPT-5.4-Nano</code></td><td>Multi-Agent (LangGraph)</td><td>40</td><td>22.5%</td><td>45.0%</td><td><strong>10.0%</strong></td><td>10.0%</td><td>23,724</td><td>$0.00762</td><td>56.52s</td><td>12.0</td></tr><tr><td><code>GPT-5.4-Nano</code></td><td>One-Shot Dump</td><td>40</td><td>40.0%</td><td>45.0%</td><td><strong>40.0%</strong></td><td>40.0%</td><td>15,725</td><td>$0.00340</td><td>4.07s</td><td>0.0</td></tr><tr><td><code>GPT-5.4-Nano</code></td><td>Single-Agent (ReAct)</td><td>40</td><td>37.5%</td><td>25.0%</td><td><strong>17.5%</strong></td><td>17.5%</td><td>23,998</td><td>$0.00565</td><td>43.34s</td><td>11.95</td></tr><tr><td><code>Gemini-3.5-Flash-Lite</code></td><td>Multi-Agent (LangGraph)</td><td>40</td><td>55.0%</td><td>52.5%</td><td><strong>42.5%</strong></td><td>42.5%</td><td>22,985</td><td>$0.00988</td><td>36.12s</td><td>10.32</td></tr><tr><td><code>Gemini-3.5-Flash-Lite</code></td><td>One-Shot Dump</td><td>40</td><td>67.5%</td><td>72.5%</td><td><strong>60.0%</strong></td><td>60.0%</td><td>18,238</td><td>$0.00590</td><td>1.42s</td><td>0.0</td></tr><tr><td><code>Gemini-3.5-Flash-Lite</code></td><td>Single-Agent (ReAct)</td><td>40</td><td>57.5%</td><td>42.5%</td><td><strong>35.0%</strong></td><td>35.0%</td><td>58,202</td><td>$0.01851</td><td>37.42s</td><td>9.95</td></tr></tbody></table>
 
@@ -309,7 +343,7 @@
 </p>
 <table><thead><tr><th>Model Backbone</th><th>Cả hai Đúng (a)</th><th>Multi Thắng (b)</th><th>Single Thắng (c)</th><th>Cả hai Sai (d)</th><th>McNemar p-value (Two-tailed)</th></tr></thead><tbody><tr><td><code>GPT-5.4-Nano</code></td><td>1</td><td>3</td><td>6</td><td>30</td><td><strong>0.5078</strong></td></tr><tr><td><code>Gemini-3.5-Flash-Lite</code></td><td>7</td><td>10</td><td>7</td><td>16</td><td><strong>0.6291</strong></td></tr></tbody></table>
 <p>
-  <strong>Kết luận Kiểm định McNemar:</strong> Với $p = 0.6291$ trên Gemini-3.5-Flash-Lite và $p = 0.5078$ trên GPT-5.4-Nano (đều lớn hơn ngưỡng $0.05$), sự chênh lệch độ chính xác chẩn đoán giữa Single-Agent và Multi-Agent **chưa đạt mức có ý nghĩa thống kê**. Tuy nhiên, điểm khác biệt mang tính quyết định nằm ở hiệu năng tiêu thụ tài nguyên.
+  <strong>Kết luận Kiểm định McNemar:</strong> Với <em>p</em> = 0.6291 trên Gemini-3.5-Flash-Lite và <em>p</em> = 0.5078 trên GPT-5.4-Nano (đều lớn hơn ngưỡng 0.05), sự chênh lệch độ chính xác chẩn đoán giữa Single-Agent và Multi-Agent <strong>chưa đạt mức có ý nghĩa thống kê</strong>. Tuy nhiên, điểm khác biệt mang tính quyết định nằm ở hiệu năng tiêu thụ tài nguyên.
 </p>
 
 <h3 id="sec4-4">4.4. Phân tích Tác động & Mức độ Verifier</h3>
@@ -341,30 +375,34 @@
   <li><strong>Tốc độ thực thi:</strong> Multi-Agent đạt độ trễ trung bình 36.12s, tương đương với Single-Agent (37.42s).</li>
 </ul>
 
-<div class="figure">
-  <img src="results/charts/1_accuracy_comparison.png" alt="Accuracy Comparison">
-  <div class="caption">Hình 3: Biểu đồ So sánh Độ chính xác Chẩn đoán giữa 3 Kiến trúc trên 2 Model Backbone.</div>
+<div class="fig-grid">
+  <div class="figure">
+    <img src="results/charts/1_accuracy_comparison.png" alt="Accuracy Comparison">
+    <div class="caption">Hình 3: So sánh Độ chính xác Chẩn đoán giữa 3 Kiến trúc trên 2 Model.</div>
+  </div>
+  <div class="figure">
+    <img src="results/charts/2_accuracy_by_category.png" alt="Accuracy by Category">
+    <div class="caption">Hình 4: Độ chính xác Strict Joint theo 5 Nhóm Sự cố Mạng.</div>
+  </div>
 </div>
-<div class="figure">
-  <img src="results/charts/2_accuracy_by_category.png" alt="Accuracy by Category">
-  <div class="caption">Hình 4: Độ chính xác Strict Joint Accuracy phân tách theo 5 Nhóm Sự cố Mạng.</div>
+<div class="fig-grid">
+  <div class="figure">
+    <img src="results/charts/3_tokens_and_latency.png" alt="Tokens and Latency">
+    <div class="caption">Hình 5: Đánh đổi Lượng Token tiêu thụ và Độ trễ Trung bình (s).</div>
+  </div>
+  <div class="figure">
+    <img src="results/charts/4_tool_calls_distribution.png" alt="Tool Calls Distribution">
+    <div class="caption">Hình 6: Phân phối Số lượt gọi Công cụ CLI (Single vs Multi).</div>
+  </div>
 </div>
-<div class="figure">
-  <img src="results/charts/3_tokens_and_latency.png" alt="Tokens and Latency">
-  <div class="caption">Hình 5: Đánh đổi Lượng Token tiêu thụ và Độ trễ Chẩn đoán Trung bình (Giây).</div>
-</div>
-<div class="figure">
-  <img src="results/charts/4_tool_calls_distribution.png" alt="Tool Calls Distribution">
-  <div class="caption">Hình 6: Phân phối Số lượt gọi Công cụ CLI giữa Single-Agent và Multi-Agent.</div>
-</div>
-<div class="figure">
+<div class="figure figure-compact">
   <img src="results/charts/5_failure_modes.png" alt="Failure Modes">
   <div class="caption">Hình 7: Thống kê Phân bố Các Dạng Lỗi Thất bại (Failure Mode Breakdown).</div>
 </div>
 
 <h2 id="sec5">5. Phân tích Định tính (Case Studies Thực tế)</h2>
 <p>
-  Dưới đây là các trích đoạn nhật ký chẩn đoán (Dialogue Logs) thực tế được trích xuất từ tập dữ liệu thực nghiệm `results/benchmark_runs.jsonl`:
+  Dưới đây là các trích đoạn nhật ký chẩn đoán (Dialogue Logs) thực tế được trích xuất từ tập dữ liệu thực nghiệm <code>results/benchmark_runs.jsonl</code>:
 </p>
 
         <div class="case-box success">
@@ -378,12 +416,12 @@
           <ul class="trace-list">
             <li><strong>Planner:</strong> Check the active path H1 -&gt; R1 -&gt; R2 -&gt; R4 -&gt; R6 -&gt; H2 by testing ping and traceroute from H1, and checking interface status and OSPF/BGP neighbors on R1 and R2.</li><li><strong>Investigator:</strong> ### Key Technical Facts &amp; Findings
 
-1. **Ping Test (H1 -&gt; H2 / 10.2.0.2)**: 100% packet loss (3 packets transmitted, 0 received).
-2. **Traceroute (H1 -&gt; H2 / 10.2.0.2)**: 
-   - Hops 1, 2, 3 timeout (`*`).
-   - Hop 4 responds with `10.1.1.10 !H` (Destination Host Unreachable from </li><li><strong>Planner:</strong> Investigate R1 running-config to check if eth1 has an explicit shutdown configured or if it is a physical/layer 2 link issue, using tool_show_running_config(node=&#x27;R1&#x27;, section=&#x27;interfaces&#x27;).</li><li><strong>Investigator:</strong> **Summary of R1 Interface Configuration:**
-- `eth1` (`Link-to-H1`, `10.1.1.1/24`) does **not** have an explicit `shutdown` command configured.
-- `eth2` and `eth3` are also active without shutdown.</li><li><strong>Planner:</strong> Thiết bị: R1 | Nhóm: Physical_Link — Interface eth1 on R1 (connecting to H1) is operationally DOWN in ip link without any explicit administrative shutdown in running-config, indicating a physical link or layer 2 issue.</li><li><strong>Verifier:</strong> Evidence clearly shows R1&#x27;s eth1 is operationally down without an administrative shutdown, matching the Physical_Link category.</li>
+1. <strong>Ping Test (H1 -&gt; H2 / 10.2.0.2)</strong>: 100% packet loss (3 packets transmitted, 0 received).
+2. <strong>Traceroute (H1 -&gt; H2 / 10.2.0.2)</strong>: 
+   - Hops 1, 2, 3 timeout (*).
+   - Hop 4 responds with 10.1.1.10 !H (Destination Host Unreachable from </li><li><strong>Planner:</strong> Investigate R1 running-config to check if eth1 has an explicit shutdown configured or if it is a physical/layer 2 link issue, using tool_show_running_config(node=&#x27;R1&#x27;, section=&#x27;interfaces&#x27;).</li><li><strong>Investigator:</strong> <strong>Summary of R1 Interface Configuration:</strong>
+- eth1 (Link-to-H1, 10.1.1.1/24) does <strong>not</strong> have an explicit shutdown command configured.
+- eth2 and eth3 are also active without shutdown.</li><li><strong>Planner:</strong> Thiết bị: R1 | Nhóm: Physical_Link — Interface eth1 on R1 (connecting to H1) is operationally DOWN in ip link without any explicit administrative shutdown in running-config, indicating a physical link or layer 2 issue.</li><li><strong>Verifier:</strong> Evidence clearly shows R1&#x27;s eth1 is operationally down without an administrative shutdown, matching the Physical_Link category.</li>
           </ul>
         </div>
         
@@ -398,16 +436,16 @@
           <ul class="trace-list">
             <li><strong>Planner:</strong> Run traceroute from H1 to H2 and check interface status and packet loss across the primary path (R1, R2, R4, R6) using tool_ping and tool_show_interfaces.</li><li><strong>Investigator:</strong> ### Investigation Summary
 
-1. **Connectivity &amp; Path Status**:
-   - ICMP ping from `H1` to `H2` (`10.0.12.2`) resulted in **100% packet loss** (3 packets transmitted, 0 received).
-   - Traceroute from `H1` timed out completely.
+1. <strong>Connectivity &amp; Path Status</strong>:
+   - ICMP ping from H1 to H2 (10.0.12.2) resulted in <strong>100% packet loss</strong> (3 packets transmitted, 0 received).
+   - Traceroute from H1 timed out completely.
 
-2. **Interface States &amp; Packet Counters**:
+2. <strong>Interface States &amp; Packet Counters</strong>:
    - **H1</li><li><strong>Planner:</strong> Investigator: Check the active network traffic shaping / link conditions on R2 eth1 (or other active path interfaces) using tool_show_running_config or tc commands to check for intentional packet loss / netem simulation.</li><li><strong>Investigator:</strong> R2 interface link conditions and configuration:
-- **R2 eth1**: Has `qdisc netem` configured (active traffic shaping / link condition simulation). MTU is 9500.
-- **R2 eth2**: Has `qdisc noqueue`. MTU is 9500.
-- **R2 eth3**: Has `qdisc noqueue`. MTU is 9500.</li><li><strong>Planner:</strong> Investigator: Check the traffic control / netem parameters on R2 eth1 using tool_show_running_config or shell commands to see if packet loss is applied, or check if there is an ACL/firewall issue on the primary path.</li><li><strong>Investigator:</strong> - **Traffic Control (Netem)**: `netem` qdisc is actively applied on R2 interface `eth1` (`Link-to-R1`) with **60% packet loss** (`qdisc netem 8011: dev eth1 root refcnt 13 limit 1000 loss 60%`).
-- **Firewall / ACLs**: `iptables` filter rules on R2 show default policies as `ACCEPT</li><li><strong>Planner:</strong> Thiết bị: R2 | Nhóm: Physical_Link — An intentional or misconfigured traffic control rule (tc netem) is applied to R2 interface eth1, introducing 60% packet loss on the primary path between R1 and R2.</li><li><strong>Verifier:</strong> The fault category &#x27;Physical_Link&#x27; is not appropriate for a software-based traffic control (tc netem) configuration issue. Please use a valid fault category or correct the root cause classification.</li>
+- <strong>R2 eth1</strong>: Has qdisc netem configured (active traffic shaping / link condition simulation). MTU is 9500.
+- <strong>R2 eth2</strong>: Has qdisc noqueue. MTU is 9500.
+- <strong>R2 eth3</strong>: Has qdisc noqueue. MTU is 9500.</li><li><strong>Planner:</strong> Investigator: Check the traffic control / netem parameters on R2 eth1 using tool_show_running_config or shell commands to see if packet loss is applied, or check if there is an ACL/firewall issue on the primary path.</li><li><strong>Investigator:</strong> - <strong>Traffic Control (Netem)</strong>: netem qdisc is actively applied on R2 interface eth1 (Link-to-R1) with <strong>60% packet loss</strong> (qdisc netem 8011: dev eth1 root refcnt 13 limit 1000 loss 60%).
+- <strong>Firewall / ACLs</strong>: iptables filter rules on R2 show default policies as ACCEPT</li><li><strong>Planner:</strong> Thiết bị: R2 | Nhóm: Physical_Link — An intentional or misconfigured traffic control rule (tc netem) is applied to R2 interface eth1, introducing 60% packet loss on the primary path between R1 and R2.</li><li><strong>Verifier:</strong> The fault category &#x27;Physical_Link&#x27; is not appropriate for a software-based traffic control (tc netem) configuration issue. Please use a valid fault category or correct the root cause classification.</li>
           </ul>
         </div>
         
@@ -420,13 +458,13 @@
           </ul>
           <div class="trace-title">Trích đoạn nhật ký suy luận bị ngắt (Dialogue Log):</div>
           <ul class="trace-list">
-            <li><strong>Planner:</strong> Run path-isolation from H1 and then check router interface/admin state along the primary path. 1) On H1: run `ip route`, `ping -c 2 10.1.1.1`, `ping -c 2 10.12.0.2`, `curl -m 3 http://10.2.2.20` (or `nc -vz 10.2.2.20 80`). 2) On R1: run `ip -br a`, `show ip ospf neighbor` (or `sh</li><li><strong>Investigator:</strong> ### H1 (path-isolation / reachability tests)
-- `ip route` (H1):
-  - Default route: `default via 10.1.1.1 dev eth1`
-  - Connected: `10.1.1.0/24 dev eth1 src 10.1.1.10`
-  - Connected: `172.20.20.0/24 dev eth0 src 172.20.20.6`
+            <li><strong>Planner:</strong> Run path-isolation from H1 and then check router interface/admin state along the primary path. 1) On H1: run ip route, ping -c 2 10.1.1.1, ping -c 2 10.12.0.2, curl -m 3 http://10.2.2.20 (or nc -vz 10.2.2.20 80). 2) On R1: run ip -br a, show ip ospf neighbor (or sh</li><li><strong>Investigator:</strong> ### H1 (path-isolation / reachability tests)
+- ip route (H1):
+  - Default route: default via 10.1.1.1 dev eth1
+  - Connected: 10.1.1.0/24 dev eth1 src 10.1.1.10
+  - Connected: 172.20.20.0/24 dev eth0 src 172.20.20.6
 - Ping results from H1:
-  - `ping 10.1.1.1` (R1/H1 next-</li><li><strong>Planner:</strong> Thiết bị: R2 | Nhóm: Physical_Link — H1 can reach R1 (10.1.1.1) but cannot reach the primary next-hop beyond R1 (10.12.0.2) or the destination (10.2.2.20). R1 shows OSPF adjacency to 10.12.0.2 as Full and eth2 is not shutdown, so the break is most consistent with a problem on the</li>
+  - ping 10.1.1.1 (R1/H1 next-</li><li><strong>Planner:</strong> Thiết bị: R2 | Nhóm: Physical_Link — H1 can reach R1 (10.1.1.1) but cannot reach the primary next-hop beyond R1 (10.12.0.2) or the destination (10.2.2.20). R1 shows OSPF adjacency to 10.12.0.2 as Full and eth2 is not shutdown, so the break is most consistent with a problem on the</li>
           </ul>
         </div>
         
@@ -448,10 +486,10 @@
       <li><em>Kiểm soát Route-Feedback:</em> Thiết kế BGP/OSPF cần chặn route-reflection vòng lặp để đảm bảo tính ổn định của đường đi 5 chặng qua từng ca test.</li>
     </ul>
   </li>
-  <li><strong>Giới hạn Nghiên cứu:</strong> Quy mô mô phỏng 6 router còn tương đối nhỏ (dump tĩnh ~18k token). Ở các mạng quy mô hàng trăm router, kiến trúc One-Shot Full Dump sẽ hoàn toàn vượt quá Context Window, bắt buộc phải chuyển sang kiến trúc Agent đa bước.</li>
+  <li><strong>Giới hạn Nghiên cứu &amp; Dự đoán Quy mô lớn:</strong> Quy mô mô phỏng 6 router còn tương đối nhỏ (dump tĩnh ~18k token). Nhóm nghiên cứu <em>dự đoán</em> nếu mở rộng mô hình mạng lên nhiều thiết bị hơn (khoảng <strong>50–130+ thiết bị</strong>), kết quả benchmark sẽ có lợi hơn rõ rệt cho kiến trúc <strong>Multi-Agent</strong>: One-Shot Full Dump sẽ gặp giới hạn hoặc loãng thông tin trong Context Window, Single-Agent dễ bị <em>Context Bloat</em> khi phải duyệt nhiều node, trong khi Multi-Agent phát huy ưu thế nhờ Planner khoanh vùng theo topo và Investigator nén chứng cứ từng thiết bị. <strong>Cập nhật từ kết quả đầy đủ:</strong> dự đoán này chưa được xác nhận. Ở N10 và N70, One-Shot dẫn Strict Joint ở cả hai model; ở N150, Gemini One-Shot dẫn Strict Joint trong các ô trả lời được, còn Nano One-Shot không vượt được giới hạn đầu vào nên không có ước lượng. Các so sánh cặp Single–Multi đều chưa có ý nghĩa thống kê. Đây là mô tả các lần chạy riêng, không thay thế baseline hay chứng minh quan hệ nhân quả (Mục 8).</li>
   <li><strong>Định hướng Phát triển Tương lai:</strong>
     <ul>
-      <li>Mở rộng topology mạng lớn hơn (trên 20 router, tích hợp MPLS/VXLAN).</li>
+      <li>Mở rộng topology mạng lớn hơn (50–130+ thiết bị, tích hợp MPLS/VXLAN); phiên bản này đã hiện thực hóa topology 10/70/150 router, có N10/N70 đủ 240 câu trả lời và N150 đủ 240 dòng thô. Hướng tiếp theo là nghiên cứu thiết kế đầu vào tương thích context cho One-Shot ở quy mô lớn mà vẫn công bằng, và lặp nhiều seed; không thay đổi hay “sửa” dữ liệu N150 đã đo.</li>
       <li>Tích hợp cơ chế tự động đề xuất bản vá cấu hình kèm cổng duyệt phê duyệt của kỹ sư (Human-in-the-loop Remediation).</li>
     </ul>
   </li>
@@ -461,22 +499,170 @@
 <p>
   Hệ thống hỗ trợ tái tạo thực nghiệm trọn gói thông qua bộ công cụ dòng lệnh và giao diện Web Streamlit:
 </p>
-<pre><code># 1. Khởi chạy Lab trên Containerlab (WSL2 Ubuntu)
+<pre><code># 1. Khởi chạy lab mặc định N10 trên Containerlab (WSL2 Ubuntu)
 cd lab
 containerlab deploy -t topology.clab.yml --reconfigure
 
-# 2. Kiểm thử tự động bộ Suite (9/9 tests Pass)
-python -m unittest discover -s tests -v
+# 2. Kiểm thử tự động (xem README và nhật ký kiểm chứng phiên bản mở rộng)
+python -m unittest discover -s tests -p "test_project.py" -v
 
-# 3. Khởi chạy lại Benchmark 240 lượt
-python scripts/run_benchmark.py --out results/benchmark_runs.jsonl
+# 3. Kiểm chứng / benchmark phạm vi R1–RN (ví dụ N70; đặt tệp mới, không ghi đè baseline)
+python scripts/verify_faults.py --lab-dir lab/scales/n70 --cases PHY-01,OSPF-01,BGP-01,ACL-01,IFACE-01
+python scripts/run_benchmark.py --lab-dir lab/scales/n70 --cases PHY-01,OSPF-01,BGP-01,ACL-01,IFACE-01 --out benchmark_runs_n70_pilot.jsonl
+python scripts/analyze_and_plot.py results/benchmark_runs_n70_pilot.jsonl --out-dir results/n70_pilot_analysis
 
-# 4. Sinh Biểu đồ & Báo cáo HTML tự động
-python scripts/analyze_and_plot.py results/benchmark_runs.jsonl
-python scripts/build_report.py
-
-# 5. Khởi chạy Giao diện Live Demo Streamlit
+# 4. Khởi chạy Giao diện Live Demo Streamlit
 python -m streamlit run app.py</code></pre>
+
+<!-- EXTENSION_SECTION_START -->
+<h2 id="sec8">8. Mở rộng quy mô: N10 mặc định, N70 và N150 (bổ sung 2026-12-25; cập nhật kết quả N150 2026-12-26)</h2>
+
+<p><strong>Phạm vi và nguyên tắc bảo toàn.</strong> Mục 1–7 là báo cáo baseline 6 router; toàn bộ số liệu, tệp thô và biểu đồ baseline được giữ nguyên. Mục 8 bổ sung một chương trình thực nghiệm riêng: nâng lab mặc định lên 10 router, sinh thêm hai quy mô 70 và 150 router, và ghi nhận kết quả đo thật vào các tệp mới. Các con số mở rộng <strong>không được trộn hoặc dùng để viết lại baseline</strong>. Trên Azure, <strong>N70 đã hoàn tất 240/240 lượt có phản hồi</strong>. <strong>N150 đã hoàn tất một lượt chạy sạch với 240 dòng thô</strong>, nhưng chỉ <strong>200 lượt có phản hồi và 40 lỗi API</strong> của Nano One-Shot; vì vậy đó không phải ma trận năng lực cân bằng 240 câu trả lời và không có ước lượng độ chính xác cho ô bị lỗi (Mục 8.7). Các mục 8.3–8.4 là pilot lịch sử local n=5/nhóm, chỉ để mô tả; N10/N70 và phần trả lời được của N150 vẫn chỉ là một lần chạy trên 40 ca cố định, không suy rộng ra toàn bộ không gian lỗi hay nhiều seed.</p>
+
+<h3 id="sec8-1">8.1. Topology mở rộng, triển khai và kiểm chứng hạ tầng</h3>
+<p><code>src/topology_gen.py</code> (CLI <code>scripts/build_scale_lab.py</code>) giữ nguyên lõi R1–R6, hai AS và các đường chính/dự phòng, rồi gắn thêm router truy cập OSPF vào các site thuộc R2–R5. Router mới không chạy eBGP và không nối xuyên hai AS, nên không tạo đường vòng liên AS. Bộ sinh xuất đủ YAML Containerlab, cấu hình FRR (OSPF, eBGP chặn route feedback), thiết lập tc/iptables, metadata và danh sách router hợp lệ. Lab mặc định <code>lab/</code> nay là N10; các biến thể nằm riêng tại <code>lab/scales/n70</code> và <code>lab/scales/n150</code>.</p>
+
+<table>
+  <tr><th>Quy mô</th><th>Router</th><th>Host</th><th>Container</th><th>Triển khai đo được</th><th>Kiểm chứng lỗi thật</th><th>Hạ tầng / log cloud</th></tr>
+  <tr><td>N10 (mặc định)</td><td>R1–R10</td><td>H1–H2</td><td>12</td><td>12,7 s (deploy lại, image đã cache)</td><td><strong>40/40 PASS</strong></td><td>khoảng 0,9 GB</td></tr>
+  <tr><td>N70</td><td>R1–R70</td><td>H1–H2</td><td>72</td><td>Azure: deploy sạch đủ 72 container, khoảng 25 s</td><td><strong>40/40 PASS trên cloud</strong></td><td>Standard_B4ms 4 vCPU/15 GiB; <code>results/deploy_n70_cloud.log</code>, <code>results/verify_faults_n70_full_cloud.log</code></td></tr>
+  <tr><td>N150</td><td>R1–R150</td><td>H1–H2</td><td>152</td><td>Azure: deploy sạch đủ 152 container</td><td><strong>40/40 PASS trên cloud</strong></td><td>Standard_B4ms 4 vCPU/15 GiB; <code>results/deploy_n150_cloud.log</code>, <code>results/verify_faults_n150_full_cloud.log</code></td></tr>
+</table>
+
+<ul>
+  <li>N10 được kiểm chứng đủ 40/40 mẫu lỗi (log <code>results/verify_faults_n10.log</code>). Ghi chú trung thực: ở ca OSPF-05, sau khi revert health-check chưa đạt nên công cụ tự redeploy lab rồi kiểm tra lại; dòng cuối ghi <code>OSPF-05 broken=True reverted=True -&gt; OK</code>.</li>
+  <li>Trên Azure, <strong>N70 và N150 đều đã kiểm chứng đủ 40/40 ca lỗi</strong>: gieo lỗi → xác nhận thật sự phá vỡ → revert → health-check lại. Bằng chứng cloud lần lượt tại <code>results/verify_faults_n70_full_cloud.log</code> và <code>results/verify_faults_n150_full_cloud.log</code>; N70 có một lần health-check sau OSPF-05 được cơ chế tự redeploy phục hồi trong benchmark và chạy tiếp đến hết. N150 có OSPF-05 tự phục hồi trong verify. Đây là kiểm chứng hạ tầng, không đồng nghĩa đã có đủ câu trả lời accuracy cho mọi ô: N150 thực tế chỉ có 200/240 lượt trả lời vì giới hạn context của Nano One-Shot.</li>
+  <li>Các pilot lịch sử local <strong>5 ca đại diện</strong> <code>PHY-01, OSPF-01, BGP-01, ACL-01, IFACE-01</code> vẫn giữ nguyên ở Mục 8.3–8.4 cùng <code>results/verify_faults_n70.log</code>, <code>results/verify_faults_n150.log</code>; không trộn với kết quả cloud đầy đủ và không xóa để “làm đẹp” số liệu.</li>
+</ul>
+
+<h3 id="sec8-2">8.2. Tối ưu thu thập dump toàn mạng</h3>
+<p>Bản cũ của <code>_collect_full_dump()</code> gọi tuần tự nhiều <code>docker exec</code> cho từng router, vượt thời gian chờ ở N150. Bản tối ưu dùng <strong>một lệnh gom 8 khối cho mỗi router</strong> (<code>[ip addr]</code>, <code>[ip link]</code>, <code>[tc]</code>, <code>[iptables]</code>, <code>[ospf neighbor]</code>, <code>[bgp summary]</code>, <code>[ip route]</code>, <code>[running-config]</code>), chạy tối đa <strong>8 router song song</strong> trong một script WSL, ghi tệp tạm theo thứ tự R1..RN rồi ghép; probes H1 <code>[ping]</code>, <code>[traceroute]</code>, <code>[http]</code> vẫn được giữ. Ngưỡng thời gian là <code>max(180, 120 + 2 × N)</code> giây (N10: 180, N70: 260, N150: 420).</p>
+<div class="callout-note"><strong>Đo thật trên N150:</strong> 31,98 s; 794.276 ký tự; đủ 8 khối × 150 router; SHA-256 <code>f713ddc2282da2c000b2b1e3c2523ed78411b3d76a4edb0bb0dfd3d2c6f7fc1a</code>. Đây là dump của một ca; nội dung có thể đổi nhẹ theo lỗi đang gieo. Test <code>test_oneshot_collect_full_dump</code> kiểm tra đúng 8 khối cho mỗi router hợp lệ và đã đạt trong bộ test cuối.</div>
+
+<h3 id="sec8-3">8.3. Pilot N150 — 30 lượt thực tế</h3>
+<p>Thiết kế: 5 ca đại diện × 2 model × 3 hệ = 30 lượt chạy thật, lưu đủ trong <code>results/benchmark_runs_n150_pilot.jsonl</code>; phân tích riêng tại <code>results/n150_pilot_analysis/</code>. “Strict Joint” là đúng đồng thời thiết bị lỗi và nguyên nhân gốc; với nhóm không có phản hồi, ký hiệu “—” nhấn mạnh rằng không có chẩn đoán để chấm.</p>
+
+<table>
+  <tr><th>Model</th><th>Hệ</th><th>Trả lời / lỗi API</th><th>Top-1 Device</th><th>Root Cause</th><th>Strict Joint</th><th>Token TB</th><th>Độ trễ TB</th></tr>
+  <tr><td>GPT-5.4-Nano</td><td>One-Shot Dump</td><td><strong>0 / 5</strong></td><td>—</td><td>—</td><td>—</td><td>0 (usage API)</td><td>2,67 s</td></tr>
+  <tr><td>GPT-5.4-Nano</td><td>Single-Agent</td><td>5 / 0</td><td>0,0%</td><td>20,0%</td><td>0,0%</td><td>29.328</td><td>35,74 s</td></tr>
+  <tr><td>GPT-5.4-Nano</td><td>Multi-Agent</td><td>5 / 0</td><td>20,0%</td><td>40,0%</td><td>0,0%</td><td>27.835</td><td>58,08 s</td></tr>
+  <tr><td>Gemini-3.5-Flash-Lite</td><td>One-Shot Dump</td><td>5 / 0</td><td>40,0%</td><td>40,0%</td><td>20,0%</td><td>358.249</td><td>3,86 s</td></tr>
+  <tr><td>Gemini-3.5-Flash-Lite</td><td>Single-Agent</td><td>5 / 0</td><td><strong>80,0%</strong></td><td>40,0%</td><td><strong>40,0%</strong></td><td>95.126</td><td>33,89 s</td></tr>
+  <tr><td>Gemini-3.5-Flash-Lite</td><td>Multi-Agent</td><td>5 / 0</td><td>40,0%</td><td>40,0%</td><td><strong>40,0%</strong></td><td>36.630</td><td>24,78 s</td></tr>
+</table>
+
+<ul>
+  <li><strong>Không được diễn giải sai 5 lỗi của One-Shot Nano thành “độ chính xác 0%”.</strong> Cả 5/5 lượt bị API từ chối với lỗi 400 <code>context_length_exceeded</code>: token đầu vào thực tế <strong>293.590–294.001</strong>, vượt trần <strong>272.000</strong> của model. Không có prediction, <code>usage=0</code>, thời gian chờ khoảng 1,5–7,2 s. Đây là <strong>không trả lời được do giới hạn ngữ cảnh</strong>, không phải lỗi collector, không phải lỗi chấm điểm. Cả 30 bản ghi được giữ nguyên, không xóa.</li>
+  <li>Bộ phân tích được bổ sung mét “có phản hồi” dựa trên <code>error == ""</code>, đi kèm <code>n_answered / n_errors</code>; trước đây chỉ có strict trên toàn mẫu nên nhóm lỗi API dễ bị đọc nhầm thành một độ chính xác 0% đo được. Nhóm Nano OneShot có <code>n_answered=0, n_errors=5</code>. Thước đo accuracy chính vẫn tính lượt lỗi API là thất bại; cột <code>strict_joint_answered_pct</code> chỉ mô tả các lượt thực sự có phản hồi và không được dùng thay thước đo chính.</li>
+  <li>One-Shot Gemini vẫn trả lời được nhưng rất đắt: trung bình <strong>358.249 token/lượt</strong>, khoảng <strong>9,8× Multi-Agent Gemini</strong> (36.630) và <strong>3,8× Single-Agent</strong> (95.126); chỉ 1/5 lượt strict đúng. Năm lượt này của Single/Multi đều không có lỗi API; chúng không gửi toàn bộ dump mà đọc cục bộ qua tool.</li>
+  <li>McNemar Single so với Multi (strict): Nano cùng sai 5/5, p=1,0; Gemini cùng đúng 1, Multi thắng 1, Single thắng 1, cùng sai 2, p=1,0. Không có ý nghĩa thống kê. Với n=5/nhóm, kết quả <strong>không xác nhận giả thuyết Multi luôn tốt hơn</strong>; thậm chí Gemini Single có Top-1 pilot cao nhất (80%) và đồng hạng strict 40% với Multi.</li>
+</ul>
+
+<h3 id="sec8-4">8.4. Pilot N70 — 30 lượt thực tế</h3>
+<p>Cùng thiết kế 5 ca đại diện, cùng hai model và ba hệ. Dữ liệu: <code>results/benchmark_runs_n70_pilot.jsonl</code>; phân tích: <code>results/n70_pilot_analysis/</code>. Đủ 30 khóa duy nhất, cả 30 lượt có <code>error</code> rỗng. “Trả lời” nghĩa là API trả về nội dung không lỗi; như một trường hợp dưới đây không parse được thành chẩn đoán hợp lệ.</p>
+
+<table>
+  <tr><th>Model</th><th>Hệ</th><th>Trả lời / lỗi API</th><th>Top-1</th><th>Root Cause</th><th>Strict Joint</th><th>Token TB</th><th>Độ trễ TB</th><th>Tool TB</th></tr>
+  <tr><td>GPT-5.4-Nano</td><td>One-Shot Dump</td><td>5 / 0</td><td>0,0%</td><td>0,0%</td><td>0,0%</td><td>140.150</td><td>5,38 s</td><td>0,0</td></tr>
+  <tr><td>GPT-5.4-Nano</td><td>Single-Agent</td><td>5 / 0</td><td>40,0%</td><td>0,0%</td><td>0,0%</td><td>26.683</td><td>28,90 s</td><td>11,2</td></tr>
+  <tr><td>GPT-5.4-Nano</td><td>Multi-Agent</td><td>5 / 0</td><td><strong>80,0%</strong></td><td><strong>60,0%</strong></td><td><strong>60,0%</strong></td><td>31.195</td><td>46,28 s</td><td>12,0</td></tr>
+  <tr><td>Gemini-3.5-Flash-Lite</td><td>One-Shot Dump</td><td>5 / 0</td><td>40,0%</td><td>40,0%</td><td>20,0%</td><td>169.078</td><td>3,25 s</td><td>0,0</td></tr>
+  <tr><td>Gemini-3.5-Flash-Lite</td><td>Single-Agent</td><td>5 / 0</td><td>40,0%</td><td><strong>40,0%</strong></td><td><strong>40,0%</strong></td><td>91.970</td><td>38,84 s</td><td>10,6</td></tr>
+  <tr><td>Gemini-3.5-Flash-Lite</td><td>Multi-Agent</td><td>5 / 0</td><td>40,0%</td><td>20,0%</td><td>20,0%</td><td>25.728</td><td>29,42 s</td><td>8,8</td></tr>
+</table>
+
+<ul>
+  <li><strong>Một output không dùng được dù API không lỗi:</strong> One-Shot Gemini ở <code>IFACE-01</code> trả về <code>(?,?)</code> với 170.723 token, bị gắn <code>Tool_Or_Parse_Error</code>. Lượt này vẫn được giữ, chấm strict sai; do đó “5 / 0” không đồng nghĩa 5 chẩn đoán parse hợp lệ. Đây là lỗi định dạng/khả dụng của đầu ra, khác với lỗi context của Nano OneShot ở N150.</li>
+  <li><strong>Nano:</strong> Multi-Agent đạt strict 3/5 (60%), Top-1 4/5 (80%), Root Cause 3/5 (60%); Single và One-Shot đều strict 0/5. So sánh cặp Multi so với Single: Multi thắng 3, Single thắng 0, cùng sai 2, McNemar p=0,25 — không có ý nghĩa thống kê với n=5 và không cho phép suy rộng.</li>
+  <li><strong>Gemini:</strong> Single strict 2/5 (40%) nhỉnh hơn Multi 1/5 (20%) và One-Shot 1/5 (20%); cả ba đều Top-1 2/5 (40%), Root Cause lần lượt 40%, 20%, 40%. So sánh cặp Single so với Multi: cùng đúng 1, Single thắng 1, Multi thắng 0, cùng sai 3, p=1,0.</li>
+  <li><strong>Chi phí:</strong> không còn lỗi context ở Nano One-Shot khi N70, nhưng One-Shot vẫn tốn token nhất trong mỗi model: Nano trung bình 140.150 token/lượt (≈4,5× Multi Nano), Gemini 169.078 (≈6,6× Multi Gemini), để đổi lấy strict chỉ 0/5 và 1/5, độ trễ trung bình thấp 5,38 s và 3,25 s.</li>
+  <li><strong>Thay đổi theo quy mô, chống suy rộng:</strong> Multi Nano đạt strict 60% ở N70 nhưng 0% ở N150; Multi Gemini đạt 40% ở N150 nhưng 20% ở N70. Với n=5/nhóm, đây là các biến động cần thí nghiệm lặp lại, không đủ cơ sở tuyên bố kiến trúc nào luôn thắng hay “Multi tốt hơn khi mạng lớn hơn”.</li>
+</ul>
+
+<h3 id="sec8-5">8.5. Benchmark N10 mặc định và kiểm thử phần mềm</h3>
+<!-- N10_REPORT_RESULT_START -->
+<p>Thiết kế đầy đủ trên lab mặc định <strong>10 router R1–R10 + H1/H2</strong>: 40 kịch bản lỗi × 2 model × 3 hệ = <strong>240 lượt</strong>, mỗi ô 40 lượt. Dữ liệu cuối: <code>results/benchmark_runs_n10.jsonl</code> (CSV: <code>results/benchmark_runs_n10.csv</code>); phân tích: <code>results/n10_analysis/</code>; biên bản kiểm tra: <code>results/n10_dataset_validation.txt</code>.</p>
+
+<table>
+  <tr><th>Model</th><th>Hệ</th><th>Trả lời / lỗi API</th><th>Top-1 Device</th><th>Root Cause</th><th>Strict Joint</th><th>Token TB</th><th>Chi phí TB</th><th>Độ trễ TB</th><th>Tool TB</th></tr>
+  <tr><td>GPT-5.4-Nano</td><td>One-Shot Dump</td><td>40 / 0</td><td>47,5%</td><td><strong>42,5%</strong></td><td><strong>37,5%</strong></td><td>23.322</td><td><strong>$0,00493</strong></td><td>3,40 s</td><td>0,0</td></tr>
+  <tr><td>GPT-5.4-Nano</td><td>Single-Agent</td><td>40 / 0</td><td>25,0%</td><td>25,0%</td><td>7,5%</td><td>25.284</td><td>$0,00595</td><td>39,37 s</td><td>11,9</td></tr>
+  <tr><td>GPT-5.4-Nano</td><td>Multi-Agent</td><td>40 / 0</td><td><strong>47,5%</strong></td><td>37,5%</td><td>22,5%</td><td>23.939</td><td>$0,00778</td><td>51,81 s</td><td>12,0</td></tr>
+  <tr><td>Gemini-3.5-Flash-Lite</td><td>One-Shot Dump</td><td>40 / 0</td><td>62,5%</td><td>62,5%</td><td><strong>55,0%</strong></td><td>27.241</td><td>$0,00863</td><td>1,71 s</td><td>0,0</td></tr>
+  <tr><td>Gemini-3.5-Flash-Lite</td><td>Single-Agent</td><td>40 / 0</td><td>57,5%</td><td><strong>67,5%</strong></td><td>47,5%</td><td>58.087</td><td>$0,01844</td><td>36,95 s</td><td>9,88</td></tr>
+  <tr><td>Gemini-3.5-Flash-Lite</td><td>Multi-Agent</td><td>40 / 0</td><td><strong>75,0%</strong></td><td>55,0%</td><td>47,5%</td><td>24.238</td><td>$0,01014</td><td>26,34 s</td><td>9,88</td></tr>
+</table>
+
+<ul>
+  <li><strong>Toàn vẹn dữ liệu và vận hành:</strong> <strong>240/240 khóa duy nhất</strong>; 40 ca, mỗi category 48 lượt, mỗi cặp model × hệ đủ 40. Cả 240 lượt có trường <code>error</code> rỗng và cả 240 output đều parse được thiết bị cùng nhóm nguyên nhân (0 output invalid). Một lần chạy bị gián đoạn tại 216/240 do phiên điều khiển bị ngắt; bản gốm được giữ tại <code>results/benchmark_runs_n10_interrupted_216.jsonl</code>. Sau redeploy sạch, quá trình resume chỉ append 24 khóa còn thiếu; không ghi đè hay xóa lượt cũ. File cuối có SHA-256 <code>9a7d81f59c1bf76a9384c34638b475dff55ec0181cd4fee5fff9310fffa415b2</code>.</li>
+  <li><strong>Kết quả chính:</strong> trên N10, <strong>One-Shot đạt Strict Joint cao nhất ở cả hai model</strong>, không phải Multi-Agent: Nano One-Shot 37,5% &gt; Multi 22,5% &gt; Single 7,5%; Gemini One-Shot 55,0% &gt; Multi = Single 47,5%. Kết quả này không có nghĩa One-Shot dẫn mọi thước đo: Gemini Multi có Top-1 cao nhất (75,0% so với One-Shot 62,5%), còn Root Cause của Gemini Single cao nhất (67,5% so với One-Shot 62,5%). One-Shot nhận bản dump toàn mạng được dựng sẵn và không gọi tool; khác biệt thiết kế này phải được tính khi diễn giải, không được xem là quan hệ nhân quả đã chứng minh.</li>
+  <li><strong>Chi phí và độ trễ:</strong> Gemini Single tốn trung bình <strong>58.087 token/lượt</strong> và <strong>$0,01844/lượt</strong> — cao nhất, khoảng <strong>2,13× token One-Shot Gemini</strong> (27.241) và <strong>2,4× Multi Gemini</strong> (24.238). Nano One-Shot có chi phí trung bình thấp nhất ($0,00493) và độ trễ thấp nhất (3,40 s); One-Shot Gemini trung bình 1,71 s. Các hệ One-Shot không gọi tool nên độ trễ 1,71–3,40 s thấp hơn nhiều so với Multi 26,34–51,81 s và Single 36,95–39,37 s; đây không phải tổng chi phí thu thập dump và không được dùng để kết luận One-Shot rẻ hơn về mọi mặt.</li>
+  <li><strong>Kiểm định cặp Single so với Multi (McNemar, strict):</strong> Nano cùng đúng 1, Multi thắng 8, Single thắng 2, cùng sai 29, <strong>p = 0,1094</strong>; Gemini cùng đúng 13, Multi thắng 6, Single thắng 6, cùng sai 15, <strong>p = 1,0</strong>. Cả hai chưa đạt ngưỡng ý nghĩa 0,05; One-Shot không thuộc kiểm định cặp này. Vì vậy không được tuyên bố khác biệt Single–Multi có ý nghĩa thống kê từ N10, cũng không tuyên bố “One-Shot luôn thắng”: đây là một lần chạy trên 40 ca cố định, thứ hạng còn đổi ở các pilot N70/N150 (n=5).</li>
+  <li><strong>Phân tích Verifier chỉ mô tả, có selection bias:</strong> ở Multi-Agent Gemini, nhóm đến Verifier vòng 1 (vr=1, n=15) strict 86,7%, còn nhóm chưa được Verifier xác nhận (vr=0, n=19) strict 21,1%; nhóm bị từ chối rồi thử lại (vr≥2, n=6) strict 33,3%. Nano có vr=0 n=37 strict 21,6% và vr=1 n=3 strict 33,3%. Các ca dễ hoặc kết luận sớm hơn có nhiều khả năng đến được Verifier hơn; số liệu theo nhóm không chứng minh Verifier làm tăng độ chính xác.</li>
+  <li><strong>Output hợp lệ chưa chắc chẩn đoán đúng:</strong> dù 240/240 prediction parse hợp lệ, <code>failure_modes</code> vẫn ghi nhận hết ngân sách hoặc vòng lặp vô ích. Ví dụ Nano Single có 22 <code>Budget_Exhausted</code>, 10 <code>Infinite_Loop</code>, 4 <code>Context_Bloat</code>, 1 <code>Misdiagnosis_Reasoning</code>; Gemini Single có 19 <code>Context_Bloat</code>, 2 <code>Budget_Exhausted</code>; Nano One-Shot có 25 <code>Misdiagnosis_Reasoning</code>; Gemini Multi có 13 <code>Budget_Exhausted</code>, 3 <code>Infinite_Loop</code>. Do đó tỷ lệ trả lời 40/40 không được trình bày thay cho độ chính xác strict.</li>
+  <li><strong>Kiểm thử phần mềm:</strong> sau khi redeploy sạch lab N10, chạy <code>python -m unittest discover -s tests -p test_project.py -v</code>: <strong>Ran 11 tests in 13.863s — OK</strong>, không có test thất bại; log sạch tại <code>results/tests_final.log</code>, biên bản redeploy tại <code>results/redeploy_n10_final_clean.log</code>. Bộ test kiểm tra topology N6/N10/N70/N150, bộ sinh cấu hình, collector 8 khối/router, 7 tool chỉ đọc và health-check lab, chấm điểm/parse, lỗi API riêng khỏi nhóm có phản hồi, phân tích McNemar và Verifier. Phân tích N10 đã chạy exit 0 (<code>results/n10_analysis_run.log</code>); Streamlit runtime đã kiểm chứng HTTP 200, đúng tiêu đề và pill 10 router, không <code>stException</code>.</li>
+</ul>
+<!-- N10_REPORT_RESULT_END -->
+
+<h3 id="sec8-6">8.6. Benchmark đầy đủ N70 trên Azure — 240/240 lượt</h3>
+<!-- N70_REPORT_RESULT_START -->
+<p>Thiết kế: <strong>40 ca × 2 model × 3 hệ = 240 lượt</strong> trên VM Azure Standard_B4ms (4 vCPU, 15 GiB RAM), Containerlab N70 + FRR 10.3.1, model gọi qua tunnel ngược SSH tới proxy local đã được cấp quyền (không ghi khóa vào mã/log). Dữ liệu cuối: <code>results/benchmark_runs_n70.jsonl</code> (1.544.461 byte, SHA-256 <code>519249899552ff286f55bfbf0a2746fbed67506918dd408858084f0c91e1f5d7</code>); CSV: <code>results/benchmark_runs_n70.csv</code>; log stdout: <code>results/benchmark_n70_cloud.log</code>; phân tích: <code>results/n70_analysis/</code>; biên bản: <code>results/n70_dataset_validation.txt</code>.</p>
+
+<table>
+  <tr><th>Model</th><th>Hệ</th><th>Trả lời / lỗi API</th><th>Top-1 Device</th><th>Root Cause</th><th>Strict Joint</th><th>Token TB</th><th>Chi phí TB</th><th>Độ trễ TB</th><th>Tool TB</th></tr>
+  <tr><td>GPT-5.4-Nano</td><td>One-Shot Dump</td><td>40 / 0</td><td><strong>40,0%</strong></td><td><strong>45,0%</strong></td><td><strong>32,5%</strong></td><td>139.060</td><td>$0,02808</td><td>5,33 s</td><td>0,0</td></tr>
+  <tr><td>GPT-5.4-Nano</td><td>Single-Agent</td><td>40 / 0</td><td>27,5%</td><td>35,0%</td><td>10,0%</td><td>27.380</td><td>$0,00631</td><td>26,36 s</td><td>12,0</td></tr>
+  <tr><td>GPT-5.4-Nano</td><td>Multi-Agent</td><td>40 / 0</td><td>30,0%</td><td>40,0%</td><td>20,0%</td><td>29.958</td><td>$0,00907</td><td>35,95 s</td><td>12,0</td></tr>
+  <tr><td>Gemini-3.5-Flash-Lite</td><td>One-Shot Dump</td><td>40 / 0</td><td><strong>62,5%</strong></td><td><strong>67,5%</strong></td><td><strong>57,5%</strong></td><td>167.730</td><td>$0,05075</td><td>3,02 s</td><td>0,0</td></tr>
+  <tr><td>Gemini-3.5-Flash-Lite</td><td>Single-Agent</td><td>40 / 0</td><td>60,0%</td><td>47,5%</td><td>35,0%</td><td>79.080</td><td>$0,02474</td><td>24,89 s</td><td>9,82</td></tr>
+  <tr><td>Gemini-3.5-Flash-Lite</td><td>Multi-Agent</td><td>40 / 0</td><td>60,0%</td><td><strong>67,5%</strong></td><td>47,5%</td><td>30.088</td><td>$0,01200</td><td>22,05 s</td><td>10,5</td></tr>
+</table>
+
+<ul>
+  <li><strong>Toàn vẹn và vận hành:</strong> đủ <strong>240/240 khóa duy nhất</strong>; mỗi ô đúng 40 lượt, mỗi category 48 lượt; 40 ca được phủ đủ 6 ô. Cả 240 lượt có <code>error</code> rỗng, 0 lỗi API và mọi prediction đều parse hợp lệ theo validator; runner kết thúc tự nhiên, không ghép resume. Một lần health-check sau revert OSPF-05 chưa đạt đã tự redeploy phục hồi rồi tiếp tục. Tổng chi phí API ghi trong raw N70 khoảng <strong>$5,2382</strong>.</li>
+  <li><strong>Kết quả chính mô tả:</strong> trên 40 ca cố định, <strong>One-Shot đạt Strict Joint cao nhất ở cả hai model</strong>: Nano <strong>32,5%</strong> &gt; Multi 20,0% &gt; Single 10,0%; Gemini <strong>57,5%</strong> &gt; Multi 47,5% &gt; Single 35,0%. Top-1 cũng cao nhất ở One-Shot (Nano 40,0%; Gemini 62,5%), song Root Cause Gemini của Multi đồng hạng One-Shot 67,5%. Đây là khác biệt thiết kế (One-Shot nhận dump toàn mạng dựng sẵn, không gọi tool), không chứng minh nhân quả hay “One-Shot luôn thắng”.</li>
+  <li><strong>Đánh đổi token, chi phí, độ trễ:</strong> One-Shot Gemini tốn trung bình <strong>167.730 token</strong> và <strong>$0,05075</strong>/lượt — gấp <strong>≈5,58× token</strong> và <strong>≈4,23× chi phí</strong> Multi Gemini (30.088; $0,01200), nhưng trung bình 3,02 s so với 22,05 s. One-Shot Nano tốn <strong>139.060 token</strong> và <strong>$0,02808</strong>, gấp <strong>≈4,64× token</strong> và <strong>≈3,10× chi phí</strong> Multi Nano (29.958; $0,00907), bù lại 5,33 s so với 35,95 s. Single của mỗi model tiết kiệm token/chi phí hơn One-Shot nhưng strict thấp hơn. Latency cloud gồm overhead tunnel ngược/mạng nên không so tuyệt đối với số local.</li>
+  <li><strong>McNemar cặp Single–Multi (strict, hai phía):</strong> Nano cùng đúng 1, Multi thắng 7, Single thắng 3, cùng sai 29, <strong>p = 0,3438</strong>; Gemini cùng đúng 9, Multi thắng 10, Single thắng 5, cùng sai 16, <strong>p = 0,3018</strong>. Cả hai chưa đạt α = 0,05; One-Shot không thuộc kiểm định cặp. Đây là suy luận trên 40 ca cố định, không suy rộng N150.</li>
+  <li><strong>Verifier chỉ mô tả, có selection bias:</strong> ở Multi, Nano <code>vr=0</code> n=35 strict 11,4%, <code>vr=1</code> n=4 strict 75,0%, <code>vr&gt;=2</code> n=1 strict 100%; Gemini <code>vr=0</code> n=17 strict 23,5%, <code>vr=1</code> n=19 strict 73,7%, <code>vr&gt;=2</code> n=4 strict 25,0%. Không được diễn giải là Verifier làm tăng độ chính xác. Bảng category, failure modes và 5 biểu đồ ở <code>results/n70_analysis/</code>.</li>
+</ul>
+<!-- N70_REPORT_RESULT_END -->
+
+<h3 id="sec8-7">8.7. Benchmark N150 trên Azure — 240 dòng thô, 200 câu trả lời và 40 lỗi API</h3>
+<p>Thiết kế chạy sạch từ đầu ngày 2026-12-26 (UTC): <strong>40 ca × 2 model × 3 kiến trúc = 240 lượt</strong> trên Azure Standard_B4ms (4 vCPU, 15 GiB), Containerlab N150 + FRR 10.3.1, gọi model qua tunnel ngược tới proxy local. Deploy sạch <strong>152 container</strong>, health-check đạt; verify lỗi thật <strong>40/40 PASS</strong> (<code>results/verify_faults_n150_full_cloud.log</code>, SHA-256 <code>d5a378c866140f54edeeabd65d129e529d70d02ebeffd510665b66a8afa66719</code>). Dữ liệu cuối: <code>results/benchmark_runs_n150.jsonl</code> (<strong>1.487.019 byte</strong>, SHA-256 <code>6400ccdcc170a5438bbe2c782a5317bc35cdd30fe2b8751ab42905ecd81c8fb0</code>); CSV <code>results/benchmark_runs_n150.csv</code> (52.330 byte, SHA-256 <code>eb6fb43258da9a15d035e3979026535847371e43f8fe117c8369293bc6ea7638</code>); log <code>results/benchmark_n150_cloud.log</code> (SHA-256 <code>9d1520d3294e3199307d515de650dd64bf88a18e78e572d9e2d9dd00989f62f2</code>); biên bản <code>results/n150_dataset_validation.txt</code>; phân tích <code>results/n150_analysis/</code>; tóm tắt phân biệt lỗi <code>results/n150_error_aware_summary.md</code>.</p>
+
+<table>
+  <tr><th>Model</th><th>Hệ</th><th>n / trả lời / lỗi</th><th>Top-1 Device</th><th>Root Cause</th><th>Strict Joint</th><th>Token TB</th><th>Chi phí TB</th><th>Độ trễ TB</th><th>Tool TB</th></tr>
+  <tr><td>GPT-5.4-Nano</td><td>One-Shot Dump</td><td><strong>40 / 0 / 40</strong></td><td><strong>N/A</strong></td><td><strong>N/A</strong></td><td><strong>N/A</strong></td><td><strong>N/A</strong></td><td><strong>N/A</strong></td><td>2,61 s*</td><td><strong>N/A</strong></td></tr>
+  <tr><td>GPT-5.4-Nano</td><td>Single-Agent</td><td>40 / 40 / 0</td><td>35,0%</td><td>25,0%</td><td>15,0%</td><td>28.859</td><td>$0,00661</td><td>29,25 s</td><td>11,95</td></tr>
+  <tr><td>GPT-5.4-Nano</td><td>Multi-Agent</td><td>40 / 40 / 0</td><td>30,0%</td><td>42,5%</td><td>12,5%</td><td>32.422</td><td>$0,00943</td><td>37,67 s</td><td>12,00</td></tr>
+  <tr><td>Gemini-3.5-Flash-Lite</td><td>One-Shot Dump</td><td>40 / 40 / 0</td><td>55,0%</td><td>62,5%</td><td><strong>47,5%</strong></td><td>357.913</td><td>$0,10782</td><td>4,38 s</td><td>0,00</td></tr>
+  <tr><td>Gemini-3.5-Flash-Lite</td><td>Single-Agent</td><td>40 / 40 / 0</td><td>47,5%</td><td>50,0%</td><td>37,5%</td><td>86.596</td><td>$0,02702</td><td>26,22 s</td><td>10,12</td></tr>
+  <tr><td>Gemini-3.5-Flash-Lite</td><td>Multi-Agent</td><td>40 / 40 / 0</td><td><strong>62,5%</strong></td><td><strong>62,5%</strong></td><td>35,0%</td><td>32.143</td><td>$0,01269</td><td>22,09 s</td><td>10,80</td></tr>
+</table>
+
+<ul>
+  <li><strong>Toàn vẹn đã kiểm tra:</strong> validator ghi <code>INTEGRITY_OK True</code>: <strong>240 dòng, 240 khóa duy nhất, 40 ca, mỗi ô n=40, mỗi category 48</strong>; <strong>200 câu trả lời, 40 lỗi API</strong>; 0 prediction không hợp lệ trong các lượt trả lời; 0 sai lệch token/chi phí/điểm/metadata ở các lượt đã chấm. Runner kết thúc tự nhiên, không resume, không trộn dữ liệu cũ. Đây không phải ma trận 240 câu trả lời có độ chính xác cho mọi ô.</li>
+  <li><strong>Cả 40 lỗi là một loại, ở đúng một ô:</strong> model <code>openai/gpt-5.4-nano-2026-03-17</code>, hệ One-Shot, mọi ca đều có <code>Error code: 400 ... context_length_exceeded</code>; token đầu vào <strong>292.133–294.275</strong> vượt trần <strong>272.000</strong>. Không có prediction; prompt/tổng/completion token ghi 0, chi phí 0, tool 0. Đây là <strong>không tương thích độ dài đầu vào</strong>, không phải câu trả lời sai, lỗi collector hay lỗi chấm điểm. <sup>*</sup>Độ trễ 2,61 s là thời gian yêu cầu bị từ chối, không so như tốc độ trả lời. Năm ô còn lại có 0 lỗi; cả bộ có 0 lỗi HTTP 403.</li>
+  <li><strong>Không báo cáo 0% năng lực:</strong> bảng chính đặt N/A cho Nano One-Shot. Analyzer tự động vẫn giữ đủ 240 dòng, quy ước lượt lỗi là thất bại khi tính all-attempt nên ghi 0,0% tại ô này; đó chỉ là tỷ lệ qua chấm theo quy ước vận hành. Cột <code>strict_joint_answered_pct</code> là N/A cho ô không có phản hồi. Nhãn <code>Tool_Or_Parse_Error:40</code> trong failure-mode là nhãn quy ước của analyzer, không phải lỗi tool/parse. Không suy diễn N70 và N150 thành “Nano One-Shot giảm độ chính xác”: ở N70 đầu vào nằm trong giới hạn nên trả lời đủ 40/40; ở N150 API từ chối toàn bộ 40/40. Vì không có câu trả lời Nano One-Shot, N150 không xếp hạng đủ ba kiến trúc cho model này và không có so sánh cặp với One-Shot.</li>
+  <li><strong>Kết quả trong các ô đo được:</strong> với Gemini, Strict Joint <strong>One-Shot 47,5% &gt; Single 37,5% &gt; Multi 35,0%</strong>; Top-1 cao nhất thuộc Multi (62,5%), Root Cause One-Shot và Multi cùng 62,5%. Với Nano chỉ có Single 15,0% &gt; Multi 12,5%. Đây là mô tả một lần chạy trên 40 ca cố định, không suy rộng hay khẳng định One-Shot luôn thắng; One-Shot nhận dump toàn mạng dựng sẵn, khác thiết kế với hai hệ còn lại.</li>
+  <li><strong>Đánh đổi token–chi phí–độ trễ:</strong> Gemini One-Shot trung bình <strong>357.913 token</strong> và <strong>$0,10782/lượt</strong>, gấp <strong>≈11,14× token</strong> và <strong>≈8,50× chi phí</strong> Multi Gemini (32.143 token; $0,01269), đổi lại 4,38 s so với 22,09 s. Nano Single dùng 28.859 token / $0,00661 / 29,25 s; Nano Multi dùng 32.422 token / $0,00943 / 37,67 s. Không có số token hoặc chi phí trả lời thành công cho Nano One-Shot N150. Latency cloud gồm overhead tunnel ngược/mạng nên không so tuyệt đối với local.</li>
+  <li><strong>Hạch toán:</strong> tổng trường chi phí trong 200 lượt trả lời của raw là <strong>$6,543384</strong>. Proxy báo <code>/quota.json</code> lúc <code>2026-12-26T06:19:47.909167Z</code>: daily đã dùng <strong>$5,8656 / $10</strong> (còn $4,1344), monthly đã dùng <strong>$66,5565 / $100</strong> (còn $33,4435). Đây là hai cách hạch toán từ hai nguồn; không đồng nhất, không suy đổi và không trình bày chúng như cùng một phép đo. Không có lỗi 403 trong lượt cuối.</li>
+  <li><strong>McNemar Single–Multi (strict, hai phía):</strong> Nano cùng đúng 1, Multi thắng 4, Single thắng 5, cùng sai 30, <strong>p = 1,0</strong>; Gemini cùng đúng 8, Multi thắng 6, Single thắng 7, cùng sai 19, <strong>p = 1,0</strong>. Không có bằng chứng khác biệt; không hiệu chỉnh đa so sánh, chỉ một lần chạy, One-Shot không thuộc kiểm định.</li>
+  <li><strong>Verifier chỉ mô tả, có selection bias:</strong> trên nhánh Multi, Nano <code>vr=0</code> n=37 strict 13,5% (TB 32.229 token, 37,39 s), <code>vr=1</code> n=3 strict 0,0% (34.797 token, 41,22 s). Gemini <code>vr=0</code> n=22 strict 9,1% (32.534 token, 26,17 s), <code>vr=1</code> n=16 strict 62,5% (30.470 token, 16,28 s), <code>vr&gt;=2</code> n=2 strict 100% (41.218 token, 23,71 s). <code>vr=0</code> nghĩa Planner hết ngân sách trước khi đến Verifier, phải đi thẳng <code>FORCE_FINAL</code>; không phải nhóm đã được duyệt và không chứng minh Verifier làm tăng độ chính xác.</li>
+  <li><strong>Dạng lỗi của các lượt trả lời được:</strong> Nano Multi 8 <code>Infinite_Loop</code>, 27 <code>Budget_Exhausted</code>; Nano Single 10 <code>Context_Bloat</code>, 11 <code>Infinite_Loop</code>, 13 <code>Budget_Exhausted</code>. Gemini One-Shot 21 <code>Context_Bloat</code>; Gemini Single 25 <code>Context_Bloat</code>; Gemini Multi 1 <code>Context_Bloat</code>, 20 <code>Budget_Exhausted</code>, 5 <code>Infinite_Loop</code>. Strict theo category và 5 biểu đồ ở <code>results/n150_analysis/</code>; biểu đồ tự động chấm theo all-attempt nên cột 0 của Nano One-Shot phải đọc cùng cảnh báo, không phải accuracy.</li>
+  <li><strong>Dọn dẹp đã xác nhận:</strong> tải raw/CSV/log/destroy khớp SHA-256 với bản trên VM. <code>destroy</code> ghi <code>DESTROY_EXIT=0</code>, SSH exit 0, còn <strong>0 container</strong>; log <code>results/destroy_n150_cloud.log</code> 9.321 byte, SHA-256 <code>c0ba896cee0857baacced874da5ae3bdd7b689230ccb94e5352658dc5a18e4ef</code>. Sau đó <code>az vm deallocate</code> kết thúc exit 0 và truy vấn trạng thái báo <code>VM deallocated</code>; khi đó resource group, VM, ổ đĩa và bằng chứng được giữ lại. Ngày 26-12, theo yêu cầu và xác nhận của người dùng, toàn bộ resource group <code>nt539-rca-rg</code> đã được xóa bằng <code>az group delete --yes</code> (exit 0; <code>az group exists</code> trả về false); dữ liệu local giữ nguyên. Tunnel đã đóng, runner đã dừng; không commit/push.</li>
+  <li><strong>Bằng chứng gián đoạn cũ vẫn được lưu riêng:</strong> <code>results/benchmark_runs_n150_interrupted_quota.jsonl</code> có 60 dòng (10 ca × 6 ô; 22 trả lời, 38 lỗi API gồm 3 lỗi 400 context và 35 lỗi 403 quota; 202.886 byte, SHA-256 <code>46c8171276ceaa01ba7bf89a86fb493204c42bd2ee02c14069da024171bda954</code>) cùng log <code>results/benchmark_n150_cloud_interrupted_quota.log</code> (SHA-256 <code>39b69c2d2ea0925d50e867168cf2a1f5ab5895690468ff8f5d38fa9cacf7ab86</code>). Đây là nhật ký sự cố quota, không gộp và không dùng cho accuracy hay kiểm định.</li>
+</ul>
+
+<h3 id="sec8-8">8.8. Giới hạn và kết luận phần mở rộng</h3>
+<ul>
+  <li><strong>N10 và N70:</strong> mỗi quy mô đủ 240/240 lượt có phản hồi, 0 lỗi API; One-Shot đạt Strict Joint cao nhất ở cả hai model trong cả hai lần chạy. Đây chỉ là mô tả 40 ca cố định, không suy rộng thành “One-Shot luôn thắng”. McNemar Single–Multi chưa đạt 0,05: N10 p=0,1094 (Nano) và p=1,0 (Gemini); N70 p=0,3438 và p=0,3018. Verifier chỉ là thống kê mô tả có selection bias.</li>
+  <li><strong>N150 đã có kết quả cuối nhưng không cân bằng về câu trả lời:</strong> 240 dòng thô, 200 trả lời, 40 lỗi API; tất cả lỗi là HTTP 400 đầu vào vượt trần 272.000 token của Nano One-Shot. Không có độ chính xác đo được cho ô đó, không được ghi 0%, không so như suy giảm năng lực từ N70. Với các ô đo được, Gemini One-Shot dẫn Strict Joint 47,5% (Single 37,5%, Multi 35,0%); Nano Single 15,0% &gt; Multi 12,5%, còn One-Shot N/A. Các khác biệt cặp Single–Multi có p=1,0, không có ý nghĩa thống kê. Không xếp hạng đủ ba kiến trúc cho Nano, không tuyên bố Multi vượt trội hay bị loại. Một lần chạy, không lặp seed, latency cloud có overhead.</li>
+  <li><strong>Đóng góp đã kiểm chứng:</strong> (i) N70 full 40 ca/nhóm có raw/CSV/validation/phân tích/biểu đồ; (ii) N150 deploy sạch 152 container, verify 40/40 lỗi thật, chạy trọn một lượt sạch 240 dòng thô, kiểm tra toàn vẹn và phân tích riêng; (iii) định lượng giới hạn context 272k của Nano One-Shot với dump N150 (đầu vào 292.133–294.275 token) và ghi nhận chi phí/token tăng mạnh của One-Shot ở các ô trả lời được; (iv) hạch toán minh bạch khác biệt giữa chi phí ghi trong raw và quota proxy. Đây là các kết quả riêng, không trộn baseline.</li>
+  <li><strong>Bảo toàn và tái lập:</strong> mã nguồn, raw, CSV, log kiểm chứng, validation, phân tích, biểu đồ và bằng chứng gián đoạn cũ đều được giữ trong kho. Lab đã destroy còn 0 container và VM đã được xác nhận deallocate; sau đó toàn bộ resource group <code>nt539-rca-rg</code> (VM, ổ đĩa và mạng) đã được xóa theo xác nhận của người dùng, chỉ dữ liệu và công cụ local còn lại. Hướng tiếp theo là thiết kế đầu vào công bằng, tương thích context cho quy mô lớn và lặp nhiều seed, không sửa dữ liệu đã quan sát. Không commit, không push trong phạm vi bổ sung này.</li>
+</ul>
+<!-- EXTENSION_SECTION_END -->
 
 <h2 id="refs">Tài liệu Tham khảo (References)</h2>
 <ol>

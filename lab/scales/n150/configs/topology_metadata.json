@@ -1,0 +1,3014 @@
+{
+  "lab_name": "nt539-d3-lab",
+  "router_count": 150,
+  "topology_style": "Core R1-R6 (two ASes, OSPF + eBGP) + OSPF-only aggregation/access trees attached to ASBRs",
+  "hosts": {
+    "H1": {
+      "ip": "10.1.1.10/24",
+      "gateway": "10.1.1.1",
+      "connected_to": "R1:eth1",
+      "role": "Client Host"
+    },
+    "H2": {
+      "ip": "10.2.2.20/24",
+      "gateway": "10.2.2.1",
+      "connected_to": "R6:eth3",
+      "role": "HTTP Server (port 80)"
+    }
+  },
+  "routers": {
+    "R1": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "1.1.1.1",
+      "role": "Access Router (Site A)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.1.1.1/24",
+          "peer": "H1:eth1"
+        },
+        "eth2": {
+          "ip": "10.12.0.1/30",
+          "peer": "R2:eth1",
+          "ospf_cost": 10
+        },
+        "eth3": {
+          "ip": "10.13.0.1/30",
+          "peer": "R3:eth1",
+          "ospf_cost": 100
+        }
+      }
+    },
+    "R2": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "2.2.2.2",
+      "role": "Border/Core Router Primary (Site A)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.12.0.2/30",
+          "peer": "R1:eth2",
+          "ospf_cost": 10
+        },
+        "eth2": {
+          "ip": "10.23.0.1/30",
+          "peer": "R3:eth2",
+          "ospf_cost": 20
+        },
+        "eth3": {
+          "ip": "10.24.0.1/30",
+          "peer": "R4:eth1",
+          "protocol": "eBGP (peer AS 65002)"
+        },
+        "eth4": {
+          "ip": "10.128.1.1/30",
+          "peer": "R7:eth1",
+          "ospf_cost": 10
+        },
+        "eth5": {
+          "ip": "10.128.19.1/30",
+          "peer": "R25:eth1",
+          "ospf_cost": 10
+        },
+        "eth6": {
+          "ip": "10.128.37.1/30",
+          "peer": "R43:eth1",
+          "ospf_cost": 10
+        },
+        "eth7": {
+          "ip": "10.128.55.1/30",
+          "peer": "R61:eth1",
+          "ospf_cost": 10
+        }
+      }
+    },
+    "R3": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "3.3.3.3",
+      "role": "Border/Core Router Backup (Site A)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.13.0.2/30",
+          "peer": "R1:eth3",
+          "ospf_cost": 100
+        },
+        "eth2": {
+          "ip": "10.23.0.2/30",
+          "peer": "R2:eth2",
+          "ospf_cost": 20
+        },
+        "eth3": {
+          "ip": "10.35.0.1/30",
+          "peer": "R5:eth1",
+          "protocol": "eBGP (peer AS 65002)"
+        },
+        "eth4": {
+          "ip": "10.128.10.1/30",
+          "peer": "R16:eth1",
+          "ospf_cost": 10
+        },
+        "eth5": {
+          "ip": "10.128.28.1/30",
+          "peer": "R34:eth1",
+          "ospf_cost": 10
+        },
+        "eth6": {
+          "ip": "10.128.46.1/30",
+          "peer": "R52:eth1",
+          "ospf_cost": 10
+        },
+        "eth7": {
+          "ip": "10.128.64.1/30",
+          "peer": "R70:eth1",
+          "ospf_cost": 10
+        }
+      }
+    },
+    "R4": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "4.4.4.4",
+      "role": "Border/Core Router Primary (Site B)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.24.0.2/30",
+          "peer": "R2:eth3",
+          "protocol": "eBGP (peer AS 65001)"
+        },
+        "eth2": {
+          "ip": "10.45.0.1/30",
+          "peer": "R5:eth2",
+          "ospf_cost": 20
+        },
+        "eth3": {
+          "ip": "10.46.0.1/30",
+          "peer": "R6:eth1",
+          "ospf_cost": 10
+        },
+        "eth4": {
+          "ip": "10.128.73.1/30",
+          "peer": "R79:eth1",
+          "ospf_cost": 10
+        },
+        "eth5": {
+          "ip": "10.128.91.1/30",
+          "peer": "R97:eth1",
+          "ospf_cost": 10
+        },
+        "eth6": {
+          "ip": "10.128.109.1/30",
+          "peer": "R115:eth1",
+          "ospf_cost": 10
+        },
+        "eth7": {
+          "ip": "10.128.127.1/30",
+          "peer": "R133:eth1",
+          "ospf_cost": 10
+        }
+      }
+    },
+    "R5": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "5.5.5.5",
+      "role": "Border/Core Router Backup (Site B)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.35.0.2/30",
+          "peer": "R3:eth3",
+          "protocol": "eBGP (peer AS 65001)"
+        },
+        "eth2": {
+          "ip": "10.45.0.2/30",
+          "peer": "R4:eth2",
+          "ospf_cost": 20
+        },
+        "eth3": {
+          "ip": "10.56.0.1/30",
+          "peer": "R6:eth2",
+          "ospf_cost": 100
+        },
+        "eth4": {
+          "ip": "10.128.82.1/30",
+          "peer": "R88:eth1",
+          "ospf_cost": 10
+        },
+        "eth5": {
+          "ip": "10.128.100.1/30",
+          "peer": "R106:eth1",
+          "ospf_cost": 10
+        },
+        "eth6": {
+          "ip": "10.128.118.1/30",
+          "peer": "R124:eth1",
+          "ospf_cost": 10
+        },
+        "eth7": {
+          "ip": "10.128.136.1/30",
+          "peer": "R142:eth1",
+          "ospf_cost": 10
+        }
+      }
+    },
+    "R6": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "6.6.6.6",
+      "role": "Access/Server Edge Router (Site B)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.46.0.2/30",
+          "peer": "R4:eth3",
+          "ospf_cost": 10
+        },
+        "eth2": {
+          "ip": "10.56.0.2/30",
+          "peer": "R5:eth3",
+          "ospf_cost": 100
+        },
+        "eth3": {
+          "ip": "10.2.2.1/24",
+          "peer": "H2:eth1"
+        }
+      }
+    },
+    "R7": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "7.7.7.7",
+      "role": "Aggregation Router (Site A1)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.1.2/30",
+          "peer": "R2:eth4",
+          "ospf_cost": 10
+        },
+        "eth2": {
+          "ip": "10.128.2.1/30",
+          "peer": "R8:eth1",
+          "ospf_cost": 20
+        },
+        "eth3": {
+          "ip": "10.128.3.1/30",
+          "peer": "R9:eth1",
+          "ospf_cost": 20
+        },
+        "eth4": {
+          "ip": "10.128.4.1/30",
+          "peer": "R10:eth1",
+          "ospf_cost": 20
+        },
+        "eth5": {
+          "ip": "10.128.5.1/30",
+          "peer": "R11:eth1",
+          "ospf_cost": 20
+        },
+        "eth6": {
+          "ip": "10.128.6.1/30",
+          "peer": "R12:eth1",
+          "ospf_cost": 20
+        },
+        "eth7": {
+          "ip": "10.128.7.1/30",
+          "peer": "R13:eth1",
+          "ospf_cost": 20
+        },
+        "eth8": {
+          "ip": "10.128.8.1/30",
+          "peer": "R14:eth1",
+          "ospf_cost": 20
+        },
+        "eth9": {
+          "ip": "10.128.9.1/30",
+          "peer": "R15:eth1",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R8": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "8.8.8.8",
+      "role": "Access Router (Site A1)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.2.2/30",
+          "peer": "R7:eth2",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R9": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "9.9.9.9",
+      "role": "Access Router (Site A1)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.3.2/30",
+          "peer": "R7:eth3",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R10": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "10.10.10.10",
+      "role": "Access Router (Site A1)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.4.2/30",
+          "peer": "R7:eth4",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R11": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "11.11.11.11",
+      "role": "Access Router (Site A1)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.5.2/30",
+          "peer": "R7:eth5",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R12": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "12.12.12.12",
+      "role": "Access Router (Site A1)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.6.2/30",
+          "peer": "R7:eth6",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R13": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "13.13.13.13",
+      "role": "Access Router (Site A1)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.7.2/30",
+          "peer": "R7:eth7",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R14": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "14.14.14.14",
+      "role": "Access Router (Site A1)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.8.2/30",
+          "peer": "R7:eth8",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R15": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "15.15.15.15",
+      "role": "Access Router (Site A1)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.9.2/30",
+          "peer": "R7:eth9",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R16": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "16.16.16.16",
+      "role": "Aggregation Router (Site A2)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.10.2/30",
+          "peer": "R3:eth4",
+          "ospf_cost": 10
+        },
+        "eth2": {
+          "ip": "10.128.11.1/30",
+          "peer": "R17:eth1",
+          "ospf_cost": 20
+        },
+        "eth3": {
+          "ip": "10.128.12.1/30",
+          "peer": "R18:eth1",
+          "ospf_cost": 20
+        },
+        "eth4": {
+          "ip": "10.128.13.1/30",
+          "peer": "R19:eth1",
+          "ospf_cost": 20
+        },
+        "eth5": {
+          "ip": "10.128.14.1/30",
+          "peer": "R20:eth1",
+          "ospf_cost": 20
+        },
+        "eth6": {
+          "ip": "10.128.15.1/30",
+          "peer": "R21:eth1",
+          "ospf_cost": 20
+        },
+        "eth7": {
+          "ip": "10.128.16.1/30",
+          "peer": "R22:eth1",
+          "ospf_cost": 20
+        },
+        "eth8": {
+          "ip": "10.128.17.1/30",
+          "peer": "R23:eth1",
+          "ospf_cost": 20
+        },
+        "eth9": {
+          "ip": "10.128.18.1/30",
+          "peer": "R24:eth1",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R17": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "17.17.17.17",
+      "role": "Access Router (Site A2)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.11.2/30",
+          "peer": "R16:eth2",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R18": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "18.18.18.18",
+      "role": "Access Router (Site A2)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.12.2/30",
+          "peer": "R16:eth3",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R19": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "19.19.19.19",
+      "role": "Access Router (Site A2)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.13.2/30",
+          "peer": "R16:eth4",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R20": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "20.20.20.20",
+      "role": "Access Router (Site A2)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.14.2/30",
+          "peer": "R16:eth5",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R21": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "21.21.21.21",
+      "role": "Access Router (Site A2)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.15.2/30",
+          "peer": "R16:eth6",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R22": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "22.22.22.22",
+      "role": "Access Router (Site A2)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.16.2/30",
+          "peer": "R16:eth7",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R23": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "23.23.23.23",
+      "role": "Access Router (Site A2)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.17.2/30",
+          "peer": "R16:eth8",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R24": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "24.24.24.24",
+      "role": "Access Router (Site A2)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.18.2/30",
+          "peer": "R16:eth9",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R25": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "25.25.25.25",
+      "role": "Aggregation Router (Site A3)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.19.2/30",
+          "peer": "R2:eth5",
+          "ospf_cost": 10
+        },
+        "eth2": {
+          "ip": "10.128.20.1/30",
+          "peer": "R26:eth1",
+          "ospf_cost": 20
+        },
+        "eth3": {
+          "ip": "10.128.21.1/30",
+          "peer": "R27:eth1",
+          "ospf_cost": 20
+        },
+        "eth4": {
+          "ip": "10.128.22.1/30",
+          "peer": "R28:eth1",
+          "ospf_cost": 20
+        },
+        "eth5": {
+          "ip": "10.128.23.1/30",
+          "peer": "R29:eth1",
+          "ospf_cost": 20
+        },
+        "eth6": {
+          "ip": "10.128.24.1/30",
+          "peer": "R30:eth1",
+          "ospf_cost": 20
+        },
+        "eth7": {
+          "ip": "10.128.25.1/30",
+          "peer": "R31:eth1",
+          "ospf_cost": 20
+        },
+        "eth8": {
+          "ip": "10.128.26.1/30",
+          "peer": "R32:eth1",
+          "ospf_cost": 20
+        },
+        "eth9": {
+          "ip": "10.128.27.1/30",
+          "peer": "R33:eth1",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R26": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "26.26.26.26",
+      "role": "Access Router (Site A3)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.20.2/30",
+          "peer": "R25:eth2",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R27": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "27.27.27.27",
+      "role": "Access Router (Site A3)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.21.2/30",
+          "peer": "R25:eth3",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R28": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "28.28.28.28",
+      "role": "Access Router (Site A3)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.22.2/30",
+          "peer": "R25:eth4",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R29": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "29.29.29.29",
+      "role": "Access Router (Site A3)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.23.2/30",
+          "peer": "R25:eth5",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R30": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "30.30.30.30",
+      "role": "Access Router (Site A3)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.24.2/30",
+          "peer": "R25:eth6",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R31": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "31.31.31.31",
+      "role": "Access Router (Site A3)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.25.2/30",
+          "peer": "R25:eth7",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R32": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "32.32.32.32",
+      "role": "Access Router (Site A3)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.26.2/30",
+          "peer": "R25:eth8",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R33": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "33.33.33.33",
+      "role": "Access Router (Site A3)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.27.2/30",
+          "peer": "R25:eth9",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R34": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "34.34.34.34",
+      "role": "Aggregation Router (Site A4)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.28.2/30",
+          "peer": "R3:eth5",
+          "ospf_cost": 10
+        },
+        "eth2": {
+          "ip": "10.128.29.1/30",
+          "peer": "R35:eth1",
+          "ospf_cost": 20
+        },
+        "eth3": {
+          "ip": "10.128.30.1/30",
+          "peer": "R36:eth1",
+          "ospf_cost": 20
+        },
+        "eth4": {
+          "ip": "10.128.31.1/30",
+          "peer": "R37:eth1",
+          "ospf_cost": 20
+        },
+        "eth5": {
+          "ip": "10.128.32.1/30",
+          "peer": "R38:eth1",
+          "ospf_cost": 20
+        },
+        "eth6": {
+          "ip": "10.128.33.1/30",
+          "peer": "R39:eth1",
+          "ospf_cost": 20
+        },
+        "eth7": {
+          "ip": "10.128.34.1/30",
+          "peer": "R40:eth1",
+          "ospf_cost": 20
+        },
+        "eth8": {
+          "ip": "10.128.35.1/30",
+          "peer": "R41:eth1",
+          "ospf_cost": 20
+        },
+        "eth9": {
+          "ip": "10.128.36.1/30",
+          "peer": "R42:eth1",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R35": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "35.35.35.35",
+      "role": "Access Router (Site A4)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.29.2/30",
+          "peer": "R34:eth2",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R36": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "36.36.36.36",
+      "role": "Access Router (Site A4)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.30.2/30",
+          "peer": "R34:eth3",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R37": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "37.37.37.37",
+      "role": "Access Router (Site A4)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.31.2/30",
+          "peer": "R34:eth4",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R38": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "38.38.38.38",
+      "role": "Access Router (Site A4)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.32.2/30",
+          "peer": "R34:eth5",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R39": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "39.39.39.39",
+      "role": "Access Router (Site A4)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.33.2/30",
+          "peer": "R34:eth6",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R40": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "40.40.40.40",
+      "role": "Access Router (Site A4)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.34.2/30",
+          "peer": "R34:eth7",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R41": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "41.41.41.41",
+      "role": "Access Router (Site A4)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.35.2/30",
+          "peer": "R34:eth8",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R42": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "42.42.42.42",
+      "role": "Access Router (Site A4)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.36.2/30",
+          "peer": "R34:eth9",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R43": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "43.43.43.43",
+      "role": "Aggregation Router (Site A5)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.37.2/30",
+          "peer": "R2:eth6",
+          "ospf_cost": 10
+        },
+        "eth2": {
+          "ip": "10.128.38.1/30",
+          "peer": "R44:eth1",
+          "ospf_cost": 20
+        },
+        "eth3": {
+          "ip": "10.128.39.1/30",
+          "peer": "R45:eth1",
+          "ospf_cost": 20
+        },
+        "eth4": {
+          "ip": "10.128.40.1/30",
+          "peer": "R46:eth1",
+          "ospf_cost": 20
+        },
+        "eth5": {
+          "ip": "10.128.41.1/30",
+          "peer": "R47:eth1",
+          "ospf_cost": 20
+        },
+        "eth6": {
+          "ip": "10.128.42.1/30",
+          "peer": "R48:eth1",
+          "ospf_cost": 20
+        },
+        "eth7": {
+          "ip": "10.128.43.1/30",
+          "peer": "R49:eth1",
+          "ospf_cost": 20
+        },
+        "eth8": {
+          "ip": "10.128.44.1/30",
+          "peer": "R50:eth1",
+          "ospf_cost": 20
+        },
+        "eth9": {
+          "ip": "10.128.45.1/30",
+          "peer": "R51:eth1",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R44": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "44.44.44.44",
+      "role": "Access Router (Site A5)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.38.2/30",
+          "peer": "R43:eth2",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R45": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "45.45.45.45",
+      "role": "Access Router (Site A5)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.39.2/30",
+          "peer": "R43:eth3",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R46": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "46.46.46.46",
+      "role": "Access Router (Site A5)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.40.2/30",
+          "peer": "R43:eth4",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R47": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "47.47.47.47",
+      "role": "Access Router (Site A5)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.41.2/30",
+          "peer": "R43:eth5",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R48": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "48.48.48.48",
+      "role": "Access Router (Site A5)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.42.2/30",
+          "peer": "R43:eth6",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R49": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "49.49.49.49",
+      "role": "Access Router (Site A5)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.43.2/30",
+          "peer": "R43:eth7",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R50": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "50.50.50.50",
+      "role": "Access Router (Site A5)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.44.2/30",
+          "peer": "R43:eth8",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R51": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "51.51.51.51",
+      "role": "Access Router (Site A5)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.45.2/30",
+          "peer": "R43:eth9",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R52": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "52.52.52.52",
+      "role": "Aggregation Router (Site A6)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.46.2/30",
+          "peer": "R3:eth6",
+          "ospf_cost": 10
+        },
+        "eth2": {
+          "ip": "10.128.47.1/30",
+          "peer": "R53:eth1",
+          "ospf_cost": 20
+        },
+        "eth3": {
+          "ip": "10.128.48.1/30",
+          "peer": "R54:eth1",
+          "ospf_cost": 20
+        },
+        "eth4": {
+          "ip": "10.128.49.1/30",
+          "peer": "R55:eth1",
+          "ospf_cost": 20
+        },
+        "eth5": {
+          "ip": "10.128.50.1/30",
+          "peer": "R56:eth1",
+          "ospf_cost": 20
+        },
+        "eth6": {
+          "ip": "10.128.51.1/30",
+          "peer": "R57:eth1",
+          "ospf_cost": 20
+        },
+        "eth7": {
+          "ip": "10.128.52.1/30",
+          "peer": "R58:eth1",
+          "ospf_cost": 20
+        },
+        "eth8": {
+          "ip": "10.128.53.1/30",
+          "peer": "R59:eth1",
+          "ospf_cost": 20
+        },
+        "eth9": {
+          "ip": "10.128.54.1/30",
+          "peer": "R60:eth1",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R53": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "53.53.53.53",
+      "role": "Access Router (Site A6)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.47.2/30",
+          "peer": "R52:eth2",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R54": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "54.54.54.54",
+      "role": "Access Router (Site A6)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.48.2/30",
+          "peer": "R52:eth3",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R55": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "55.55.55.55",
+      "role": "Access Router (Site A6)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.49.2/30",
+          "peer": "R52:eth4",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R56": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "56.56.56.56",
+      "role": "Access Router (Site A6)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.50.2/30",
+          "peer": "R52:eth5",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R57": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "57.57.57.57",
+      "role": "Access Router (Site A6)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.51.2/30",
+          "peer": "R52:eth6",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R58": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "58.58.58.58",
+      "role": "Access Router (Site A6)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.52.2/30",
+          "peer": "R52:eth7",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R59": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "59.59.59.59",
+      "role": "Access Router (Site A6)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.53.2/30",
+          "peer": "R52:eth8",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R60": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "60.60.60.60",
+      "role": "Access Router (Site A6)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.54.2/30",
+          "peer": "R52:eth9",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R61": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "61.61.61.61",
+      "role": "Aggregation Router (Site A7)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.55.2/30",
+          "peer": "R2:eth7",
+          "ospf_cost": 10
+        },
+        "eth2": {
+          "ip": "10.128.56.1/30",
+          "peer": "R62:eth1",
+          "ospf_cost": 20
+        },
+        "eth3": {
+          "ip": "10.128.57.1/30",
+          "peer": "R63:eth1",
+          "ospf_cost": 20
+        },
+        "eth4": {
+          "ip": "10.128.58.1/30",
+          "peer": "R64:eth1",
+          "ospf_cost": 20
+        },
+        "eth5": {
+          "ip": "10.128.59.1/30",
+          "peer": "R65:eth1",
+          "ospf_cost": 20
+        },
+        "eth6": {
+          "ip": "10.128.60.1/30",
+          "peer": "R66:eth1",
+          "ospf_cost": 20
+        },
+        "eth7": {
+          "ip": "10.128.61.1/30",
+          "peer": "R67:eth1",
+          "ospf_cost": 20
+        },
+        "eth8": {
+          "ip": "10.128.62.1/30",
+          "peer": "R68:eth1",
+          "ospf_cost": 20
+        },
+        "eth9": {
+          "ip": "10.128.63.1/30",
+          "peer": "R69:eth1",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R62": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "62.62.62.62",
+      "role": "Access Router (Site A7)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.56.2/30",
+          "peer": "R61:eth2",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R63": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "63.63.63.63",
+      "role": "Access Router (Site A7)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.57.2/30",
+          "peer": "R61:eth3",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R64": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "64.64.64.64",
+      "role": "Access Router (Site A7)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.58.2/30",
+          "peer": "R61:eth4",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R65": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "65.65.65.65",
+      "role": "Access Router (Site A7)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.59.2/30",
+          "peer": "R61:eth5",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R66": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "66.66.66.66",
+      "role": "Access Router (Site A7)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.60.2/30",
+          "peer": "R61:eth6",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R67": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "67.67.67.67",
+      "role": "Access Router (Site A7)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.61.2/30",
+          "peer": "R61:eth7",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R68": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "68.68.68.68",
+      "role": "Access Router (Site A7)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.62.2/30",
+          "peer": "R61:eth8",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R69": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "69.69.69.69",
+      "role": "Access Router (Site A7)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.63.2/30",
+          "peer": "R61:eth9",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R70": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "70.70.70.70",
+      "role": "Aggregation Router (Site A8)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.64.2/30",
+          "peer": "R3:eth7",
+          "ospf_cost": 10
+        },
+        "eth2": {
+          "ip": "10.128.65.1/30",
+          "peer": "R71:eth1",
+          "ospf_cost": 20
+        },
+        "eth3": {
+          "ip": "10.128.66.1/30",
+          "peer": "R72:eth1",
+          "ospf_cost": 20
+        },
+        "eth4": {
+          "ip": "10.128.67.1/30",
+          "peer": "R73:eth1",
+          "ospf_cost": 20
+        },
+        "eth5": {
+          "ip": "10.128.68.1/30",
+          "peer": "R74:eth1",
+          "ospf_cost": 20
+        },
+        "eth6": {
+          "ip": "10.128.69.1/30",
+          "peer": "R75:eth1",
+          "ospf_cost": 20
+        },
+        "eth7": {
+          "ip": "10.128.70.1/30",
+          "peer": "R76:eth1",
+          "ospf_cost": 20
+        },
+        "eth8": {
+          "ip": "10.128.71.1/30",
+          "peer": "R77:eth1",
+          "ospf_cost": 20
+        },
+        "eth9": {
+          "ip": "10.128.72.1/30",
+          "peer": "R78:eth1",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R71": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "71.71.71.71",
+      "role": "Access Router (Site A8)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.65.2/30",
+          "peer": "R70:eth2",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R72": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "72.72.72.72",
+      "role": "Access Router (Site A8)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.66.2/30",
+          "peer": "R70:eth3",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R73": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "73.73.73.73",
+      "role": "Access Router (Site A8)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.67.2/30",
+          "peer": "R70:eth4",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R74": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "74.74.74.74",
+      "role": "Access Router (Site A8)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.68.2/30",
+          "peer": "R70:eth5",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R75": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "75.75.75.75",
+      "role": "Access Router (Site A8)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.69.2/30",
+          "peer": "R70:eth6",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R76": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "76.76.76.76",
+      "role": "Access Router (Site A8)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.70.2/30",
+          "peer": "R70:eth7",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R77": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "77.77.77.77",
+      "role": "Access Router (Site A8)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.71.2/30",
+          "peer": "R70:eth8",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R78": {
+      "as": 65001,
+      "ospf_area": "0",
+      "router_id": "78.78.78.78",
+      "role": "Access Router (Site A8)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.72.2/30",
+          "peer": "R70:eth9",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R79": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "79.79.79.79",
+      "role": "Aggregation Router (Site B1)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.73.2/30",
+          "peer": "R4:eth4",
+          "ospf_cost": 10
+        },
+        "eth2": {
+          "ip": "10.128.74.1/30",
+          "peer": "R80:eth1",
+          "ospf_cost": 20
+        },
+        "eth3": {
+          "ip": "10.128.75.1/30",
+          "peer": "R81:eth1",
+          "ospf_cost": 20
+        },
+        "eth4": {
+          "ip": "10.128.76.1/30",
+          "peer": "R82:eth1",
+          "ospf_cost": 20
+        },
+        "eth5": {
+          "ip": "10.128.77.1/30",
+          "peer": "R83:eth1",
+          "ospf_cost": 20
+        },
+        "eth6": {
+          "ip": "10.128.78.1/30",
+          "peer": "R84:eth1",
+          "ospf_cost": 20
+        },
+        "eth7": {
+          "ip": "10.128.79.1/30",
+          "peer": "R85:eth1",
+          "ospf_cost": 20
+        },
+        "eth8": {
+          "ip": "10.128.80.1/30",
+          "peer": "R86:eth1",
+          "ospf_cost": 20
+        },
+        "eth9": {
+          "ip": "10.128.81.1/30",
+          "peer": "R87:eth1",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R80": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "80.80.80.80",
+      "role": "Access Router (Site B1)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.74.2/30",
+          "peer": "R79:eth2",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R81": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "81.81.81.81",
+      "role": "Access Router (Site B1)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.75.2/30",
+          "peer": "R79:eth3",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R82": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "82.82.82.82",
+      "role": "Access Router (Site B1)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.76.2/30",
+          "peer": "R79:eth4",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R83": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "83.83.83.83",
+      "role": "Access Router (Site B1)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.77.2/30",
+          "peer": "R79:eth5",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R84": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "84.84.84.84",
+      "role": "Access Router (Site B1)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.78.2/30",
+          "peer": "R79:eth6",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R85": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "85.85.85.85",
+      "role": "Access Router (Site B1)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.79.2/30",
+          "peer": "R79:eth7",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R86": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "86.86.86.86",
+      "role": "Access Router (Site B1)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.80.2/30",
+          "peer": "R79:eth8",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R87": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "87.87.87.87",
+      "role": "Access Router (Site B1)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.81.2/30",
+          "peer": "R79:eth9",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R88": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "88.88.88.88",
+      "role": "Aggregation Router (Site B2)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.82.2/30",
+          "peer": "R5:eth4",
+          "ospf_cost": 10
+        },
+        "eth2": {
+          "ip": "10.128.83.1/30",
+          "peer": "R89:eth1",
+          "ospf_cost": 20
+        },
+        "eth3": {
+          "ip": "10.128.84.1/30",
+          "peer": "R90:eth1",
+          "ospf_cost": 20
+        },
+        "eth4": {
+          "ip": "10.128.85.1/30",
+          "peer": "R91:eth1",
+          "ospf_cost": 20
+        },
+        "eth5": {
+          "ip": "10.128.86.1/30",
+          "peer": "R92:eth1",
+          "ospf_cost": 20
+        },
+        "eth6": {
+          "ip": "10.128.87.1/30",
+          "peer": "R93:eth1",
+          "ospf_cost": 20
+        },
+        "eth7": {
+          "ip": "10.128.88.1/30",
+          "peer": "R94:eth1",
+          "ospf_cost": 20
+        },
+        "eth8": {
+          "ip": "10.128.89.1/30",
+          "peer": "R95:eth1",
+          "ospf_cost": 20
+        },
+        "eth9": {
+          "ip": "10.128.90.1/30",
+          "peer": "R96:eth1",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R89": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "89.89.89.89",
+      "role": "Access Router (Site B2)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.83.2/30",
+          "peer": "R88:eth2",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R90": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "90.90.90.90",
+      "role": "Access Router (Site B2)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.84.2/30",
+          "peer": "R88:eth3",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R91": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "91.91.91.91",
+      "role": "Access Router (Site B2)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.85.2/30",
+          "peer": "R88:eth4",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R92": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "92.92.92.92",
+      "role": "Access Router (Site B2)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.86.2/30",
+          "peer": "R88:eth5",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R93": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "93.93.93.93",
+      "role": "Access Router (Site B2)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.87.2/30",
+          "peer": "R88:eth6",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R94": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "94.94.94.94",
+      "role": "Access Router (Site B2)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.88.2/30",
+          "peer": "R88:eth7",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R95": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "95.95.95.95",
+      "role": "Access Router (Site B2)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.89.2/30",
+          "peer": "R88:eth8",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R96": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "96.96.96.96",
+      "role": "Access Router (Site B2)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.90.2/30",
+          "peer": "R88:eth9",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R97": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "97.97.97.97",
+      "role": "Aggregation Router (Site B3)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.91.2/30",
+          "peer": "R4:eth5",
+          "ospf_cost": 10
+        },
+        "eth2": {
+          "ip": "10.128.92.1/30",
+          "peer": "R98:eth1",
+          "ospf_cost": 20
+        },
+        "eth3": {
+          "ip": "10.128.93.1/30",
+          "peer": "R99:eth1",
+          "ospf_cost": 20
+        },
+        "eth4": {
+          "ip": "10.128.94.1/30",
+          "peer": "R100:eth1",
+          "ospf_cost": 20
+        },
+        "eth5": {
+          "ip": "10.128.95.1/30",
+          "peer": "R101:eth1",
+          "ospf_cost": 20
+        },
+        "eth6": {
+          "ip": "10.128.96.1/30",
+          "peer": "R102:eth1",
+          "ospf_cost": 20
+        },
+        "eth7": {
+          "ip": "10.128.97.1/30",
+          "peer": "R103:eth1",
+          "ospf_cost": 20
+        },
+        "eth8": {
+          "ip": "10.128.98.1/30",
+          "peer": "R104:eth1",
+          "ospf_cost": 20
+        },
+        "eth9": {
+          "ip": "10.128.99.1/30",
+          "peer": "R105:eth1",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R98": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "98.98.98.98",
+      "role": "Access Router (Site B3)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.92.2/30",
+          "peer": "R97:eth2",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R99": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "99.99.99.99",
+      "role": "Access Router (Site B3)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.93.2/30",
+          "peer": "R97:eth3",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R100": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "100.100.100.100",
+      "role": "Access Router (Site B3)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.94.2/30",
+          "peer": "R97:eth4",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R101": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "101.101.101.101",
+      "role": "Access Router (Site B3)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.95.2/30",
+          "peer": "R97:eth5",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R102": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "102.102.102.102",
+      "role": "Access Router (Site B3)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.96.2/30",
+          "peer": "R97:eth6",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R103": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "103.103.103.103",
+      "role": "Access Router (Site B3)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.97.2/30",
+          "peer": "R97:eth7",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R104": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "104.104.104.104",
+      "role": "Access Router (Site B3)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.98.2/30",
+          "peer": "R97:eth8",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R105": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "105.105.105.105",
+      "role": "Access Router (Site B3)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.99.2/30",
+          "peer": "R97:eth9",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R106": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "106.106.106.106",
+      "role": "Aggregation Router (Site B4)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.100.2/30",
+          "peer": "R5:eth5",
+          "ospf_cost": 10
+        },
+        "eth2": {
+          "ip": "10.128.101.1/30",
+          "peer": "R107:eth1",
+          "ospf_cost": 20
+        },
+        "eth3": {
+          "ip": "10.128.102.1/30",
+          "peer": "R108:eth1",
+          "ospf_cost": 20
+        },
+        "eth4": {
+          "ip": "10.128.103.1/30",
+          "peer": "R109:eth1",
+          "ospf_cost": 20
+        },
+        "eth5": {
+          "ip": "10.128.104.1/30",
+          "peer": "R110:eth1",
+          "ospf_cost": 20
+        },
+        "eth6": {
+          "ip": "10.128.105.1/30",
+          "peer": "R111:eth1",
+          "ospf_cost": 20
+        },
+        "eth7": {
+          "ip": "10.128.106.1/30",
+          "peer": "R112:eth1",
+          "ospf_cost": 20
+        },
+        "eth8": {
+          "ip": "10.128.107.1/30",
+          "peer": "R113:eth1",
+          "ospf_cost": 20
+        },
+        "eth9": {
+          "ip": "10.128.108.1/30",
+          "peer": "R114:eth1",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R107": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "107.107.107.107",
+      "role": "Access Router (Site B4)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.101.2/30",
+          "peer": "R106:eth2",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R108": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "108.108.108.108",
+      "role": "Access Router (Site B4)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.102.2/30",
+          "peer": "R106:eth3",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R109": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "109.109.109.109",
+      "role": "Access Router (Site B4)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.103.2/30",
+          "peer": "R106:eth4",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R110": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "110.110.110.110",
+      "role": "Access Router (Site B4)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.104.2/30",
+          "peer": "R106:eth5",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R111": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "111.111.111.111",
+      "role": "Access Router (Site B4)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.105.2/30",
+          "peer": "R106:eth6",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R112": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "112.112.112.112",
+      "role": "Access Router (Site B4)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.106.2/30",
+          "peer": "R106:eth7",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R113": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "113.113.113.113",
+      "role": "Access Router (Site B4)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.107.2/30",
+          "peer": "R106:eth8",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R114": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "114.114.114.114",
+      "role": "Access Router (Site B4)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.108.2/30",
+          "peer": "R106:eth9",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R115": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "115.115.115.115",
+      "role": "Aggregation Router (Site B5)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.109.2/30",
+          "peer": "R4:eth6",
+          "ospf_cost": 10
+        },
+        "eth2": {
+          "ip": "10.128.110.1/30",
+          "peer": "R116:eth1",
+          "ospf_cost": 20
+        },
+        "eth3": {
+          "ip": "10.128.111.1/30",
+          "peer": "R117:eth1",
+          "ospf_cost": 20
+        },
+        "eth4": {
+          "ip": "10.128.112.1/30",
+          "peer": "R118:eth1",
+          "ospf_cost": 20
+        },
+        "eth5": {
+          "ip": "10.128.113.1/30",
+          "peer": "R119:eth1",
+          "ospf_cost": 20
+        },
+        "eth6": {
+          "ip": "10.128.114.1/30",
+          "peer": "R120:eth1",
+          "ospf_cost": 20
+        },
+        "eth7": {
+          "ip": "10.128.115.1/30",
+          "peer": "R121:eth1",
+          "ospf_cost": 20
+        },
+        "eth8": {
+          "ip": "10.128.116.1/30",
+          "peer": "R122:eth1",
+          "ospf_cost": 20
+        },
+        "eth9": {
+          "ip": "10.128.117.1/30",
+          "peer": "R123:eth1",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R116": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "116.116.116.116",
+      "role": "Access Router (Site B5)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.110.2/30",
+          "peer": "R115:eth2",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R117": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "117.117.117.117",
+      "role": "Access Router (Site B5)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.111.2/30",
+          "peer": "R115:eth3",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R118": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "118.118.118.118",
+      "role": "Access Router (Site B5)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.112.2/30",
+          "peer": "R115:eth4",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R119": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "119.119.119.119",
+      "role": "Access Router (Site B5)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.113.2/30",
+          "peer": "R115:eth5",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R120": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "120.120.120.120",
+      "role": "Access Router (Site B5)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.114.2/30",
+          "peer": "R115:eth6",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R121": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "121.121.121.121",
+      "role": "Access Router (Site B5)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.115.2/30",
+          "peer": "R115:eth7",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R122": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "122.122.122.122",
+      "role": "Access Router (Site B5)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.116.2/30",
+          "peer": "R115:eth8",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R123": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "123.123.123.123",
+      "role": "Access Router (Site B5)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.117.2/30",
+          "peer": "R115:eth9",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R124": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "124.124.124.124",
+      "role": "Aggregation Router (Site B6)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.118.2/30",
+          "peer": "R5:eth6",
+          "ospf_cost": 10
+        },
+        "eth2": {
+          "ip": "10.128.119.1/30",
+          "peer": "R125:eth1",
+          "ospf_cost": 20
+        },
+        "eth3": {
+          "ip": "10.128.120.1/30",
+          "peer": "R126:eth1",
+          "ospf_cost": 20
+        },
+        "eth4": {
+          "ip": "10.128.121.1/30",
+          "peer": "R127:eth1",
+          "ospf_cost": 20
+        },
+        "eth5": {
+          "ip": "10.128.122.1/30",
+          "peer": "R128:eth1",
+          "ospf_cost": 20
+        },
+        "eth6": {
+          "ip": "10.128.123.1/30",
+          "peer": "R129:eth1",
+          "ospf_cost": 20
+        },
+        "eth7": {
+          "ip": "10.128.124.1/30",
+          "peer": "R130:eth1",
+          "ospf_cost": 20
+        },
+        "eth8": {
+          "ip": "10.128.125.1/30",
+          "peer": "R131:eth1",
+          "ospf_cost": 20
+        },
+        "eth9": {
+          "ip": "10.128.126.1/30",
+          "peer": "R132:eth1",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R125": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "125.125.125.125",
+      "role": "Access Router (Site B6)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.119.2/30",
+          "peer": "R124:eth2",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R126": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "126.126.126.126",
+      "role": "Access Router (Site B6)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.120.2/30",
+          "peer": "R124:eth3",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R127": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "127.127.127.127",
+      "role": "Access Router (Site B6)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.121.2/30",
+          "peer": "R124:eth4",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R128": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "128.128.128.128",
+      "role": "Access Router (Site B6)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.122.2/30",
+          "peer": "R124:eth5",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R129": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "129.129.129.129",
+      "role": "Access Router (Site B6)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.123.2/30",
+          "peer": "R124:eth6",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R130": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "130.130.130.130",
+      "role": "Access Router (Site B6)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.124.2/30",
+          "peer": "R124:eth7",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R131": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "131.131.131.131",
+      "role": "Access Router (Site B6)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.125.2/30",
+          "peer": "R124:eth8",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R132": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "132.132.132.132",
+      "role": "Access Router (Site B6)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.126.2/30",
+          "peer": "R124:eth9",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R133": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "133.133.133.133",
+      "role": "Aggregation Router (Site B7)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.127.2/30",
+          "peer": "R4:eth7",
+          "ospf_cost": 10
+        },
+        "eth2": {
+          "ip": "10.128.128.1/30",
+          "peer": "R134:eth1",
+          "ospf_cost": 20
+        },
+        "eth3": {
+          "ip": "10.128.129.1/30",
+          "peer": "R135:eth1",
+          "ospf_cost": 20
+        },
+        "eth4": {
+          "ip": "10.128.130.1/30",
+          "peer": "R136:eth1",
+          "ospf_cost": 20
+        },
+        "eth5": {
+          "ip": "10.128.131.1/30",
+          "peer": "R137:eth1",
+          "ospf_cost": 20
+        },
+        "eth6": {
+          "ip": "10.128.132.1/30",
+          "peer": "R138:eth1",
+          "ospf_cost": 20
+        },
+        "eth7": {
+          "ip": "10.128.133.1/30",
+          "peer": "R139:eth1",
+          "ospf_cost": 20
+        },
+        "eth8": {
+          "ip": "10.128.134.1/30",
+          "peer": "R140:eth1",
+          "ospf_cost": 20
+        },
+        "eth9": {
+          "ip": "10.128.135.1/30",
+          "peer": "R141:eth1",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R134": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "134.134.134.134",
+      "role": "Access Router (Site B7)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.128.2/30",
+          "peer": "R133:eth2",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R135": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "135.135.135.135",
+      "role": "Access Router (Site B7)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.129.2/30",
+          "peer": "R133:eth3",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R136": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "136.136.136.136",
+      "role": "Access Router (Site B7)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.130.2/30",
+          "peer": "R133:eth4",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R137": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "137.137.137.137",
+      "role": "Access Router (Site B7)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.131.2/30",
+          "peer": "R133:eth5",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R138": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "138.138.138.138",
+      "role": "Access Router (Site B7)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.132.2/30",
+          "peer": "R133:eth6",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R139": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "139.139.139.139",
+      "role": "Access Router (Site B7)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.133.2/30",
+          "peer": "R133:eth7",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R140": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "140.140.140.140",
+      "role": "Access Router (Site B7)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.134.2/30",
+          "peer": "R133:eth8",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R141": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "141.141.141.141",
+      "role": "Access Router (Site B7)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.135.2/30",
+          "peer": "R133:eth9",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R142": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "142.142.142.142",
+      "role": "Aggregation Router (Site B8)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.136.2/30",
+          "peer": "R5:eth7",
+          "ospf_cost": 10
+        },
+        "eth2": {
+          "ip": "10.128.137.1/30",
+          "peer": "R143:eth1",
+          "ospf_cost": 20
+        },
+        "eth3": {
+          "ip": "10.128.138.1/30",
+          "peer": "R144:eth1",
+          "ospf_cost": 20
+        },
+        "eth4": {
+          "ip": "10.128.139.1/30",
+          "peer": "R145:eth1",
+          "ospf_cost": 20
+        },
+        "eth5": {
+          "ip": "10.128.140.1/30",
+          "peer": "R146:eth1",
+          "ospf_cost": 20
+        },
+        "eth6": {
+          "ip": "10.128.141.1/30",
+          "peer": "R147:eth1",
+          "ospf_cost": 20
+        },
+        "eth7": {
+          "ip": "10.128.142.1/30",
+          "peer": "R148:eth1",
+          "ospf_cost": 20
+        },
+        "eth8": {
+          "ip": "10.128.143.1/30",
+          "peer": "R149:eth1",
+          "ospf_cost": 20
+        },
+        "eth9": {
+          "ip": "10.128.144.1/30",
+          "peer": "R150:eth1",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R143": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "143.143.143.143",
+      "role": "Access Router (Site B8)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.137.2/30",
+          "peer": "R142:eth2",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R144": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "144.144.144.144",
+      "role": "Access Router (Site B8)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.138.2/30",
+          "peer": "R142:eth3",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R145": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "145.145.145.145",
+      "role": "Access Router (Site B8)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.139.2/30",
+          "peer": "R142:eth4",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R146": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "146.146.146.146",
+      "role": "Access Router (Site B8)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.140.2/30",
+          "peer": "R142:eth5",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R147": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "147.147.147.147",
+      "role": "Access Router (Site B8)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.141.2/30",
+          "peer": "R142:eth6",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R148": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "148.148.148.148",
+      "role": "Access Router (Site B8)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.142.2/30",
+          "peer": "R142:eth7",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R149": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "149.149.149.149",
+      "role": "Access Router (Site B8)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.143.2/30",
+          "peer": "R142:eth8",
+          "ospf_cost": 20
+        }
+      }
+    },
+    "R150": {
+      "as": 65002,
+      "ospf_area": "0",
+      "router_id": "150.150.150.150",
+      "role": "Access Router (Site B8)",
+      "interfaces": {
+        "eth1": {
+          "ip": "10.128.144.2/30",
+          "peer": "R142:eth9",
+          "ospf_cost": 20
+        }
+      }
+    }
+  },
+  "extra_sites": [
+    {
+      "site": "A1",
+      "as": 65001,
+      "aggregation_router": "R7",
+      "anchor": "R2:eth4",
+      "access_routers": [
+        "R8",
+        "R9",
+        "R10",
+        "R11",
+        "R12",
+        "R13",
+        "R14",
+        "R15"
+      ]
+    },
+    {
+      "site": "A2",
+      "as": 65001,
+      "aggregation_router": "R16",
+      "anchor": "R3:eth4",
+      "access_routers": [
+        "R17",
+        "R18",
+        "R19",
+        "R20",
+        "R21",
+        "R22",
+        "R23",
+        "R24"
+      ]
+    },
+    {
+      "site": "A3",
+      "as": 65001,
+      "aggregation_router": "R25",
+      "anchor": "R2:eth5",
+      "access_routers": [
+        "R26",
+        "R27",
+        "R28",
+        "R29",
+        "R30",
+        "R31",
+        "R32",
+        "R33"
+      ]
+    },
+    {
+      "site": "A4",
+      "as": 65001,
+      "aggregation_router": "R34",
+      "anchor": "R3:eth5",
+      "access_routers": [
+        "R35",
+        "R36",
+        "R37",
+        "R38",
+        "R39",
+        "R40",
+        "R41",
+        "R42"
+      ]
+    },
+    {
+      "site": "A5",
+      "as": 65001,
+      "aggregation_router": "R43",
+      "anchor": "R2:eth6",
+      "access_routers": [
+        "R44",
+        "R45",
+        "R46",
+        "R47",
+        "R48",
+        "R49",
+        "R50",
+        "R51"
+      ]
+    },
+    {
+      "site": "A6",
+      "as": 65001,
+      "aggregation_router": "R52",
+      "anchor": "R3:eth6",
+      "access_routers": [
+        "R53",
+        "R54",
+        "R55",
+        "R56",
+        "R57",
+        "R58",
+        "R59",
+        "R60"
+      ]
+    },
+    {
+      "site": "A7",
+      "as": 65001,
+      "aggregation_router": "R61",
+      "anchor": "R2:eth7",
+      "access_routers": [
+        "R62",
+        "R63",
+        "R64",
+        "R65",
+        "R66",
+        "R67",
+        "R68",
+        "R69"
+      ]
+    },
+    {
+      "site": "A8",
+      "as": 65001,
+      "aggregation_router": "R70",
+      "anchor": "R3:eth7",
+      "access_routers": [
+        "R71",
+        "R72",
+        "R73",
+        "R74",
+        "R75",
+        "R76",
+        "R77",
+        "R78"
+      ]
+    },
+    {
+      "site": "B1",
+      "as": 65002,
+      "aggregation_router": "R79",
+      "anchor": "R4:eth4",
+      "access_routers": [
+        "R80",
+        "R81",
+        "R82",
+        "R83",
+        "R84",
+        "R85",
+        "R86",
+        "R87"
+      ]
+    },
+    {
+      "site": "B2",
+      "as": 65002,
+      "aggregation_router": "R88",
+      "anchor": "R5:eth4",
+      "access_routers": [
+        "R89",
+        "R90",
+        "R91",
+        "R92",
+        "R93",
+        "R94",
+        "R95",
+        "R96"
+      ]
+    },
+    {
+      "site": "B3",
+      "as": 65002,
+      "aggregation_router": "R97",
+      "anchor": "R4:eth5",
+      "access_routers": [
+        "R98",
+        "R99",
+        "R100",
+        "R101",
+        "R102",
+        "R103",
+        "R104",
+        "R105"
+      ]
+    },
+    {
+      "site": "B4",
+      "as": 65002,
+      "aggregation_router": "R106",
+      "anchor": "R5:eth5",
+      "access_routers": [
+        "R107",
+        "R108",
+        "R109",
+        "R110",
+        "R111",
+        "R112",
+        "R113",
+        "R114"
+      ]
+    },
+    {
+      "site": "B5",
+      "as": 65002,
+      "aggregation_router": "R115",
+      "anchor": "R4:eth6",
+      "access_routers": [
+        "R116",
+        "R117",
+        "R118",
+        "R119",
+        "R120",
+        "R121",
+        "R122",
+        "R123"
+      ]
+    },
+    {
+      "site": "B6",
+      "as": 65002,
+      "aggregation_router": "R124",
+      "anchor": "R5:eth6",
+      "access_routers": [
+        "R125",
+        "R126",
+        "R127",
+        "R128",
+        "R129",
+        "R130",
+        "R131",
+        "R132"
+      ]
+    },
+    {
+      "site": "B7",
+      "as": 65002,
+      "aggregation_router": "R133",
+      "anchor": "R4:eth7",
+      "access_routers": [
+        "R134",
+        "R135",
+        "R136",
+        "R137",
+        "R138",
+        "R139",
+        "R140",
+        "R141"
+      ]
+    },
+    {
+      "site": "B8",
+      "as": 65002,
+      "aggregation_router": "R142",
+      "anchor": "R5:eth7",
+      "access_routers": [
+        "R143",
+        "R144",
+        "R145",
+        "R146",
+        "R147",
+        "R148",
+        "R149",
+        "R150"
+      ]
+    }
+  ],
+  "addressing": {
+    "extra_loopbacks": "Rk loopback / router-id = k.k.k.k/32",
+    "extra_links": "sequential /30 from 10.128.1.0/30; anchors/aggregation side = .1, child = .2",
+    "extra_routing": "OSPF area 0 only; no eBGP on R7..RN; anchor-to-aggregation OSPF cost 10, aggregation-to-access cost 20"
+  },
+  "primary_path": "H1 -> R1 -> R2 -> R4 -> R6 -> H2",
+  "backup_path": "H1 -> R1 -> R3 -> R5 -> R6 -> H2"
+}

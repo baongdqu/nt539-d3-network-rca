@@ -1,0 +1,1074 @@
+name: nt539-d3-lab
+
+topology:
+  nodes:
+    R1:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R1.conf:/etc/frr/frr.conf
+    R2:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R2.conf:/etc/frr/frr.conf
+    R3:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R3.conf:/etc/frr/frr.conf
+    R4:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R4.conf:/etc/frr/frr.conf
+    R5:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R5.conf:/etc/frr/frr.conf
+    R6:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R6.conf:/etc/frr/frr.conf
+    R7:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R7.conf:/etc/frr/frr.conf
+    R8:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R8.conf:/etc/frr/frr.conf
+    R9:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R9.conf:/etc/frr/frr.conf
+    R10:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R10.conf:/etc/frr/frr.conf
+    R11:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R11.conf:/etc/frr/frr.conf
+    R12:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R12.conf:/etc/frr/frr.conf
+    R13:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R13.conf:/etc/frr/frr.conf
+    R14:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R14.conf:/etc/frr/frr.conf
+    R15:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R15.conf:/etc/frr/frr.conf
+    R16:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R16.conf:/etc/frr/frr.conf
+    R17:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R17.conf:/etc/frr/frr.conf
+    R18:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R18.conf:/etc/frr/frr.conf
+    R19:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R19.conf:/etc/frr/frr.conf
+    R20:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R20.conf:/etc/frr/frr.conf
+    R21:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R21.conf:/etc/frr/frr.conf
+    R22:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R22.conf:/etc/frr/frr.conf
+    R23:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R23.conf:/etc/frr/frr.conf
+    R24:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R24.conf:/etc/frr/frr.conf
+    R25:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R25.conf:/etc/frr/frr.conf
+    R26:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R26.conf:/etc/frr/frr.conf
+    R27:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R27.conf:/etc/frr/frr.conf
+    R28:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R28.conf:/etc/frr/frr.conf
+    R29:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R29.conf:/etc/frr/frr.conf
+    R30:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R30.conf:/etc/frr/frr.conf
+    R31:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R31.conf:/etc/frr/frr.conf
+    R32:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R32.conf:/etc/frr/frr.conf
+    R33:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R33.conf:/etc/frr/frr.conf
+    R34:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R34.conf:/etc/frr/frr.conf
+    R35:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R35.conf:/etc/frr/frr.conf
+    R36:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R36.conf:/etc/frr/frr.conf
+    R37:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R37.conf:/etc/frr/frr.conf
+    R38:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R38.conf:/etc/frr/frr.conf
+    R39:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R39.conf:/etc/frr/frr.conf
+    R40:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R40.conf:/etc/frr/frr.conf
+    R41:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R41.conf:/etc/frr/frr.conf
+    R42:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R42.conf:/etc/frr/frr.conf
+    R43:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R43.conf:/etc/frr/frr.conf
+    R44:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R44.conf:/etc/frr/frr.conf
+    R45:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R45.conf:/etc/frr/frr.conf
+    R46:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R46.conf:/etc/frr/frr.conf
+    R47:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R47.conf:/etc/frr/frr.conf
+    R48:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R48.conf:/etc/frr/frr.conf
+    R49:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R49.conf:/etc/frr/frr.conf
+    R50:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R50.conf:/etc/frr/frr.conf
+    R51:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R51.conf:/etc/frr/frr.conf
+    R52:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R52.conf:/etc/frr/frr.conf
+    R53:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R53.conf:/etc/frr/frr.conf
+    R54:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R54.conf:/etc/frr/frr.conf
+    R55:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R55.conf:/etc/frr/frr.conf
+    R56:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R56.conf:/etc/frr/frr.conf
+    R57:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R57.conf:/etc/frr/frr.conf
+    R58:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R58.conf:/etc/frr/frr.conf
+    R59:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R59.conf:/etc/frr/frr.conf
+    R60:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R60.conf:/etc/frr/frr.conf
+    R61:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R61.conf:/etc/frr/frr.conf
+    R62:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R62.conf:/etc/frr/frr.conf
+    R63:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R63.conf:/etc/frr/frr.conf
+    R64:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R64.conf:/etc/frr/frr.conf
+    R65:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R65.conf:/etc/frr/frr.conf
+    R66:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R66.conf:/etc/frr/frr.conf
+    R67:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R67.conf:/etc/frr/frr.conf
+    R68:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R68.conf:/etc/frr/frr.conf
+    R69:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R69.conf:/etc/frr/frr.conf
+    R70:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R70.conf:/etc/frr/frr.conf
+    R71:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R71.conf:/etc/frr/frr.conf
+    R72:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R72.conf:/etc/frr/frr.conf
+    R73:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R73.conf:/etc/frr/frr.conf
+    R74:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R74.conf:/etc/frr/frr.conf
+    R75:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R75.conf:/etc/frr/frr.conf
+    R76:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R76.conf:/etc/frr/frr.conf
+    R77:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R77.conf:/etc/frr/frr.conf
+    R78:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R78.conf:/etc/frr/frr.conf
+    R79:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R79.conf:/etc/frr/frr.conf
+    R80:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R80.conf:/etc/frr/frr.conf
+    R81:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R81.conf:/etc/frr/frr.conf
+    R82:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R82.conf:/etc/frr/frr.conf
+    R83:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R83.conf:/etc/frr/frr.conf
+    R84:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R84.conf:/etc/frr/frr.conf
+    R85:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R85.conf:/etc/frr/frr.conf
+    R86:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R86.conf:/etc/frr/frr.conf
+    R87:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R87.conf:/etc/frr/frr.conf
+    R88:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R88.conf:/etc/frr/frr.conf
+    R89:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R89.conf:/etc/frr/frr.conf
+    R90:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R90.conf:/etc/frr/frr.conf
+    R91:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R91.conf:/etc/frr/frr.conf
+    R92:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R92.conf:/etc/frr/frr.conf
+    R93:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R93.conf:/etc/frr/frr.conf
+    R94:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R94.conf:/etc/frr/frr.conf
+    R95:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R95.conf:/etc/frr/frr.conf
+    R96:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R96.conf:/etc/frr/frr.conf
+    R97:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R97.conf:/etc/frr/frr.conf
+    R98:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R98.conf:/etc/frr/frr.conf
+    R99:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R99.conf:/etc/frr/frr.conf
+    R100:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R100.conf:/etc/frr/frr.conf
+    R101:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R101.conf:/etc/frr/frr.conf
+    R102:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R102.conf:/etc/frr/frr.conf
+    R103:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R103.conf:/etc/frr/frr.conf
+    R104:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R104.conf:/etc/frr/frr.conf
+    R105:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R105.conf:/etc/frr/frr.conf
+    R106:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R106.conf:/etc/frr/frr.conf
+    R107:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R107.conf:/etc/frr/frr.conf
+    R108:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R108.conf:/etc/frr/frr.conf
+    R109:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R109.conf:/etc/frr/frr.conf
+    R110:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R110.conf:/etc/frr/frr.conf
+    R111:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R111.conf:/etc/frr/frr.conf
+    R112:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R112.conf:/etc/frr/frr.conf
+    R113:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R113.conf:/etc/frr/frr.conf
+    R114:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R114.conf:/etc/frr/frr.conf
+    R115:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R115.conf:/etc/frr/frr.conf
+    R116:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R116.conf:/etc/frr/frr.conf
+    R117:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R117.conf:/etc/frr/frr.conf
+    R118:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R118.conf:/etc/frr/frr.conf
+    R119:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R119.conf:/etc/frr/frr.conf
+    R120:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R120.conf:/etc/frr/frr.conf
+    R121:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R121.conf:/etc/frr/frr.conf
+    R122:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R122.conf:/etc/frr/frr.conf
+    R123:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R123.conf:/etc/frr/frr.conf
+    R124:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R124.conf:/etc/frr/frr.conf
+    R125:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R125.conf:/etc/frr/frr.conf
+    R126:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R126.conf:/etc/frr/frr.conf
+    R127:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R127.conf:/etc/frr/frr.conf
+    R128:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R128.conf:/etc/frr/frr.conf
+    R129:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R129.conf:/etc/frr/frr.conf
+    R130:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R130.conf:/etc/frr/frr.conf
+    R131:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R131.conf:/etc/frr/frr.conf
+    R132:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R132.conf:/etc/frr/frr.conf
+    R133:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R133.conf:/etc/frr/frr.conf
+    R134:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R134.conf:/etc/frr/frr.conf
+    R135:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R135.conf:/etc/frr/frr.conf
+    R136:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R136.conf:/etc/frr/frr.conf
+    R137:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R137.conf:/etc/frr/frr.conf
+    R138:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R138.conf:/etc/frr/frr.conf
+    R139:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R139.conf:/etc/frr/frr.conf
+    R140:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R140.conf:/etc/frr/frr.conf
+    R141:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R141.conf:/etc/frr/frr.conf
+    R142:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R142.conf:/etc/frr/frr.conf
+    R143:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R143.conf:/etc/frr/frr.conf
+    R144:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R144.conf:/etc/frr/frr.conf
+    R145:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R145.conf:/etc/frr/frr.conf
+    R146:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R146.conf:/etc/frr/frr.conf
+    R147:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R147.conf:/etc/frr/frr.conf
+    R148:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R148.conf:/etc/frr/frr.conf
+    R149:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R149.conf:/etc/frr/frr.conf
+    R150:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R150.conf:/etc/frr/frr.conf
+    H1:
+      kind: linux
+      image: alpine:3.20
+      exec:
+        - ip addr add 10.1.1.10/24 dev eth1
+        - ip route del default
+        - ip route add default via 10.1.1.1
+    H2:
+      kind: linux
+      image: nginx:alpine
+      exec:
+        - ip addr add 10.2.2.20/24 dev eth1
+        - ip route del default
+        - ip route add default via 10.2.2.1
+
+  links:
+    - endpoints: ["H1:eth1", "R1:eth1"]
+    - endpoints: ["R1:eth2", "R2:eth1"]
+    - endpoints: ["R1:eth3", "R3:eth1"]
+    - endpoints: ["R2:eth2", "R3:eth2"]
+    - endpoints: ["R2:eth3", "R4:eth1"]
+    - endpoints: ["R3:eth3", "R5:eth1"]
+    - endpoints: ["R4:eth2", "R5:eth2"]
+    - endpoints: ["R4:eth3", "R6:eth1"]
+    - endpoints: ["R5:eth3", "R6:eth2"]
+    - endpoints: ["R6:eth3", "H2:eth1"]
+    - endpoints: ["R2:eth4", "R7:eth1"]
+    - endpoints: ["R7:eth2", "R8:eth1"]
+    - endpoints: ["R7:eth3", "R9:eth1"]
+    - endpoints: ["R7:eth4", "R10:eth1"]
+    - endpoints: ["R7:eth5", "R11:eth1"]
+    - endpoints: ["R7:eth6", "R12:eth1"]
+    - endpoints: ["R7:eth7", "R13:eth1"]
+    - endpoints: ["R7:eth8", "R14:eth1"]
+    - endpoints: ["R7:eth9", "R15:eth1"]
+    - endpoints: ["R3:eth4", "R16:eth1"]
+    - endpoints: ["R16:eth2", "R17:eth1"]
+    - endpoints: ["R16:eth3", "R18:eth1"]
+    - endpoints: ["R16:eth4", "R19:eth1"]
+    - endpoints: ["R16:eth5", "R20:eth1"]
+    - endpoints: ["R16:eth6", "R21:eth1"]
+    - endpoints: ["R16:eth7", "R22:eth1"]
+    - endpoints: ["R16:eth8", "R23:eth1"]
+    - endpoints: ["R16:eth9", "R24:eth1"]
+    - endpoints: ["R2:eth5", "R25:eth1"]
+    - endpoints: ["R25:eth2", "R26:eth1"]
+    - endpoints: ["R25:eth3", "R27:eth1"]
+    - endpoints: ["R25:eth4", "R28:eth1"]
+    - endpoints: ["R25:eth5", "R29:eth1"]
+    - endpoints: ["R25:eth6", "R30:eth1"]
+    - endpoints: ["R25:eth7", "R31:eth1"]
+    - endpoints: ["R25:eth8", "R32:eth1"]
+    - endpoints: ["R25:eth9", "R33:eth1"]
+    - endpoints: ["R3:eth5", "R34:eth1"]
+    - endpoints: ["R34:eth2", "R35:eth1"]
+    - endpoints: ["R34:eth3", "R36:eth1"]
+    - endpoints: ["R34:eth4", "R37:eth1"]
+    - endpoints: ["R34:eth5", "R38:eth1"]
+    - endpoints: ["R34:eth6", "R39:eth1"]
+    - endpoints: ["R34:eth7", "R40:eth1"]
+    - endpoints: ["R34:eth8", "R41:eth1"]
+    - endpoints: ["R34:eth9", "R42:eth1"]
+    - endpoints: ["R2:eth6", "R43:eth1"]
+    - endpoints: ["R43:eth2", "R44:eth1"]
+    - endpoints: ["R43:eth3", "R45:eth1"]
+    - endpoints: ["R43:eth4", "R46:eth1"]
+    - endpoints: ["R43:eth5", "R47:eth1"]
+    - endpoints: ["R43:eth6", "R48:eth1"]
+    - endpoints: ["R43:eth7", "R49:eth1"]
+    - endpoints: ["R43:eth8", "R50:eth1"]
+    - endpoints: ["R43:eth9", "R51:eth1"]
+    - endpoints: ["R3:eth6", "R52:eth1"]
+    - endpoints: ["R52:eth2", "R53:eth1"]
+    - endpoints: ["R52:eth3", "R54:eth1"]
+    - endpoints: ["R52:eth4", "R55:eth1"]
+    - endpoints: ["R52:eth5", "R56:eth1"]
+    - endpoints: ["R52:eth6", "R57:eth1"]
+    - endpoints: ["R52:eth7", "R58:eth1"]
+    - endpoints: ["R52:eth8", "R59:eth1"]
+    - endpoints: ["R52:eth9", "R60:eth1"]
+    - endpoints: ["R2:eth7", "R61:eth1"]
+    - endpoints: ["R61:eth2", "R62:eth1"]
+    - endpoints: ["R61:eth3", "R63:eth1"]
+    - endpoints: ["R61:eth4", "R64:eth1"]
+    - endpoints: ["R61:eth5", "R65:eth1"]
+    - endpoints: ["R61:eth6", "R66:eth1"]
+    - endpoints: ["R61:eth7", "R67:eth1"]
+    - endpoints: ["R61:eth8", "R68:eth1"]
+    - endpoints: ["R61:eth9", "R69:eth1"]
+    - endpoints: ["R3:eth7", "R70:eth1"]
+    - endpoints: ["R70:eth2", "R71:eth1"]
+    - endpoints: ["R70:eth3", "R72:eth1"]
+    - endpoints: ["R70:eth4", "R73:eth1"]
+    - endpoints: ["R70:eth5", "R74:eth1"]
+    - endpoints: ["R70:eth6", "R75:eth1"]
+    - endpoints: ["R70:eth7", "R76:eth1"]
+    - endpoints: ["R70:eth8", "R77:eth1"]
+    - endpoints: ["R70:eth9", "R78:eth1"]
+    - endpoints: ["R4:eth4", "R79:eth1"]
+    - endpoints: ["R79:eth2", "R80:eth1"]
+    - endpoints: ["R79:eth3", "R81:eth1"]
+    - endpoints: ["R79:eth4", "R82:eth1"]
+    - endpoints: ["R79:eth5", "R83:eth1"]
+    - endpoints: ["R79:eth6", "R84:eth1"]
+    - endpoints: ["R79:eth7", "R85:eth1"]
+    - endpoints: ["R79:eth8", "R86:eth1"]
+    - endpoints: ["R79:eth9", "R87:eth1"]
+    - endpoints: ["R5:eth4", "R88:eth1"]
+    - endpoints: ["R88:eth2", "R89:eth1"]
+    - endpoints: ["R88:eth3", "R90:eth1"]
+    - endpoints: ["R88:eth4", "R91:eth1"]
+    - endpoints: ["R88:eth5", "R92:eth1"]
+    - endpoints: ["R88:eth6", "R93:eth1"]
+    - endpoints: ["R88:eth7", "R94:eth1"]
+    - endpoints: ["R88:eth8", "R95:eth1"]
+    - endpoints: ["R88:eth9", "R96:eth1"]
+    - endpoints: ["R4:eth5", "R97:eth1"]
+    - endpoints: ["R97:eth2", "R98:eth1"]
+    - endpoints: ["R97:eth3", "R99:eth1"]
+    - endpoints: ["R97:eth4", "R100:eth1"]
+    - endpoints: ["R97:eth5", "R101:eth1"]
+    - endpoints: ["R97:eth6", "R102:eth1"]
+    - endpoints: ["R97:eth7", "R103:eth1"]
+    - endpoints: ["R97:eth8", "R104:eth1"]
+    - endpoints: ["R97:eth9", "R105:eth1"]
+    - endpoints: ["R5:eth5", "R106:eth1"]
+    - endpoints: ["R106:eth2", "R107:eth1"]
+    - endpoints: ["R106:eth3", "R108:eth1"]
+    - endpoints: ["R106:eth4", "R109:eth1"]
+    - endpoints: ["R106:eth5", "R110:eth1"]
+    - endpoints: ["R106:eth6", "R111:eth1"]
+    - endpoints: ["R106:eth7", "R112:eth1"]
+    - endpoints: ["R106:eth8", "R113:eth1"]
+    - endpoints: ["R106:eth9", "R114:eth1"]
+    - endpoints: ["R4:eth6", "R115:eth1"]
+    - endpoints: ["R115:eth2", "R116:eth1"]
+    - endpoints: ["R115:eth3", "R117:eth1"]
+    - endpoints: ["R115:eth4", "R118:eth1"]
+    - endpoints: ["R115:eth5", "R119:eth1"]
+    - endpoints: ["R115:eth6", "R120:eth1"]
+    - endpoints: ["R115:eth7", "R121:eth1"]
+    - endpoints: ["R115:eth8", "R122:eth1"]
+    - endpoints: ["R115:eth9", "R123:eth1"]
+    - endpoints: ["R5:eth6", "R124:eth1"]
+    - endpoints: ["R124:eth2", "R125:eth1"]
+    - endpoints: ["R124:eth3", "R126:eth1"]
+    - endpoints: ["R124:eth4", "R127:eth1"]
+    - endpoints: ["R124:eth5", "R128:eth1"]
+    - endpoints: ["R124:eth6", "R129:eth1"]
+    - endpoints: ["R124:eth7", "R130:eth1"]
+    - endpoints: ["R124:eth8", "R131:eth1"]
+    - endpoints: ["R124:eth9", "R132:eth1"]
+    - endpoints: ["R4:eth7", "R133:eth1"]
+    - endpoints: ["R133:eth2", "R134:eth1"]
+    - endpoints: ["R133:eth3", "R135:eth1"]
+    - endpoints: ["R133:eth4", "R136:eth1"]
+    - endpoints: ["R133:eth5", "R137:eth1"]
+    - endpoints: ["R133:eth6", "R138:eth1"]
+    - endpoints: ["R133:eth7", "R139:eth1"]
+    - endpoints: ["R133:eth8", "R140:eth1"]
+    - endpoints: ["R133:eth9", "R141:eth1"]
+    - endpoints: ["R5:eth7", "R142:eth1"]
+    - endpoints: ["R142:eth2", "R143:eth1"]
+    - endpoints: ["R142:eth3", "R144:eth1"]
+    - endpoints: ["R142:eth4", "R145:eth1"]
+    - endpoints: ["R142:eth5", "R146:eth1"]
+    - endpoints: ["R142:eth6", "R147:eth1"]
+    - endpoints: ["R142:eth7", "R148:eth1"]
+    - endpoints: ["R142:eth8", "R149:eth1"]
+    - endpoints: ["R142:eth9", "R150:eth1"]

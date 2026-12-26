@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from src.agents.multi_agent import run_multi_agent
 from src.agents.oneshot import run_oneshot
 from src.agents.single_agent import run_single_agent
-from src.config import CHARTS_DIR, MAX_TOOL_CALLS, MODELS, RESULTS_DIR
+from src.config import CHARTS_DIR, LAB_DIR, MAX_TOOL_CALLS, MODELS, RESULTS_DIR, ROUTER_COUNT, ROUTER_RANGE
 from src.evaluator import evaluate_run
 from src.faults import get_all_fault_cases
 from src.lab_exec import lab_health_check, lab_redeploy
@@ -313,10 +313,12 @@ st.markdown(
   <h1 class="acad-title">Single-Agent vs Multi-Agent Network Root Cause Analysis (RCA)</h1>
   <p class="acad-subtitle">
     Nền tảng thực nghiệm so sánh công bằng ba kiến trúc chẩn đoán sự cố mạng tự động trên môi trường
-    Containerlab + FRRouting 10.3.1 (6 router R1–R6, 2 host H1–H2, 2 AS chạy OSPF + eBGP).
+    Containerlab + FRRouting 10.3.1 (mặc định 10 router R1–R10, 2 host H1–H2, 2 AS chạy OSPF + eBGP;
+    bộ sinh topology hỗ trợ thêm quy mô 70 và 150 router).
   </p>
   <div class="acad-pills">
-    <span class="acad-pill">Topology: AS65001 (R1–R3) ↔ AS65002 (R4–R6)</span>
+    <span class="acad-pill">Topology đang chọn: {ROUTER_COUNT} router ({ROUTER_RANGE}) · {html.escape(LAB_DIR.name)}</span>
+    <span class="acad-pill">Core R1–R6: AS65001 ↔ AS65002 · mở rộng OSPF gắn vào anchor site</span>
     <span class="acad-pill">40 Clean Fault Cases (5 Categories)</span>
     <span class="acad-pill">7 Read-Only CLI Tools</span>
     <span class="acad-pill">Fair Budget: MAX_TOOL_CALLS = {MAX_TOOL_CALLS}</span>
@@ -357,7 +359,7 @@ with bar_col3:
         else:
             st.toast("Redeploy thất bại — kiểm tra WSL/Docker.", icon="❌")
 
-with st.expander("Sơ đồ Topology Mạng Lab (Containerlab · FRRouting 10.3.1)", expanded=True):
+with st.expander("Sơ đồ Topology Mạng Lab (Containerlab · FRRouting 10.3.1 · Core R1–R6)", expanded=True):
     _topo_svg = """<svg viewBox="0 0 1160 285" width="1160" height="285" xmlns="http://www.w3.org/2000/svg"
        style="font-family:'Segoe UI',Arial,sans-serif;display:block;background:#ffffff;">
     <defs>
@@ -488,6 +490,11 @@ with st.expander("Sơ đồ Topology Mạng Lab (Containerlab · FRRouting 10.3.
         f'<img src="data:image/svg+xml;base64,{_topo_b64}" alt="Network Topology Diagram" '
         f'style="width:100%;height:auto;display:block;" /></div>',
         unsafe_allow_html=True,
+    )
+    st.caption(
+        "Sơ đồ trên vẽ lõi R1–R6 dùng chung cho cả ba quy mô. Ở N=10 (mặc định), R7–R8 gắn OSPF vào site A "
+        "(anchor R2) và R9–R10 vào site B (anchor R4); N=70 và N=150 thêm các site truy cập 7–8 router mỗi site. "
+        "40 kịch bản lỗi vẫn nhắm vào các thiết bị lõi R1–R6 để giữ ground truth nhất quán giữa các quy mô."
     )
 
 # ── Main Tabs ────────────────────────────────────────────────────────────────
@@ -695,9 +702,11 @@ with tab_bench:
     st.markdown(
         """
 <div class="stat-banner">
-  <strong>Bộ số liệu chính thức — Benchmark v3:</strong> <code>240</code> bản ghi hợp lệ cuối cùng sạch, <code>0</code> lỗi API
+  <strong>Bộ số liệu mốc — Benchmark v3 (lab 6 router gốc):</strong> <code>240</code> bản ghi hợp lệ cuối cùng sạch, <code>0</code> lỗi API
   (<code>40</code> kịch bản × <code>3</code> kiến trúc × <code>2</code> LLM backbones: <code>GPT-5.4-Nano</code> &amp; <code>Gemini-3.5-Flash-Lite</code>).
   Tệp thô <code>results/benchmark_runs.jsonl</code> có 242 dòng gồm 2 lần thu thập One-Shot bị timeout WSL ở dòng 193 &amp; 196 đã được chạy lại sạch ở dòng 241 &amp; 242.
+  Các quy mô mở rộng N10/N70/N150 dùng tệp riêng (<code>benchmark_runs_n10*.jsonl</code>, <code>benchmark_runs_n70_pilot.jsonl</code>,
+  <code>benchmark_runs_n150_pilot.jsonl</code>) và thư mục phân tích riêng, không ghi đè bộ mốc này.
 </div>
 """,
         unsafe_allow_html=True,

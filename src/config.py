@@ -1,8 +1,13 @@
+import json
 import os
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-LAB_DIR = PROJECT_ROOT / "lab"
+
+# Select a scale lab with NT539_LAB_DIR (absolute, or relative to PROJECT_ROOT):
+#   lab (default, 10-router upgraded baseline), lab/scales/n70, lab/scales/n150
+_lab_override = os.getenv("NT539_LAB_DIR", "").strip()
+LAB_DIR = (PROJECT_ROOT / _lab_override).resolve() if _lab_override else (PROJECT_ROOT / "lab")
 TOPOLOGY_FILE = LAB_DIR / "topology.clab.yml"
 TOPOLOGY_META_FILE = LAB_DIR / "configs" / "topology_metadata.json"
 RESULTS_DIR = PROJECT_ROOT / "results"
@@ -11,7 +16,25 @@ CHARTS_DIR = RESULTS_DIR / "charts"
 WSL_DISTRO = os.getenv("NT539_WSL_DISTRO", "Ubuntu-24.04")
 CLAB_PREFIX = os.getenv("NT539_CLAB_PREFIX", "clab-nt539-d3-lab-")
 
-VALID_ROUTERS = ["R1", "R2", "R3", "R4", "R5", "R6"]
+def _active_router_count() -> int:
+    """Router count follows the selected lab's metadata (fallback: env or 10)."""
+    env = os.getenv("NT539_ROUTER_COUNT", "").strip()
+    if env:
+        return int(env)
+    if TOPOLOGY_META_FILE.exists():
+        try:
+            meta = json.loads(TOPOLOGY_META_FILE.read_text(encoding="utf-8"))
+            count = meta.get("router_count") or len(meta.get("routers") or {})
+            if count and int(count) >= 6:
+                return int(count)
+        except Exception:
+            pass
+    return 10
+
+
+ROUTER_COUNT = _active_router_count()
+VALID_ROUTERS = [f"R{i}" for i in range(1, ROUTER_COUNT + 1)]
+ROUTER_RANGE = f"R1-R{ROUTER_COUNT}"
 VALID_HOSTS = ["H1", "H2"]
 VALID_NODES = VALID_ROUTERS + VALID_HOSTS
 

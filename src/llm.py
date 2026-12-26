@@ -5,6 +5,7 @@ import uuid
 from typing import Any, Dict, List, Optional, Tuple
 from openai import OpenAI
 from src.config import KAGGLE_PROXY_API_KEY, KAGGLE_PROXY_BASE_URL, TOPOLOGY_META_FILE
+from src.topology_gen import render_topology_digest
 
 _CLIENT: Optional[OpenAI] = None
 
@@ -22,7 +23,15 @@ def get_client() -> OpenAI:
 
 
 def load_topology_meta_str() -> str:
-    return TOPOLOGY_META_FILE.read_text(encoding="utf-8")
+    """Compact topology digest for prompts (keeps every device name, cuts JSON noise)."""
+    raw = TOPOLOGY_META_FILE.read_text(encoding="utf-8")
+    try:
+        meta = json.loads(raw)
+        if isinstance(meta, dict) and "routers" in meta and "router_count" in meta:
+            return render_topology_digest(meta)
+    except Exception:
+        pass
+    return raw
 
 
 def _extract_harmony_tool_calls(content: str, valid_tool_names: set[str]) -> List[Dict[str, Any]]:

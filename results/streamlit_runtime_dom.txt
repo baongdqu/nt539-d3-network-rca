@@ -1,0 +1,43 @@
+Skip to main content
+Stop
+Deploy
+UIT – ĐHQG-HCM · NT539.R11 (AI ỨNG DỤNG TRONG MẠNG & TRUYỀN THÔNG) · ĐỀ TÀI D3 · NHÓM 15
+Single-Agent vs Multi-Agent Network Root Cause Analysis (RCA)
+
+Nền tảng thực nghiệm so sánh công bằng ba kiến trúc chẩn đoán sự cố mạng tự động trên môi trường Containerlab + FRRouting 10.3.1 (mặc định 10 router R1–R10, 2 host H1–H2, 2 AS chạy OSPF + eBGP; bộ sinh topology hỗ trợ thêm quy mô 70 và 150 router).
+
+Topology đang chọn: 10 router (R1-R10) · lab
+Core R1–R6: AS65001 ↔ AS65002 · mở rộng OSPF gắn vào anchor site
+40 Clean Fault Cases (5 Categories)
+7 Read-Only CLI Tools
+Fair Budget: MAX_TOOL_CALLS = 12
+Primary Path: H1 (10.1.1.10) → R1 → R2 ═[eBGP]═ R4 → R6 → H2 (10.2.2.20)  |  Backup: R1 → R3 —[eBGP]— R5 → R6
+
+Kiểm tra Lab
+
+Dựng lại Lab
+
+keyboard_arrow_down
+
+Sơ đồ Topology Mạng Lab (Containerlab · FRRouting 10.3.1 · Core R1–R6)
+
+Sơ đồ trên vẽ lõi R1–R6 dùng chung cho cả ba quy mô. Ở N=10 (mặc định), R7–R8 gắn OSPF vào site A (anchor R2) và R9–R10 vào site B (anchor R4); N=70 và N=150 thêm các site truy cập 7–8 router mỗi site. 40 kịch bản lỗi vẫn nhắm vào các thiết bị lõi R1–R6 để giữ ground truth nhất quán giữa các quy mô.
+
+🔬 Live Lab Experiment
+
+📊 Benchmark v3 & Statistical Analysis
+
+Hiện đáp án Ground Truth trong danh sách chọn
+
+Kịch bản sự cố (40 Benchmark Cases):
+
+LLM Backbone:
+
+Kiến trúc so sánh:
+
+Single-Agent ReAct
+Multi-Agent LangGraph
+OBSERVED INCIDENT SYMPTOM · CASE PHY-01 (PHYSICAL_LINK)
+Incident Alert: Host H1 (10.1.1.10) cannot reach Server H2 (10.2.2.20) via ICMP ping or HTTP port 80.
+
+Inject Fault & Run Live Diagnosis

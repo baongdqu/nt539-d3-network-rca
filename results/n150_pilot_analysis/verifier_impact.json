@@ -1,0 +1,26 @@
+[
+  {
+    "model_label":"GPT-5.4-Nano",
+    "vr_bucket":"Not Verified (vr=0)",
+    "n":5,
+    "strict_joint_pct":0.0,
+    "avg_tokens":27835.0,
+    "avg_latency_s":58.08
+  },
+  {
+    "model_label":"Gemini-3.5-Flash-Lite",
+    "vr_bucket":"Not Verified (vr=0)",
+    "n":3,
+    "strict_joint_pct":0.0,
+    "avg_tokens":39446.0,
+    "avg_latency_s":30.93
+  },
+  {
+    "model_label":"Gemini-3.5-Flash-Lite",
+    "vr_bucket":"Round 1 Approved (vr=1)",
+    "n":2,
+    "strict_joint_pct":100.0,
+    "avg_tokens":32407.0,
+    "avg_latency_s":15.55
+  }
+]

@@ -7,7 +7,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from src.agents.oneshot import _collect_full_dump
-from src.config import CHARTS_DIR, PROJECT_ROOT, RESULTS_DIR
+from src.config import CHARTS_DIR, PROJECT_ROOT, RESULTS_DIR, VALID_ROUTERS
 from src.evaluator import evaluate_run, normalize_device
 from src.faults import get_all_fault_cases
 from src.lab_exec import lab_health_check
@@ -184,10 +184,70 @@ class TestProjectSuite(unittest.TestCase):
     def test_oneshot_collect_full_dump(self):
         dump = _collect_full_dump()
         self.assertGreater(len(dump), 15000)
-        for r in ["R1", "R2", "R3", "R4", "R5", "R6"]:
+        for r in VALID_ROUTERS:
             self.assertIn(f"=== {r} ===", dump)
+        for section in [
+            "[ip addr]", "[ip link]", "[tc]", "[iptables]",
+            "[ospf neighbor]", "[bgp summary]", "[ip route]", "[running-config]",
+        ]:
+            self.assertEqual(dump.count(section), len(VALID_ROUTERS), section)
+        self.assertIn("=== R10 ===", dump)
         self.assertIn("router bgp 65001", dump)
         self.assertIn("router bgp 65002", dump)
+
+    def test_analyzer_separates_unanswered_api_errors(self):
+        import tempfile
+        from scripts.analyze_and_plot import load_dataframe, write_summary
+
+        base = {
+            "category": "Physical_Link", "subcategory": "Link_Down",
+            "gt_device": "R1", "system": "oneshot",
+            "model": "openai/gpt-5.4-nano-2026-03-17",
+            "prediction": None, "top1_device_correct": False,
+            "root_cause_correct": False, "strict_joint_correct": False,
+            "evidence_backed_correct": False, "prompt_tokens": 0,
+            "completion_tokens": 0, "total_tokens": 0, "latency_s": 1.0,
+            "tool_calls_count": 0, "verifier_rounds": 0,
+            "hit_cutoff": False, "failure_modes": ["Tool_Or_Parse_Error"],
+            "error": "context_length_exceeded",
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            src = Path(tmp) / "runs.jsonl"
+            answered = dict(base, case_id="PHY-01", error="")
+            answered["prediction"] = {"faulty_device": "R1", "fault_category": "Physical_Link"}
+            answered.update(top1_device_correct=True, root_cause_correct=True,
+                            strict_joint_correct=True, evidence_backed_correct=True,
+                            failure_modes=[], total_tokens=100)
+            failed = dict(base, case_id="OSPF-01")
+            src.write_text("\n".join(json.dumps(x) for x in (answered, failed)) + "\n", encoding="utf-8")
+            df = load_dataframe(src)
+            out = Path(tmp) / "out"
+            write_summary(df, out, "Kiểm thử tách lỗi API")
+            stats = json.loads((out / "summary_stats.json").read_text(encoding="utf-8"))[0]
+            self.assertEqual(stats["n"], 2)
+            self.assertEqual(stats["n_answered"], 1)
+            self.assertEqual(stats["n_errors"], 1)
+            self.assertEqual(stats["strict_joint_pct"], 50.0)
+            self.assertEqual(stats["strict_joint_answered_pct"], 100.0)
+
+    def test_topology_generator_scales(self):
+        from src.topology_gen import build_topology
+
+        for n, extra_links in ((6, 0), (10, 4), (70, 64), (150, 144)):
+            bundle = build_topology(n)
+            self.assertEqual(len(bundle["configs"]), n)
+            self.assertEqual(len(bundle["links"]), 10 + extra_links)
+            self.assertEqual(bundle["router_count"], n)
+            self.assertEqual(bundle["metadata"]["router_count"], n)
+            self.assertEqual(len(bundle["metadata"]["routers"]), n)
+            self.assertIn(f"configs/R{n}.conf", bundle["configs"])
+            self.assertIn(f"R{n}", bundle["metadata"]["routers"])
+        with self.assertRaises(ValueError):
+            build_topology(5)
+
+        # R10 is a valid router on the 10-router lab and must normalize cleanly.
+        self.assertEqual(normalize_device("R10"), "R10")
+        self.assertEqual(normalize_device("R1-R10"), "")
 
     def test_tools_and_lab_health(self):
         self.assertTrue(lab_health_check(wait_sec=15, check_primary_path=True))

@@ -38,6 +38,30 @@ topology:
       binds:
         - configs/daemons:/etc/frr/daemons
         - configs/R6.conf:/etc/frr/frr.conf
+    R7:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R7.conf:/etc/frr/frr.conf
+    R8:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R8.conf:/etc/frr/frr.conf
+    R9:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R9.conf:/etc/frr/frr.conf
+    R10:
+      kind: linux
+      image: nt539-frr:10.3.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/R10.conf:/etc/frr/frr.conf
     H1:
       kind: linux
       image: alpine:3.20
@@ -64,3 +88,7 @@ topology:
     - endpoints: ["R4:eth3", "R6:eth1"]
     - endpoints: ["R5:eth3", "R6:eth2"]
     - endpoints: ["R6:eth3", "H2:eth1"]
+    - endpoints: ["R2:eth4", "R7:eth1"]
+    - endpoints: ["R7:eth2", "R8:eth1"]
+    - endpoints: ["R4:eth4", "R9:eth1"]
+    - endpoints: ["R9:eth2", "R10:eth1"]

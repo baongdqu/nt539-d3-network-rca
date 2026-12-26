@@ -114,8 +114,8 @@ def mcnemar_exact_p(b: int, c: int) -> float:
     return min(1.0, round(2.0 * p, 4))
 
 
-def generate_charts(df: pd.DataFrame) -> None:
-    CHARTS_DIR.mkdir(parents=True, exist_ok=True)
+def generate_charts(df: pd.DataFrame, charts_dir: Path = CHARTS_DIR, label: str = "Final Benchmark v3, 240 clean runs") -> None:
+    charts_dir.mkdir(parents=True, exist_ok=True)
     order_sys = ["One-Shot Dump", "Single-Agent (ReAct)", "Multi-Agent (LangGraph)"]
 
     # 1. Accuracy comparison (Top-1 Device, Root Cause, Strict Joint, Evidence-Backed)
@@ -142,8 +142,8 @@ def generate_charts(df: pd.DataFrame) -> None:
         ax.tick_params(axis="x", rotation=14)
         for c in ax.containers:
             ax.bar_label(c, fmt="%.1f", fontsize=7.5, padding=2)
-    g.fig.suptitle("Diagnostic Accuracy Comparison (Final Benchmark v3, 240 clean runs)", y=1.03, fontweight="bold")
-    g.savefig(CHARTS_DIR / "1_accuracy_comparison.png", dpi=240, bbox_inches="tight")
+    g.fig.suptitle(f"Diagnostic Accuracy Comparison ({label})", y=1.03, fontweight="bold")
+    g.savefig(charts_dir / "1_accuracy_comparison.png", dpi=240, bbox_inches="tight")
     plt.close(g.fig)
 
     # 2. Strict Joint Accuracy by Fault Category
@@ -158,7 +158,7 @@ def generate_charts(df: pd.DataFrame) -> None:
     for ax in g2.axes.flat:
         ax.tick_params(axis="x", rotation=20)
     g2.fig.suptitle("Strict Joint Accuracy by Fault Category", y=1.03, fontweight="bold")
-    g2.savefig(CHARTS_DIR / "2_accuracy_by_category.png", dpi=240, bbox_inches="tight")
+    g2.savefig(charts_dir / "2_accuracy_by_category.png", dpi=240, bbox_inches="tight")
     plt.close(g2.fig)
 
     # 3. Token Consumption & Latency Tradeoff
@@ -175,7 +175,7 @@ def generate_charts(df: pd.DataFrame) -> None:
     axes[1].set_ylabel("Latency (s)")
     axes[1].tick_params(axis="x", rotation=12)
     plt.tight_layout()
-    fig.savefig(CHARTS_DIR / "3_tokens_and_latency.png", dpi=240, bbox_inches="tight")
+    fig.savefig(charts_dir / "3_tokens_and_latency.png", dpi=240, bbox_inches="tight")
     plt.close(fig)
 
     # 4. Tool Calls Distribution (Single vs Multi)
@@ -187,7 +187,7 @@ def generate_charts(df: pd.DataFrame) -> None:
         ax.set_xlabel("")
         ax.set_ylabel("Number of Tool Calls")
         plt.tight_layout()
-        fig.savefig(CHARTS_DIR / "4_tool_calls_distribution.png", dpi=240, bbox_inches="tight")
+        fig.savefig(charts_dir / "4_tool_calls_distribution.png", dpi=240, bbox_inches="tight")
         plt.close(fig)
 
     # 5. Failure Mode Breakdown (Failed cases only)
@@ -206,23 +206,33 @@ def generate_charts(df: pd.DataFrame) -> None:
         ax.set_ylabel("Occurrences")
         ax.tick_params(axis="x", rotation=15)
         plt.tight_layout()
-        fig.savefig(CHARTS_DIR / "5_failure_modes.png", dpi=240, bbox_inches="tight")
+        fig.savefig(charts_dir / "5_failure_modes.png", dpi=240, bbox_inches="tight")
         plt.close(fig)
 
 
-def write_summary(df: pd.DataFrame) -> None:
+def write_summary(df: pd.DataFrame, out_dir: Path = RESULTS_DIR, label: str = "Benchmark Summary (NT539.R11 - D3 Final v3)") -> None:
+    # Keep API/context-limit failures in the denominator (counted as failed
+    # runs), while also exposing how many runs actually returned a diagnosis.
+    # This prevents an erroring configuration from being read as a measured 0%.
+    df = df.copy()
+    df["answered"] = (df["error"].astype(str) == "").astype(int)
+    df["strict_joint_if_answered"] = df["strict_joint"].where(df["answered"] == 1)
     agg = df.groupby(["model_label", "system_label"], as_index=False).agg(
         n=("case_id", "count"),
+        n_answered=("answered", "sum"),
+        n_errors=("answered", lambda s: int((s == 0).sum())),
         top1_device_pct=("top1_device", lambda s: round(s.mean() * 100, 1)),
         root_cause_pct=("root_cause", lambda s: round(s.mean() * 100, 1)),
         strict_joint_pct=("strict_joint", lambda s: round(s.mean() * 100, 1)),
+        strict_joint_answered_pct=("strict_joint_if_answered", lambda s: round(s.mean() * 100, 1) if s.notna().any() else None),
         evidence_backed_pct=("evidence_backed", lambda s: round(s.mean() * 100, 1)),
         avg_tokens=("total_tokens", lambda s: round(s.mean(), 0)),
         avg_cost_usd=("cost_usd", lambda s: round(s.mean(), 5)),
         avg_latency_s=("latency_s", lambda s: round(s.mean(), 2)),
         avg_tools=("tool_calls", lambda s: round(s.mean(), 2)),
     )
-    (RESULTS_DIR / "summary_stats.json").write_text(
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "summary_stats.json").write_text(
         agg.to_json(orient="records", indent=2, force_ascii=False), encoding="utf-8"
     )
 
@@ -249,7 +259,7 @@ def write_summary(df: pd.DataFrame) -> None:
             })
     mcn_df = pd.DataFrame(mcnemar_rows)
     if not mcn_df.empty:
-        (RESULTS_DIR / "mcnemar_stats.json").write_text(
+        (out_dir / "mcnemar_stats.json").write_text(
             mcn_df.to_json(orient="records", indent=2, force_ascii=False), encoding="utf-8"
         )
 
@@ -257,15 +267,17 @@ def write_summary(df: pd.DataFrame) -> None:
     # Verifier because of budget cutoff) separate from real round-1 approvals.
     ver_df = summarize_verifier_impact(df)
     if not ver_df.empty:
-        (RESULTS_DIR / "verifier_impact.json").write_text(
+        (out_dir / "verifier_impact.json").write_text(
             ver_df.to_json(orient="records", indent=2, force_ascii=False), encoding="utf-8"
         )
 
+    total_runs = len(df)
+    n_errors = int((df["error"].astype(str) != "").sum())
     md = [
-        "# Benchmark Summary (NT539.R11 - D3 Final v3)\n",
-        "Kết quả chính thức: 240 bản ghi hợp lệ cuối cùng sạch, 0 lỗi API (40 ca × 3 kiến trúc × 2 model; "
-        "log thô `results/benchmark_runs.jsonl` có 242 lần chạy do 2 lần thu thập dump One-Shot bị timeout WSL "
-        "được chạy lại thành công).\n",
+        f"# {label}\n",
+        f"Tổng hợp từ {total_runs} bản ghi mới nhất theo khóa (case_id, system, model); "
+        f"{n_errors} bản ghi có trường `error` khác rỗng. "
+        "Các ca có lỗi API/khung thời gian vẫn được giữ lại và tính là thất bại, không bị loại khỏi mẫu.\n",
         "## 1. Overall Metrics\n",
         agg.to_markdown(index=False),
         "\n## 2. Strict Joint Accuracy (%) by Category\n",
@@ -283,7 +295,7 @@ def write_summary(df: pd.DataFrame) -> None:
         "nên không thể diễn giải là bằng chứng nhân quả rằng Verifier làm tăng độ chính xác.\n",
         "\n",
     ]
-    (RESULTS_DIR / "summary_tables.md").write_text("\n".join(md).rstrip() + "\n", encoding="utf-8")
+    (out_dir / "summary_tables.md").write_text("\n".join(md).rstrip() + "\n", encoding="utf-8")
     print(agg.to_string(index=False))
     if not mcn_df.empty:
         print("\n=== McNemar Paired Test ===")
@@ -294,15 +306,31 @@ def write_summary(df: pd.DataFrame) -> None:
 
 
 def main() -> None:
-    in_file = Path(sys.argv[1]) if len(sys.argv) > 1 else (RESULTS_DIR / "benchmark_runs.jsonl")
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("input", nargs="?", default=str(RESULTS_DIR / "benchmark_runs.jsonl"))
+    ap.add_argument("--out-dir", default=None, help="Directory for summary JSON/MD and charts (default: results/)")
+    ap.add_argument("--label", default=None, help="Human-readable benchmark title, e.g. 'Lab 10 router (240 clean runs)'")
+    args = ap.parse_args()
+    in_file = Path(args.input)
     if not in_file.exists():
         print(f"File not found: {in_file}")
         sys.exit(1)
     df = load_dataframe(in_file)
     print(f"Loaded {len(df)} runs from {in_file}")
-    write_summary(df)
-    generate_charts(df)
-    print(f"Charts saved to {CHARTS_DIR}")
+    out_dir = Path(args.out_dir) if args.out_dir else RESULTS_DIR
+    charts_dir = out_dir / "charts" if args.out_dir else CHARTS_DIR
+    is_legacy = in_file.resolve() == (RESULTS_DIR / "benchmark_runs.jsonl").resolve() and not args.out_dir
+    label = args.label or (
+        "Benchmark Summary (NT539.R11 - D3 Final v3)"
+        if is_legacy else f"Benchmark Summary — {in_file.stem} ({len(df)} runs)"
+    )
+    chart_label = f"{label} · {len(df)} runs" if not label.startswith("Final Benchmark") else label
+    if is_legacy:
+        chart_label = "Final Benchmark v3, 240 clean runs"
+    write_summary(df, out_dir, label)
+    generate_charts(df, charts_dir, chart_label)
+    print(f"Charts saved to {charts_dir}")
 
 
 if __name__ == "__main__":

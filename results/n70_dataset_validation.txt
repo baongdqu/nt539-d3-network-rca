@@ -1,0 +1,49 @@
+=== N70 full 40 ca x 2 model x 3 he — KIỂM TRA TOÀN VẸN DỮ LIỆU THÔ ===
+Tệp: results/benchmark_runs_n70.jsonl | routers=70
+bytes 1544461 sha256 519249899552ff286f55bfbf0a2746fbed67506918dd408858084f0c91e1f5d7
+rows 240 unique_keys 240 cases 40
+duplicates 0 missing_keys 0 unexpected_keys 0 bad_json_lines 0
+categories {'ACL_Error': 48, 'BGP_Error': 48, 'Interface_IP_Error': 48, 'OSPF_Error': 48, 'Physical_Link': 48}
+nonempty_errors 0 answered 240 invalid_answered_prediction 0
+answered_tokens_mismatch 0 cost_mismatch 0 score_consistency_mismatch 0 metadata_mismatch 0
+answered_predicted_device_outside_R1..R70 0
+INTEGRITY_OK True
+
+openai/gpt-5.4-nano-2026-03-17 oneshot n 40 answered 40 errors 0
+ strict 13 strict_answered_pct 32.5 top1 16 root 18 evidence 13
+ failure_modes {'Context_Bloat': 27}
+ avg_answered_tokens 139059.6 sum_answered_tokens 5562385 sum_answered_cost_usd 1.123151
+ avg_answered_latency_s 5.33 avg_answered_tools 0.00
+
+openai/gpt-5.4-nano-2026-03-17 single_agent n 40 answered 40 errors 0
+ strict 4 strict_answered_pct 10.0 top1 11 root 14 evidence 4
+ failure_modes {'Budget_Exhausted': 25, 'Context_Bloat': 11}
+ avg_answered_tokens 27380.0 sum_answered_tokens 1095200 sum_answered_cost_usd 0.252218
+ avg_answered_latency_s 26.36 avg_answered_tools 12.00
+
+openai/gpt-5.4-nano-2026-03-17 multi_agent n 40 answered 40 errors 0
+ strict 8 strict_answered_pct 20.0 top1 12 root 16 evidence 8
+ failure_modes {'Infinite_Loop': 9, 'Budget_Exhausted': 23}
+ avg_answered_tokens 29958.2 sum_answered_tokens 1198326 sum_answered_cost_usd 0.362868
+ avg_answered_latency_s 35.95 avg_answered_tools 12.00
+
+google/gemini-3.5-flash-lite oneshot n 40 answered 40 errors 0
+ strict 23 strict_answered_pct 57.5 top1 25 root 27 evidence 23
+ failure_modes {'Context_Bloat': 17}
+ avg_answered_tokens 167729.8 sum_answered_tokens 6709192 sum_answered_cost_usd 2.030053
+ avg_answered_latency_s 3.02 avg_answered_tools 0.00
+
+google/gemini-3.5-flash-lite single_agent n 40 answered 40 errors 0
+ strict 14 strict_answered_pct 35.0 top1 24 root 19 evidence 14
+ failure_modes {'Context_Bloat': 25, 'Budget_Exhausted': 1}
+ avg_answered_tokens 79080.2 sum_answered_tokens 3163207 sum_answered_cost_usd 0.989738
+ avg_answered_latency_s 24.89 avg_answered_tools 9.82
+
+google/gemini-3.5-flash-lite multi_agent n 40 answered 40 errors 0
+ strict 19 strict_answered_pct 47.5 top1 24 root 27 evidence 19
+ failure_modes {'Context_Bloat': 5, 'Budget_Exhausted': 12, 'Infinite_Loop': 4}
+ avg_answered_tokens 30088.5 sum_answered_tokens 1203539 sum_answered_cost_usd 0.480184
+ avg_answered_latency_s 22.05 avg_answered_tools 10.50
+
+=== ĐỐI CHIẾU BASELINE N10 FULL ===
+C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/results/benchmark_runs_n10.jsonl bytes 1529111 sha256 9a7d81f59c1bf76a9384c34638b475dff55ec0181cd4fee5fff9310fffa415b2

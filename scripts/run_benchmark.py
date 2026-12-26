@@ -1,6 +1,7 @@
 import argparse
 import csv
 import json
+import os
 import sys
 import time
 from dataclasses import asdict
@@ -8,10 +9,23 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+
+def _preset_lab_from_argv() -> None:
+    """Allow --lab-dir without requiring the caller to export env vars."""
+    argv = sys.argv[1:]
+    for i, arg in enumerate(argv):
+        if arg == "--lab-dir" and i + 1 < len(argv):
+            os.environ["NT539_LAB_DIR"] = argv[i + 1]
+        elif arg.startswith("--lab-dir="):
+            os.environ["NT539_LAB_DIR"] = arg.split("=", 1)[1]
+
+
+_preset_lab_from_argv()
+
 from src.agents.multi_agent import run_multi_agent
 from src.agents.oneshot import _collect_full_dump, run_oneshot
 from src.agents.single_agent import run_single_agent
-from src.config import MODELS, RESULTS_DIR
+from src.config import LAB_DIR, MODELS, RESULTS_DIR, ROUTER_COUNT
 from src.evaluator import evaluate_run
 from src.faults import get_all_fault_cases
 from src.lab_exec import lab_health_check, lab_redeploy
@@ -102,10 +116,13 @@ def main() -> None:
     parser.add_argument("--models", type=str, default=",".join(MODELS), help="Comma-separated model names")
     parser.add_argument("--systems", type=str, default="oneshot,single_agent,multi_agent")
     parser.add_argument("--out", type=str, default="benchmark_runs.jsonl")
+    parser.add_argument("--lab-dir", type=str, default=None,
+                        help="Lab directory relative to project root, e.g. lab/scales/n70")
     parser.add_argument("--no-resume", action="store_true")
     args = parser.parse_args()
 
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+    print(f"[Benchmark] Lab: {LAB_DIR} | N={ROUTER_COUNT} routers", flush=True)
     jsonl_path = RESULTS_DIR / args.out
     csv_path = RESULTS_DIR / args.out.replace(".jsonl", ".csv")
 
@@ -179,7 +196,7 @@ def main() -> None:
                 )
         finally:
             case.revert_fn()
-            if not lab_health_check(wait_sec=35):
+            if not lab_health_check(wait_sec=max(40, 20 + 2 * ROUTER_COUNT)):
                 print(f"  [!] Health check failed after {case.case_id} revert, redeploying...", flush=True)
                 lab_redeploy()
 

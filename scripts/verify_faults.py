@@ -1,4 +1,5 @@
 import json
+import os
 import re
 import sys
 import time
@@ -6,7 +7,14 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from src.config import RESULTS_DIR
+argv = sys.argv[1:]
+for _i, _arg in enumerate(argv):
+    if _arg == "--lab-dir" and _i + 1 < len(argv):
+        os.environ["NT539_LAB_DIR"] = argv[_i + 1]
+    elif _arg.startswith("--lab-dir="):
+        os.environ["NT539_LAB_DIR"] = _arg.split("=", 1)[1]
+
+from src.config import RESULTS_DIR, ROUTER_COUNT
 from src.faults import get_all_fault_cases
 from src.lab_exec import docker_exec, lab_health_check, lab_redeploy
 from src.tools import (
@@ -22,13 +30,13 @@ from src.tools import (
 
 def check_7_tools() -> None:
     print("=== Checking 7 CLI Tools ===")
-    print(tool_ping.invoke({"src": "H1", "dst": "10.2.2.20"}).splitlines()[0])
-    print(tool_traceroute.invoke({"src": "H1", "dst": "10.2.2.20"}).splitlines()[0])
-    print(tool_show_ip_route.invoke({"node": "R1"}).splitlines()[0])
-    print(tool_show_ip_ospf_neighbor.invoke({"node": "R1"}).splitlines()[0])
-    print(tool_show_ip_bgp_summary.invoke({"node": "R2"}).splitlines()[0])
-    print(tool_show_running_config.invoke({"node": "R2", "section": "bgp"}).splitlines()[0])
-    print(tool_check_interface_status.invoke({"node": "R1", "iface": "eth1"}).splitlines()[0])
+    print(tool_ping("H1", "10.2.2.20").splitlines()[0])
+    print(tool_traceroute("H1", "10.2.2.20").splitlines()[0])
+    print(tool_show_ip_route("R1").splitlines()[0])
+    print(tool_show_ip_ospf_neighbor("R1").splitlines()[0])
+    print(tool_show_ip_bgp_summary("R2").splitlines()[0])
+    print(tool_show_running_config("R2", "bgp").splitlines()[0])
+    print(tool_check_interface_status("R1", "eth1").splitlines()[0])
 
 
 def export_ground_truth(cases) -> None:
@@ -75,13 +83,14 @@ def verify_all_faults(cases, start: int = 1, end: int = 40) -> None:
             ok_broken = (rc != 0) if exp_rc != 0 else (rc == 0)
 
         c.revert_fn()
-        ok_reverted = lab_health_check(wait_sec=35)
+        wait_after_revert = max(40, 20 + 2 * ROUTER_COUNT)
+        ok_reverted = lab_health_check(wait_sec=wait_after_revert)
         if not ok_reverted:
             print(f"  [!] {c.case_id} revert failed health-check, redeploying...")
             ok_reverted = lab_redeploy()
 
         status = "OK" if (ok_broken and ok_reverted) else "FAIL"
-        print(f"[{idx:02d}/40] {c.case_id:<10} broken={ok_broken} reverted={ok_reverted} -> {status}", flush=True)
+        print(f"[{idx:02d}/{len(cases)}] {c.case_id:<10} broken={ok_broken} reverted={ok_reverted} -> {status}", flush=True)
         if ok_broken and ok_reverted:
             passed += 1
         else:
@@ -98,9 +107,19 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--start", type=int, default=1)
     p.add_argument("--end", type=int, default=40)
+    p.add_argument("--cases", type=str, default="all",
+                   help="Comma-separated case_ids for a representative verification subset")
+    p.add_argument("--lab-dir", type=str, default=None,
+                   help="Lab directory relative to project root, e.g. lab/scales/n70")
     args = p.parse_args()
     cases = get_all_fault_cases()
     export_ground_truth(cases)
-    if args.start == 1:
+    if args.cases != "all":
+        wanted = {c.strip() for c in args.cases.split(",") if c.strip()}
+        cases = [c for c in cases if c.case_id in wanted]
+        if not cases:
+            raise SystemExit("No matching cases for --cases")
+        args.start, args.end = 1, len(cases)
+    if args.start == 1 and args.cases == "all":
         check_7_tools()
     verify_all_faults(cases, args.start, args.end)

@@ -23,6 +23,11 @@
   .title-slide h1 { font-size: 26pt; margin: 16px 0; line-height: 1.3; }
   .title-slide .sub { font-size: 13pt; color: #cbd5e1; margin-bottom: 28px; }
   .img-fit { max-height: 360px; max-width: 100%; display: block; margin: 0 auto; border: 1px solid #e2e8f0; border-radius: 6px; }
+  /* Giữ nguyên số liệu baseline, chỉ thu gọn bảng tổng hợp để không tràn slide 960×540. */
+  .synced-results-slide .slide-body { font-size: 9.3pt; line-height: 1.28; }
+  .synced-results-slide .slide-body table { font-size: 8.1pt; line-height: 1.2; margin: 4px 0; }
+  .synced-results-slide .slide-body th, .synced-results-slide .slide-body td { padding: 3px 4px; }
+  .synced-results-slide .slide-body code { font-size: 8.1pt; padding: 0 2px; white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -146,12 +151,12 @@
 </div>
 
 <!-- SYNC_RESULTS_SLIDE_START -->
-<div class="slide">
+<div class="slide synced-results-slide">
   <div>
     <div class="slide-header"><h2>6. Bảng Tổng hợp Số liệu Thực nghiệm</h2><span class="tag">Tổng hợp</span></div>
     <div class="slide-body">
       <table><thead><tr><th>Model Backbone</th><th>Kiến trúc Agent</th><th>N</th><th>Top-1 Dev</th><th>Root Cause</th><th>Strict Joint</th><th>Evidence-Backed</th><th>Avg Tokens</th><th>Avg Cost ($)</th><th>Latency (s)</th><th>Avg Tools</th></tr></thead><tbody><tr><td><code>GPT-5.4-Nano</code></td><td>Multi-Agent (LangGraph)</td><td>40</td><td>22.5%</td><td>45.0%</td><td><strong>10.0%</strong></td><td>10.0%</td><td>23,724</td><td>$0.00762</td><td>56.52s</td><td>12.0</td></tr><tr><td><code>GPT-5.4-Nano</code></td><td>One-Shot Dump</td><td>40</td><td>40.0%</td><td>45.0%</td><td><strong>40.0%</strong></td><td>40.0%</td><td>15,725</td><td>$0.00340</td><td>4.07s</td><td>0.0</td></tr><tr><td><code>GPT-5.4-Nano</code></td><td>Single-Agent (ReAct)</td><td>40</td><td>37.5%</td><td>25.0%</td><td><strong>17.5%</strong></td><td>17.5%</td><td>23,998</td><td>$0.00565</td><td>43.34s</td><td>11.95</td></tr><tr><td><code>Gemini-3.5-Flash-Lite</code></td><td>Multi-Agent (LangGraph)</td><td>40</td><td>55.0%</td><td>52.5%</td><td><strong>42.5%</strong></td><td>42.5%</td><td>22,985</td><td>$0.00988</td><td>36.12s</td><td>10.32</td></tr><tr><td><code>Gemini-3.5-Flash-Lite</code></td><td>One-Shot Dump</td><td>40</td><td>67.5%</td><td>72.5%</td><td><strong>60.0%</strong></td><td>60.0%</td><td>18,238</td><td>$0.00590</td><td>1.42s</td><td>0.0</td></tr><tr><td><code>Gemini-3.5-Flash-Lite</code></td><td>Single-Agent (ReAct)</td><td>40</td><td>57.5%</td><td>42.5%</td><td><strong>35.0%</strong></td><td>35.0%</td><td>58,202</td><td>$0.01851</td><td>37.42s</td><td>9.95</td></tr></tbody></table>
-      <div style="margin-top:10px; font-size:10.5pt;"><strong>McNemar Paired Test (Single vs Multi):</strong></div>
+      <div style="margin-top:6px; font-size:9.3pt;"><strong>McNemar Paired Test (Single vs Multi):</strong></div>
       <table><thead><tr><th>Model Backbone</th><th>Cả hai Đúng (a)</th><th>Multi Thắng (b)</th><th>Single Thắng (c)</th><th>Cả hai Sai (d)</th><th>McNemar p-value (Two-tailed)</th></tr></thead><tbody><tr><td><code>GPT-5.4-Nano</code></td><td>1</td><td>3</td><td>6</td><td>30</td><td><strong>0.5078</strong></td></tr><tr><td><code>Gemini-3.5-Flash-Lite</code></td><td>7</td><td>10</td><td>7</td><td>16</td><td><strong>0.6291</strong></td></tr></tbody></table>
     </div>
   </div>
@@ -218,6 +223,174 @@
   <h1 style="font-size:24pt;">DEMO TRỰC TIẾP TRÊN CONTAINERLAB<br>& HỎI ĐÁP (Q&amp;A)</h1>
   <div class="sub">Chạy giao diện Live Demo: <code>py -3 -m streamlit run app.py</code></div>
   <div style="font-size:11.5pt; color:#93c5fd;">Cảm ơn Thầy/Cô và các bạn đã lắng nghe!</div>
+</div>
+
+<!-- Phụ lục A: kết quả mở rộng, tách riêng khỏi 13 slide baseline -->
+<div class="slide">
+  <div>
+    <div class="slide-header"><h2>Phụ lục A · Kiến trúc mở rộng &amp; kiểm chứng hạ tầng</h2><span class="tag">Mở rộng quy mô</span></div>
+    <div class="slide-body" style="font-size:10.4pt; line-height:1.36;">
+      <div class="grid-2">
+        <div class="card">
+          <h3>Topology &amp; mã nguồn</h3>
+          <ul style="margin:0; padding-left:19px;">
+            <li><strong>Mặc định N10:</strong> R1–R10, H1–H2, 12 container; giữ lõi R1–R6 và bổ sung router OSPF site.</li>
+            <li><strong>Sinh tự động N70/N150:</strong> 72/152 container; cấu hình FRR, tc/iptables, metadata R1–RN.</li>
+            <li><strong>Cloud:</strong> Azure Standard_B4ms, 4 vCPU/15 GiB, Ubuntu 24.04.5; deploy sạch N70 (≈25 s) và N150.</li>
+            <li><strong>Tối ưu dump:</strong> 8 khối/router trong một <code>docker exec</code>, tối đa 8 router song song; N150 đo <strong>31,98 s</strong>.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Kiểm chứng lỗi thật trên Azure</h3>
+          <table style="font-size:9.3pt; line-height:1.25;">
+            <tr><th>Quy mô</th><th>Container</th><th>Hạ tầng</th><th>Kiểm chứng</th></tr>
+            <tr><td>N10</td><td>12</td><td>WSL local</td><td><strong>40/40 PASS</strong></td></tr>
+            <tr><td>N70</td><td>72</td><td>Azure B4ms</td><td><strong>40/40 PASS</strong></td></tr>
+            <tr><td>N150</td><td>152</td><td>Azure B4ms</td><td><strong>40/40 PASS</strong></td></tr>
+          </table>
+          <p style="font-size:9pt; color:#475569; margin:7px 0 0;">Đủ 40 ca/nhóm, không còn chỉ 5 ca đại diện. Các ca revert health-check chưa đạt đều được tự redeploy rồi kiểm tra lại và cuối cùng PASS; log cloud đầy đủ được lưu riêng.</p>
+        </div>
+      </div>
+      <p style="margin:9px 0 0; font-size:10pt; color:#0f766e;"><strong>Ràng buộc:</strong> toàn bộ số liệu và biểu đồ baseline 6 router giữ nguyên; phần mở rộng nằm ở tệp riêng, không trộn vào baseline. Verify hạ tầng 40/40 không đồng nghĩa đã có đủ benchmark 240 lượt cho mọi quy mô.</p>
+    </div>
+  </div>
+  <div class="slide-footer"><span>NT539.R11 · Đề tài D3</span><span>Phụ lục mở rộng · 1/7</span></div>
+</div>
+
+<div class="slide">
+  <div>
+    <div class="slide-header"><h2>Phụ lục B · Pilot N70: 5 ca × 2 model × 3 hệ = 30 lượt</h2><span class="tag">Pilot quy mô vừa</span></div>
+    <div class="slide-body" style="font-size:11pt; line-height:1.35;">
+      <table style="font-size:9.8pt; margin-top:0;">
+        <tr><th>Model</th><th>Hệ</th><th>Trả lời / lỗi API</th><th>Top-1 Device</th><th>Root Cause</th><th>Strict Joint</th><th>Token TB</th><th>Độ trễ TB</th></tr>
+        <tr><td>GPT-5.4-Nano</td><td>One-Shot Dump</td><td>5 / 0</td><td>0,0%</td><td>0,0%</td><td>0,0%</td><td>140.150</td><td>5,38 s</td></tr>
+        <tr><td>GPT-5.4-Nano</td><td>Single-Agent</td><td>5 / 0</td><td>40,0%</td><td>0,0%</td><td>0,0%</td><td>26.683</td><td>28,90 s</td></tr>
+        <tr><td>GPT-5.4-Nano</td><td>Multi-Agent</td><td>5 / 0</td><td><strong>80,0%</strong></td><td><strong>60,0%</strong></td><td><strong>60,0%</strong></td><td>31.195</td><td>46,28 s</td></tr>
+        <tr><td>Gemini-3.5-Flash-Lite</td><td>One-Shot Dump</td><td>5 / 0</td><td>40,0%</td><td>40,0%</td><td>20,0%</td><td>169.078</td><td>3,25 s</td></tr>
+        <tr><td>Gemini-3.5-Flash-Lite</td><td>Single-Agent</td><td>5 / 0</td><td>40,0%</td><td>40,0%</td><td><strong>40,0%</strong></td><td>91.970</td><td>38,84 s</td></tr>
+        <tr><td>Gemini-3.5-Flash-Lite</td><td>Multi-Agent</td><td>5 / 0</td><td>40,0%</td><td>20,0%</td><td>20,0%</td><td>25.728</td><td>29,42 s</td></tr>
+      </table>
+      <p style="margin:7px 0 3px; font-size:9.3pt; color:#b91c1c;"><strong>Đủ 30/30 bản ghi, 0 lỗi API, nhưng 1 output không parse được:</strong> One-Shot Gemini ở <code>IFACE-01</code> trả <code>(?,?)</code> (<code>Tool_Or_Parse_Error</code>, 170.723 token), vẫn bị chấm strict sai.</p>
+      <p style="margin:0 0 2px; font-size:9.3pt; color:#334155;">Nano Multi strict 3/5 (60%) so với Single 0/5; McNemar Multi thắng 3, cùng sai 2, p=0,25. Gemini Single strict 2/5 (40%) hơn Multi và One-Shot (cùng 1/5). One-Shot vẫn tốn token nhất: Nano ≈4,5× Multi, Gemini ≈6,6× Multi.</p>
+      <p style="margin:0; font-size:9.3pt; color:#0f766e;"><strong>Chỉ mô tả pilot n=5 ca/nhóm:</strong> thứ hạng đổi theo quy mô (Multi Nano 60% ở N70 → 0% ở N150), không suy rộng và không thay baseline 6 router.</p>
+    </div>
+  </div>
+  <div class="slide-footer"><span>NT539.R11 · Đề tài D3</span><span>Phụ lục mở rộng · 2/7</span></div>
+</div>
+
+<div class="slide">
+  <div>
+    <div class="slide-header"><h2>Phụ lục C · Pilot N150: 5 ca × 2 model × 3 hệ = 30 lượt</h2><span class="tag">Pilot quy mô lớn</span></div>
+    <div class="slide-body" style="font-size:11pt; line-height:1.35;">
+      <table style="font-size:9.8pt; margin-top:0;">
+        <tr><th>Model</th><th>Hệ</th><th>Trả lời / lỗi</th><th>Top-1 Device</th><th>Root Cause</th><th>Strict Joint</th><th>Token TB</th><th>Độ trễ TB</th></tr>
+        <tr><td>GPT-5.4-Nano</td><td>One-Shot Dump</td><td><strong>0 / 5</strong></td><td>—</td><td>—</td><td>—</td><td>0*</td><td>2,67 s</td></tr>
+        <tr><td>GPT-5.4-Nano</td><td>Single-Agent</td><td>5 / 0</td><td>0,0%</td><td>20,0%</td><td>0,0%</td><td>29.328</td><td>35,74 s</td></tr>
+        <tr><td>GPT-5.4-Nano</td><td>Multi-Agent</td><td>5 / 0</td><td>20,0%</td><td>40,0%</td><td>0,0%</td><td>27.835</td><td>58,08 s</td></tr>
+        <tr><td>Gemini-3.5-Flash-Lite</td><td>One-Shot Dump</td><td>5 / 0</td><td>40,0%</td><td>40,0%</td><td>20,0%</td><td>358.249</td><td>3,86 s</td></tr>
+        <tr><td>Gemini-3.5-Flash-Lite</td><td>Single-Agent</td><td>5 / 0</td><td>80,0%</td><td>40,0%</td><td>40,0%</td><td>95.126</td><td>33,89 s</td></tr>
+        <tr><td>Gemini-3.5-Flash-Lite</td><td>Multi-Agent</td><td>5 / 0</td><td>40,0%</td><td>40,0%</td><td>40,0%</td><td>36.630</td><td>24,78 s</td></tr>
+      </table>
+      <p style="margin:8px 0 4px; font-size:9.4pt; color:#b91c1c;"><strong>* Lỗi context, không phải accuracy 0%:</strong> cả 5/5 lượt One-Shot Nano bị API 400 <code>context_length_exceeded</code> — đầu vào 293.590–294.001 token, vượt trần 272.000; usage = 0. Không xóa bản ghi lỗi (30 bản ghi: 25 có phản hồi, 5 lỗi).</p>
+      <p style="margin:0; font-size:9.4pt; color:#334155;">One-Shot Gemini vẫn trả lời nhưng tốn ~358k token/lượt, ≈9,8× Multi Gemini. n=5 ca/nhóm: chỉ là <strong>pilot mô tả</strong>, không kiểm định ý nghĩa thống kê và không suy rộng ra 40 ca; baseline 6 router không đổi.</p>
+    </div>
+  </div>
+  <div class="slide-footer"><span>NT539.R11 · Đề tài D3</span><span>Phụ lục mở rộng · 3/7</span></div>
+</div>
+
+<div class="slide">
+  <div>
+    <div class="slide-header"><h2>Phụ lục D · Kết quả N10: 40 ca × 2 model × 3 hệ = 240 lượt</h2><span class="tag">Kết quả đầy đủ</span></div>
+    <div class="slide-body" style="font-size:11pt; line-height:1.35;">
+      <table style="font-size:9.1pt; margin-top:0;">
+        <tr><th>Model</th><th>Hệ</th><th>Top-1 Device</th><th>Root Cause</th><th>Strict Joint</th><th>Token TB</th><th>Chi phí TB</th><th>Độ trễ TB</th><th>Tool TB</th></tr>
+        <tr><td>GPT-5.4-Nano</td><td>One-Shot Dump</td><td>47,5%</td><td><strong>42,5%</strong></td><td><strong>37,5%</strong></td><td>23.322</td><td>$0,00493</td><td>3,40 s</td><td>0,0</td></tr>
+        <tr><td>GPT-5.4-Nano</td><td>Single-Agent</td><td>25,0%</td><td>25,0%</td><td>7,5%</td><td>25.284</td><td>$0,00595</td><td>39,37 s</td><td>11,9</td></tr>
+        <tr><td>GPT-5.4-Nano</td><td>Multi-Agent</td><td><strong>47,5%</strong></td><td>37,5%</td><td>22,5%</td><td>23.939</td><td>$0,00778</td><td>51,81 s</td><td>12,0</td></tr>
+        <tr><td>Gemini-3.5-Flash-Lite</td><td>One-Shot Dump</td><td>62,5%</td><td>62,5%</td><td><strong>55,0%</strong></td><td>27.241</td><td>$0,00863</td><td>1,71 s</td><td>0,0</td></tr>
+        <tr><td>Gemini-3.5-Flash-Lite</td><td>Single-Agent</td><td>57,5%</td><td><strong>67,5%</strong></td><td>47,5%</td><td>58.087</td><td>$0,01844</td><td>36,95 s</td><td>9,88</td></tr>
+        <tr><td>Gemini-3.5-Flash-Lite</td><td>Multi-Agent</td><td><strong>75,0%</strong></td><td>55,0%</td><td>47,5%</td><td>24.238</td><td>$0,01014</td><td>26,34 s</td><td>9,88</td></tr>
+      </table>
+      <p style="margin:7px 0 4px; font-size:9.5pt; color:#0f766e;"><strong>Đủ 240/240 bản ghi, mỗi ô 40 lượt; 0 lỗi API, 0 output parse invalid.</strong> One-Shot dẫn Strict Joint ở cả hai model: Nano 37,5% &gt; Multi 22,5% &gt; Single 7,5%; Gemini 55,0% &gt; Multi = Single 47,5%. Nhưng Gemini Multi dẫn Top-1 (75,0% so với One-Shot 62,5%).</p>
+      <p style="margin:0 0 3px; font-size:9.3pt; color:#334155;">Gemini Single tốn 58.087 token và $0,01844/lượt — cao nhất, ≈2,13× token One-Shot Gemini và ≈2,4× Multi. One-Shot nhanh 1,71–3,40 s nhờ dump toàn mạng dựng sẵn, không gọi tool. McNemar Single–Multi: p=0,1094 (Nano), p=1,0 (Gemini) — chưa có ý nghĩa ở 0,05; Verifier chỉ mô tả, có selection bias.</p>
+      <p style="margin:0; font-size:9.3pt; color:#b91c1c;"><strong>Không suy rộng:</strong> một lần chạy trên 40 ca cố định; pilot n=5 biến động, còn N70 đầy đủ ở Phụ lục E. Output hợp lệ vẫn có Budget_Exhausted / Infinite_Loop / Context_Bloat. <strong>Kiểm thử cuối: 11/11 OK trong 13,863 s</strong> sau redeploy sạch N10; baseline 6 router giữ nguyên.</p>
+    </div>
+  </div>
+  <div class="slide-footer"><span>NT539.R11 · Đề tài D3</span><span>Phụ lục mở rộng · 4/7</span></div>
+</div>
+
+<div class="slide">
+  <div>
+    <div class="slide-header"><h2>Phụ lục E · Kết quả đầy đủ N70 (240/240 lượt)</h2><span class="tag">Kết quả đầy đủ</span></div>
+    <div class="slide-body" style="font-size:10pt; line-height:1.3;">
+      <table style="font-size:8.8pt; line-height:1.2; margin-top:0;">
+        <tr><th>Model</th><th>Hệ</th><th>Top-1 Device</th><th>Root Cause</th><th>Strict Joint</th><th>Token TB</th><th>Chi phí TB</th><th>Độ trễ TB</th><th>Tool TB</th></tr>
+        <tr><td>GPT-5.4-Nano</td><td>One-Shot Dump</td><td><strong>40,0%</strong></td><td><strong>45,0%</strong></td><td><strong>32,5%</strong></td><td>139.060</td><td>$0,02808</td><td>5,33 s</td><td>0,0</td></tr>
+        <tr><td>GPT-5.4-Nano</td><td>Single-Agent</td><td>27,5%</td><td>35,0%</td><td>10,0%</td><td>27.380</td><td>$0,00631</td><td>26,36 s</td><td>12,0</td></tr>
+        <tr><td>GPT-5.4-Nano</td><td>Multi-Agent</td><td>30,0%</td><td>40,0%</td><td>20,0%</td><td>29.958</td><td>$0,00907</td><td>35,95 s</td><td>12,0</td></tr>
+        <tr><td>Gemini-3.5-Flash-Lite</td><td>One-Shot Dump</td><td><strong>62,5%</strong></td><td><strong>67,5%</strong></td><td><strong>57,5%</strong></td><td>167.730</td><td>$0,05075</td><td>3,02 s</td><td>0,0</td></tr>
+        <tr><td>Gemini-3.5-Flash-Lite</td><td>Single-Agent</td><td>60,0%</td><td>47,5%</td><td>35,0%</td><td>79.080</td><td>$0,02474</td><td>24,89 s</td><td>9,82</td></tr>
+        <tr><td>Gemini-3.5-Flash-Lite</td><td>Multi-Agent</td><td>60,0%</td><td><strong>67,5%</strong></td><td>47,5%</td><td>30.088</td><td>$0,01200</td><td>22,05 s</td><td>10,5</td></tr>
+      </table>
+      <p style="margin:6px 0 3px; font-size:9.1pt; color:#0f766e;"><strong>Đủ 240/240 khóa duy nhất, mỗi ô 40 lượt; 0 lỗi API, 240 prediction parse hợp lệ; không ghép resume.</strong> One-Shot dẫn Strict Joint ở cả hai model: Nano 32,5% &gt; Multi 20,0% &gt; Single 10,0%; Gemini 57,5% &gt; Multi 47,5% &gt; Single 35,0%. Top-1 One-Shot Nano 40,0%; Gemini 62,5%.</p>
+      <p style="margin:0 0 2px; font-size:9pt; color:#334155;"><strong>Đánh đổi:</strong> One-Shot tốn nhiều token/chi phí nhất nhưng nhanh nhất: Nano 139.060 token, $0,02808, 5,33 s (≈4,64× token Multi); Gemini 167.730 token, $0,05075, 3,02 s (≈5,58× token Multi). Cloud đo qua tunnel ngược nên latency không so tuyệt đối với local.</p>
+      <p style="margin:0; font-size:9pt; color:#b91c1c;"><strong>Thống kê &amp; giới hạn:</strong> McNemar Single–Multi p=0,3438 (Nano), 0,3018 (Gemini) — chưa có ý nghĩa ở 0,05. Verifier chỉ mô tả, có selection bias. Một lần chạy trên 40 ca cố định: không tuyên bố One-Shot luôn thắng hay suy rộng sang N150. Raw/CSV/validate/phân tích và 5 biểu đồ N70 được lưu riêng.</p>
+    </div>
+  </div>
+  <div class="slide-footer"><span>NT539.R11 · Đề tài D3</span><span>Phụ lục mở rộng · 5/7</span></div>
+</div>
+
+<div class="slide">
+  <div>
+    <div class="slide-header"><h2 style="font-size:18.5pt;">Phụ lục F · Kết quả N150: 240 dòng thô, 200 trả lời, 40 lỗi API</h2><span class="tag">Kết quả cuối</span></div>
+    <div class="slide-body" style="font-size:9.3pt; line-height:1.3;">
+      <table style="font-size:8.4pt; line-height:1.18; margin-top:0;">
+        <tr><th>Model</th><th>Kiến trúc</th><th>Trả lời / lỗi API</th><th>Top-1 Device</th><th>Root Cause</th><th>Strict Joint</th><th>Token TB</th><th>Chi phí TB</th><th>Độ trễ TB</th></tr>
+        <tr><td>GPT-5.4-Nano</td><td>One-Shot Dump</td><td><strong>0 / 40</strong></td><td><strong>N/A</strong></td><td><strong>N/A</strong></td><td><strong>N/A</strong></td><td><strong>N/A</strong></td><td><strong>N/A</strong></td><td>2,61 s*</td></tr>
+        <tr><td>GPT-5.4-Nano</td><td>Single-Agent</td><td>40 / 0</td><td>35,0%</td><td>25,0%</td><td>15,0%</td><td>28.859</td><td>$0,00661</td><td>29,25 s</td></tr>
+        <tr><td>GPT-5.4-Nano</td><td>Multi-Agent</td><td>40 / 0</td><td>30,0%</td><td>42,5%</td><td>12,5%</td><td>32.422</td><td>$0,00943</td><td>37,67 s</td></tr>
+        <tr><td>Gemini-3.5-Flash-Lite</td><td>One-Shot Dump</td><td>40 / 0</td><td>55,0%</td><td><strong>62,5%</strong></td><td><strong>47,5%</strong></td><td>357.913</td><td>$0,10782</td><td>4,38 s</td></tr>
+        <tr><td>Gemini-3.5-Flash-Lite</td><td>Single-Agent</td><td>40 / 0</td><td>47,5%</td><td>50,0%</td><td>37,5%</td><td>86.596</td><td>$0,02702</td><td>26,22 s</td></tr>
+        <tr><td>Gemini-3.5-Flash-Lite</td><td>Multi-Agent</td><td>40 / 0</td><td><strong>62,5%</strong></td><td><strong>62,5%</strong></td><td>35,0%</td><td>32.143</td><td>$0,01269</td><td>22,09 s</td></tr>
+      </table>
+      <p style="margin:7px 0 4px; font-size:9.2pt; color:#0f766e;"><strong>Toàn vẹn đạt:</strong> 240 dòng thô / 240 khóa duy nhất, 40 ca, mỗi ô n=40; <code>INTEGRITY_OK True</code>: <strong>200 câu trả lời, 40 lỗi API, 0 lỗi 403</strong>; 0 prediction không hợp lệ ở các lượt trả lời; 0 sai lệch token/chi phí/điểm.</p>
+      <p style="margin:0 0 4px; font-size:9.2pt; color:#334155;"><strong>Trong các ô đo được:</strong> Gemini Strict Joint One-Shot <strong>47,5% &gt; Single 37,5% &gt; Multi 35,0%</strong>; Nano Single 15,0% &gt; Multi 12,5%, còn One-Shot <strong>N/A</strong>. Top-1 cao nhất thuộc Multi Gemini 62,5%; Root Cause One-Shot và Multi Gemini cùng 62,5%. Gemini One-Shot tốn 357.913 token/$0,10782 — <strong>≈11,14× token, 8,50× chi phí</strong> Multi (32.143; $0,01269).</p>
+      <p style="margin:0; padding:6px 9px; background:#fef2f2; border-left:4px solid #b91c1c; font-size:9.1pt; color:#7f1d1d;"><strong>Lỗi đầu vào, không phải accuracy 0%:</strong> cả 40/40 lỗi thuộc <strong>Nano One-Shot</strong>, HTTP 400 <code>context_length_exceeded</code>, input <strong>292.133–294.275 token &gt; trần 272.000</strong>; không có prediction, usage/chi phí 0. <sup>*</sup>2,61 s là thời gian bị từ chối. Analyzer giữ đủ dòng và chấm all-attempt 0% là quy ước thất bại, không phải năng lực; nhãn <code>Tool_Or_Parse_Error</code> chỉ là nhãn chung. Không xếp hạng đủ 3 kiến trúc Nano, không so N70→N150 như “giảm accuracy”.</p>
+    </div>
+  </div>
+  <div class="slide-footer"><span>NT539.R11 · Đề tài D3</span><span>Phụ lục mở rộng · 6/7</span></div>
+</div>
+
+<div class="slide">
+  <div>
+    <div class="slide-header"><h2>Phụ lục G · N150: độ tin cậy, hạch toán &amp; dọn dẹp</h2><span class="tag">Giới hạn &amp; vận hành</span></div>
+    <div class="slide-body" style="font-size:9.4pt; line-height:1.32;">
+      <div class="grid-2" style="gap:12px;">
+        <div class="card" style="border-left-color:#2563eb; padding:10px 12px;">
+          <h3 style="color:#1e40af; margin-bottom:5px; font-size:11pt;">Thống kê chỉ mô tả</h3>
+          <ul style="margin:0; padding-left:17px;">
+            <li><strong>McNemar Single–Multi, strict:</strong> Nano p=1,0 (Multi thắng 4, Single thắng 5, cùng đúng 1, cùng sai 30); Gemini p=1,0 (Multi 6, Single 7, cùng đúng 8, cùng sai 19). Không bằng chứng khác biệt; One-Shot không thuộc kiểm định; không hiệu chỉnh đa so sánh.</li>
+            <li><strong>Verifier (nhánh Multi):</strong> Gemini <code>vr=0</code> n=22 strict 9,1%; <code>vr=1</code> n=16 62,5%; <code>vr&gt;=2</code> n=2 100%. Nano 13,5% (n=37) và 0,0% (n=3). Selection bias: <code>vr=0</code> là Planner hết ngân sách trước Verifier, không phải “đã duyệt”. Không suy ra nhân quả.</li>
+            <li><strong>Phạm vi:</strong> một lần chạy, 40 ca cố định, không lặp seed; One-Shot nhận dump toàn mạng, khác thiết kế.</li>
+          </ul>
+        </div>
+        <div class="card" style="border-left-color:#d97706; padding:10px 12px;">
+          <h3 style="color:#92400e; margin-bottom:5px; font-size:11pt;">Hai nguồn hạch toán</h3>
+          <ul style="margin:0; padding-left:17px;">
+            <li><strong>Tổng chi phí trường ghi trong raw</strong> của 200 lượt trả lời: <strong>$6,543384</strong> (tổng ước tính từng lượt; lượt lỗi API ghi 0).</li>
+            <li><strong>Proxy <code>/quota.json</code> lúc 06:19:47Z:</strong> daily đã dùng <strong>$5,8656 / $10</strong>, còn $4,1344; monthly đã dùng <strong>$66,5565 / $100</strong>, còn $33,4435.</li>
+            <li><strong>Không đồng nhất hai số</strong> hay suy đổi nguồn này sang nguồn kia; lượt cuối <strong>0 lỗi 403</strong>. Không nội suy token/chi phí thành công cho Nano One-Shot.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card" style="border-left-color:#0f766e; padding:9px 12px; margin-top:11px;">
+        <h3 style="color:#0f766e; margin-bottom:4px; font-size:11pt;">Đã kiểm chứng và dọn sạch</h3>
+        <p style="margin:0; font-size:9.3pt; color:#334155;"><strong>Azure B4ms:</strong> deploy sạch <strong>152 container</strong>, verify lỗi thật <strong>40/40 PASS</strong>. Raw/CSV/log tải khớp SHA-256. <strong>Destroy exit 0, còn 0 container</strong>; <strong><code>az vm deallocate</code> exit 0, <code>VM deallocated</code></strong>. Khi chốt benchmark có giữ VM/ổ đĩa/resource group; <strong>ngày 26-12, theo xác nhận người dùng, đã xóa resource group <code>nt539-rca-rg</code></strong> (<code>az group delete</code> exit 0; group không còn). Bằng chứng local còn nguyên; tunnel đã đóng, không còn runner. Không commit/push.</p>
+      </div>
+      <p style="margin:8px 0 0; font-size:8.9pt; color:#64748b;"><strong>Lưu trữ riêng:</strong> raw gián đoạn lịch sử 60 dòng (22 trả lời, 38 lỗi API) và log vẫn được giữ, không trộn vào final hay dùng cho accuracy. Pilot N150 lịch sử vẫn chỉ n=5. Báo cáo đầy đủ tại <code>results/n150_error_aware_summary.md</code> và Mục 8.7.</p>
+    </div>
+  </div>
+  <div class="slide-footer"><span>NT539.R11 · Đề tài D3</span><span>Phụ lục mở rộng · 7/7</span></div>
 </div>
 
 </body>

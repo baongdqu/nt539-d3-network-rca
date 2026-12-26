@@ -9,3 +9,9 @@ lab/.topology.clab.yml.bak
 results/bench.log
 results/bench.err
 *.log
+
+# Local agent session state (not part of the project)
+.dsh/
+
+# Azure CLI creation metadata containing subscription/resource identifiers
+results/cloud_vm_create.json

@@ -2,7 +2,12 @@ import json
 import time
 from typing import Any, Dict, List, TypedDict
 from langgraph.graph import END, START, StateGraph
-from src.config import MAX_TOOL_CALLS, MULTI_AGENT_MAX_PLANNER_TURNS, MULTI_AGENT_MAX_VERIFIER_ROUNDS
+from src.config import (
+    MAX_TOOL_CALLS,
+    MULTI_AGENT_MAX_PLANNER_TURNS,
+    MULTI_AGENT_MAX_VERIFIER_ROUNDS,
+    ROUTER_RANGE,
+)
 from src.faults import FaultCase
 from src.llm import chat_completion, load_topology_meta_str, parse_diagnosis_json, parse_json_object
 from src.schemas import AgentRunResult
@@ -11,6 +16,7 @@ from src.tools import OPENAI_TOOLS, TOOL_MAP
 PLANNER_PROMPT = """You are the **Planner** (Lead NetOps Architect) in a 3-agent RCA team (Planner, Investigator, Verifier).
 Troubleshooting Strategy:
 1. Use binary-search / path-isolation along the active path (H1->R1->R2->R4->R6->H2, or backup R1->R3->R5->R6 if primary is in maintenance).
+   Scale note: R1-R6 are the two-AS core; additional routers up to __RANGE__ are OSPF-only aggregation/access sites attached to that core. If evidence points to one of them, investigate it and its neighbors too.
 2. If the symptom mentions a link is in "scheduled maintenance", do NOT blame that maintenance link—find the OTHER fault breaking connectivity.
 3. If routing tables and OSPF/BGP look healthy, instruct Investigator to check iptables ACLs using tool_show_running_config(node, section="acl").
 4. Distinguish root cause from protocol symptoms: if a router interface has a wrong IP, duplicate IP, or admin shutdown causing BGP/OSPF to drop, classify it as Interface_IP_Error (not BGP_Error/OSPF_Error).
@@ -21,11 +27,11 @@ Valid fault_category values (EXACT): Physical_Link, OSPF_Error, BGP_Error, ACL_E
 Decide NEXT action in strict JSON:
 - If you need more CLI evidence:
   {"action": "INVESTIGATE", "task": "Specific instructions for Investigator: which nodes/tools to run and what to check."}
-- If you have enough verified evidence to pinpoint the exact faulty router (R1-R6) and category:
+- If you have enough verified evidence to pinpoint the exact faulty router (__RANGE__) and category:
   {
     "action": "FINALIZE",
     "diagnosis": {
-      "faulty_device": "R1|R2|R3|R4|R5|R6",
+      "faulty_device": "single router name in __RANGE__, e.g. R2",
       "fault_category": "Physical_Link|OSPF_Error|BGP_Error|ACL_Error|Interface_IP_Error",
       "fault_subcategory": "short_name",
       "root_cause_explanation": "concise technical explanation",
@@ -37,7 +43,7 @@ Decide NEXT action in strict JSON:
 FINAL_SYNTH_PROMPT = """You are a Network RCA synthesizer. Tools are DISABLED.
 Based ONLY on the collected Investigator findings, output a single valid JSON object with EXACT keys:
 {
-  "faulty_device": "R1|R2|R3|R4|R5|R6",
+  "faulty_device": "single router name in __RANGE__, e.g. R2",
   "fault_category": "Physical_Link|OSPF_Error|BGP_Error|ACL_Error|Interface_IP_Error",
   "fault_subcategory": "short_name",
   "root_cause_explanation": "concise technical explanation",
@@ -45,6 +51,8 @@ Based ONLY on the collected Investigator findings, output a single valid JSON ob
   "recommended_fix": "concise fix"
 }
 Use ONLY one of those 5 exact fault_category strings."""
+PLANNER_PROMPT = PLANNER_PROMPT.replace("__RANGE__", ROUTER_RANGE)
+FINAL_SYNTH_PROMPT = FINAL_SYNTH_PROMPT.replace("__RANGE__", ROUTER_RANGE)
 
 INVESTIGATOR_PROMPT = """You are the **Investigator** (CLI Execution Specialist).
 Execute the Planner's requested checks using ONLY the 7 declared read-only CLI tools (max 3-4 tool calls per round).
@@ -53,7 +61,7 @@ After running the tools, summarize ONLY the key technical facts, exact interface
 VERIFIER_PROMPT = """You are the **Verifier** (Independent Auditor).
 Review the Planner's proposed diagnosis against the collected Investigator evidence.
 Check:
-1. Does the CLI evidence actually prove the named router (R1-R6) has the stated fault?
+1. Does the CLI evidence actually prove the named router (__RANGE__) has the stated fault?
 2. Did the Planner accidentally blame a link that the symptom explicitly said is in "scheduled maintenance"?
 3. Is fault_category one of the 5 EXACT values: Physical_Link, OSPF_Error, BGP_Error, ACL_Error, Interface_IP_Error? (Remember: wrong IP / duplicate IP / FRR admin shutdown is Interface_IP_Error, not BGP_Error).
 
@@ -61,6 +69,7 @@ Respond ONLY in strict JSON:
 {"verdict": "APPROVED", "reason": "brief confirmation"}
 OR
 {"verdict": "REJECTED", "reason": "specific missing evidence or contradiction that Planner must investigate next"}"""
+VERIFIER_PROMPT = VERIFIER_PROMPT.replace("__RANGE__", ROUTER_RANGE)
 
 
 class MultiAgentState(TypedDict):

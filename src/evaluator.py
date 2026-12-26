@@ -1,6 +1,6 @@
 import json
 import re
-from src.config import MODEL_PRICING_PER_1M
+from src.config import MODEL_PRICING_PER_1M, VALID_ROUTERS
 from src.schemas import AgentRunResult
 
 CATEGORY_ALIASES = {
@@ -23,7 +23,7 @@ def normalize_device(dev: str) -> str:
     if not isinstance(dev, str):
         return ""
     d = dev.strip().upper()
-    matches = set(re.findall(r"\bR[1-6]\b", d))
+    matches = {m for m in re.findall(r"\bR\d+\b", d) if m in VALID_ROUTERS}
     if len(matches) == 1:
         return next(iter(matches))
     return ""

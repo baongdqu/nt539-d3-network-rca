@@ -1,0 +1,92 @@
+=== N150 full 40 cases x 2 models x 3 architectures — KIỂM TRA TOÀN VẸN DỮ LIỆU THÔ ===
+Tệp: results/benchmark_runs_n150.jsonl | routers=150
+bytes 1487019 sha256 6400ccdcc170a5438bbe2c782a5317bc35cdd30fe2b8751ab42905ecd81c8fb0
+rows 240 unique_keys 240 cases 40
+duplicates 0 missing_keys 0 unexpected_keys 0 bad_json_lines 0
+categories {'ACL_Error': 48, 'BGP_Error': 48, 'Interface_IP_Error': 48, 'OSPF_Error': 48, 'Physical_Link': 48}
+nonempty_errors 40 answered 200 invalid_answered_prediction 0
+answered_tokens_mismatch 0 cost_mismatch 0 score_consistency_mismatch 0 metadata_mismatch 0
+answered_predicted_device_outside_R1..R150 0
+INTEGRITY_OK True
+
+Các lượt lỗi API (vẫn nằm trong mẫu, không bị xoá):
+  line 1: ('PHY-01', 'oneshot', 'openai/gpt-5.4-nano-2026-03-17') | context_length_exceeded
+  line 7: ('PHY-02', 'oneshot', 'openai/gpt-5.4-nano-2026-03-17') | context_length_exceeded
+  line 13: ('PHY-03', 'oneshot', 'openai/gpt-5.4-nano-2026-03-17') | context_length_exceeded
+  line 19: ('PHY-04', 'oneshot', 'openai/gpt-5.4-nano-2026-03-17') | context_length_exceeded
+  line 25: ('PHY-05', 'oneshot', 'openai/gpt-5.4-nano-2026-03-17') | context_length_exceeded
+  line 31: ('PHY-06', 'oneshot', 'openai/gpt-5.4-nano-2026-03-17') | context_length_exceeded
+  line 37: ('PHY-07', 'oneshot', 'openai/gpt-5.4-nano-2026-03-17') | context_length_exceeded
+  line 43: ('PHY-08', 'oneshot', 'openai/gpt-5.4-nano-2026-03-17') | context_length_exceeded
+  line 49: ('OSPF-01', 'oneshot', 'openai/gpt-5.4-nano-2026-03-17') | context_length_exceeded
+  line 55: ('OSPF-02', 'oneshot', 'openai/gpt-5.4-nano-2026-03-17') | context_length_exceeded
+  line 61: ('OSPF-03', 'oneshot', 'openai/gpt-5.4-nano-2026-03-17') | context_length_exceeded
+  line 67: ('OSPF-04', 'oneshot', 'openai/gpt-5.4-nano-2026-03-17') | context_length_exceeded
+  line 73: ('OSPF-05', 'oneshot', 'openai/gpt-5.4-nano-2026-03-17') | context_length_exceeded
+  line 79: ('OSPF-06', 'oneshot', 'openai/gpt-5.4-nano-2026-03-17') | context_length_exceeded
+  line 85: ('OSPF-07', 'oneshot', 'openai/gpt-5.4-nano-2026-03-17') | context_length_exceeded
+  line 91: ('OSPF-08', 'oneshot', 'openai/gpt-5.4-nano-2026-03-17') | context_length_exceeded
+  line 97: ('BGP-01', 'oneshot', 'openai/gpt-5.4-nano-2026-03-17') | context_length_exceeded
+  line 103: ('BGP-02', 'oneshot', 'openai/gpt-5.4-nano-2026-03-17') | context_length_exceeded
+  line 109: ('BGP-03', 'oneshot', 'openai/gpt-5.4-nano-2026-03-17') | context_length_exceeded
+  line 115: ('BGP-04', 'oneshot', 'openai/gpt-5.4-nano-2026-03-17') | context_length_exceeded
+  line 121: ('BGP-05', 'oneshot', 'openai/gpt-5.4-nano-2026-03-17') | context_length_exceeded
+  line 127: ('BGP-06', 'oneshot', 'openai/gpt-5.4-nano-2026-03-17') | context_length_exceeded
+  line 133: ('BGP-07', 'oneshot', 'openai/gpt-5.4-nano-2026-03-17') | context_length_exceeded
+  line 139: ('BGP-08', 'oneshot', 'openai/gpt-5.4-nano-2026-03-17') | context_length_exceeded
+  line 145: ('ACL-01', 'oneshot', 'openai/gpt-5.4-nano-2026-03-17') | context_length_exceeded
+  line 151: ('ACL-02', 'oneshot', 'openai/gpt-5.4-nano-2026-03-17') | context_length_exceeded
+  line 157: ('ACL-03', 'oneshot', 'openai/gpt-5.4-nano-2026-03-17') | context_length_exceeded
+  line 163: ('ACL-04', 'oneshot', 'openai/gpt-5.4-nano-2026-03-17') | context_length_exceeded
+  line 169: ('ACL-05', 'oneshot', 'openai/gpt-5.4-nano-2026-03-17') | context_length_exceeded
+  line 175: ('ACL-06', 'oneshot', 'openai/gpt-5.4-nano-2026-03-17') | context_length_exceeded
+  line 181: ('ACL-07', 'oneshot', 'openai/gpt-5.4-nano-2026-03-17') | context_length_exceeded
+  line 187: ('ACL-08', 'oneshot', 'openai/gpt-5.4-nano-2026-03-17') | context_length_exceeded
+  line 193: ('IFACE-01', 'oneshot', 'openai/gpt-5.4-nano-2026-03-17') | context_length_exceeded
+  line 199: ('IFACE-02', 'oneshot', 'openai/gpt-5.4-nano-2026-03-17') | context_length_exceeded
+  line 205: ('IFACE-03', 'oneshot', 'openai/gpt-5.4-nano-2026-03-17') | context_length_exceeded
+  line 211: ('IFACE-04', 'oneshot', 'openai/gpt-5.4-nano-2026-03-17') | context_length_exceeded
+  line 217: ('IFACE-05', 'oneshot', 'openai/gpt-5.4-nano-2026-03-17') | context_length_exceeded
+  line 223: ('IFACE-06', 'oneshot', 'openai/gpt-5.4-nano-2026-03-17') | context_length_exceeded
+  line 229: ('IFACE-07', 'oneshot', 'openai/gpt-5.4-nano-2026-03-17') | context_length_exceeded
+  line 235: ('IFACE-08', 'oneshot', 'openai/gpt-5.4-nano-2026-03-17') | context_length_exceeded
+  ... và 15 lượt nữa
+
+openai/gpt-5.4-nano-2026-03-17 oneshot n 40 answered 0 errors 40
+ strict 0 strict_answered_pct nan top1 0 root 0 evidence 0
+ failure_modes {'Tool_Or_Parse_Error': 40}
+ avg_answered_tokens nan sum_answered_tokens 0 sum_answered_cost_usd 0.000000
+ avg_answered_latency_s nan avg_answered_tools nan
+
+openai/gpt-5.4-nano-2026-03-17 single_agent n 40 answered 40 errors 0
+ strict 6 strict_answered_pct 15.0 top1 14 root 10 evidence 6
+ failure_modes {'Context_Bloat': 10, 'Infinite_Loop': 11, 'Budget_Exhausted': 13}
+ avg_answered_tokens 28858.8 sum_answered_tokens 1154351 sum_answered_cost_usd 0.264438
+ avg_answered_latency_s 29.25 avg_answered_tools 11.95
+
+openai/gpt-5.4-nano-2026-03-17 multi_agent n 40 answered 40 errors 0
+ strict 5 strict_answered_pct 12.5 top1 12 root 17 evidence 5
+ failure_modes {'Infinite_Loop': 8, 'Budget_Exhausted': 27}
+ avg_answered_tokens 32421.8 sum_answered_tokens 1296873 sum_answered_cost_usd 0.377362
+ avg_answered_latency_s 37.67 avg_answered_tools 12.00
+
+google/gemini-3.5-flash-lite oneshot n 40 answered 40 errors 0
+ strict 19 strict_answered_pct 47.5 top1 22 root 25 evidence 19
+ failure_modes {'Context_Bloat': 21}
+ avg_answered_tokens 357913.0 sum_answered_tokens 14316520 sum_answered_cost_usd 4.312941
+ avg_answered_latency_s 4.38 avg_answered_tools 0.00
+
+google/gemini-3.5-flash-lite single_agent n 40 answered 40 errors 0
+ strict 15 strict_answered_pct 37.5 top1 19 root 20 evidence 15
+ failure_modes {'Context_Bloat': 25}
+ avg_answered_tokens 86596.4 sum_answered_tokens 3463854 sum_answered_cost_usd 1.080907
+ avg_answered_latency_s 26.22 avg_answered_tools 10.12
+
+google/gemini-3.5-flash-lite multi_agent n 40 answered 40 errors 0
+ strict 14 strict_answered_pct 35.0 top1 25 root 16 evidence 14
+ failure_modes {'Context_Bloat': 1, 'Budget_Exhausted': 20, 'Infinite_Loop': 5}
+ avg_answered_tokens 32142.6 sum_answered_tokens 1285704 sum_answered_cost_usd 0.507736
+ avg_answered_latency_s 22.09 avg_answered_tools 10.80
+
+=== ĐỐI CHIẾU BASELINE N10 FULL ===
+C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/results/benchmark_runs_n10.jsonl bytes 1529111 sha256 9a7d81f59c1bf76a9384c34638b475dff55ec0181cd4fee5fff9310fffa415b2
