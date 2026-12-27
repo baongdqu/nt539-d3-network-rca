@@ -1,0 +1,57 @@
+{
+  "schema": "arch-compare-full40-lab-recovery-incident-v1",
+  "recorded_at_utc": "2026-12-27T04:30:01.073505+00:00",
+  "execution": "full40_orchestrator.py sha256 1c71b43804589d10332ee908659dd5b86e4db0e7f719a7a9ae4de61c775cc6e8",
+  "first_attempt_after_quota_reset": {
+    "pid": 28628,
+    "chunk": "PHY-remaining",
+    "started_utc": "2026-12-27T04:06:59.114799+00:00",
+    "finished_utc": "2026-12-27T04:20:03.520836+00:00",
+    "runner_returncode": 1,
+    "rows": 0,
+    "errors": 0,
+    "proxy_daily_units_spent": 0.0,
+    "quota_before": {
+      "updatedAt": "2026-12-27T04:06:56.461081Z",
+      "used": 0.0024,
+      "total": 10,
+      "remaining": 9.9976,
+      "resetsAt": "2026-12-28T04:06:48.3717499Z",
+      "monthly_remaining": 29.5961
+    },
+    "quota_after": {
+      "updatedAt": "2026-12-27T04:19:56.489579Z",
+      "used": 0.0024,
+      "total": 10,
+      "remaining": 9.9976,
+      "resetsAt": "2026-12-28T04:06:48.3709463Z",
+      "monthly_remaining": 29.5961
+    },
+    "stderr_excerpt": "RuntimeError: Failed to deploy healthy Containerlab."
+  },
+  "observed_condition": {
+    "wsl_distros_before_recovery": "Ubuntu-24.04 and docker-desktop Stopped",
+    "docker_auto_restart_containers": "12 existing containers running but H1 eth1 absent, only management route; OSPF neighbors empty; ping timed out",
+    "interpretation": "Containerlab cũ không ở trạng thái cấu hình đầy đủ sau khi WSL khởi động lại; lần deploy tự động đầu tiên không đạt health. Đây là lỗi hạ tầng lab, không phải bằng chứng lỗi mạng cho ca."
+  },
+  "recovery": {
+    "commands": "service docker start if needed; containerlab destroy -t topology.clab.yml --cleanup; containerlab deploy -t topology.clab.yml --reconfigure",
+    "returncode": 0,
+    "elapsed_seconds": 21.2,
+    "containers_running": 12,
+    "post_redeploy_health_check": true,
+    "health_check_elapsed_seconds": 6.4,
+    "checks": [
+      "ICMP H1 tới H2 10.2.2.20",
+      "HTTP H1 tới H2:80",
+      "traceroute đi qua 10.12.0.2, 10.24.0.2, 10.46.0.2"
+    ]
+  },
+  "model_run_integrity": {
+    "extension_rows_before_recovery": 0,
+    "model_inference_calls_before_recovery": 0,
+    "api_quota_spent_before_recovery": 0.0,
+    "actions_taken": "Chỉ khôi phục lab và sự cố vận hành; không sửa mã frozen, dữ liệu, prereg hay kết quả khoa học."
+  },
+  "prereg_sha256": "e36cc40f1855c41fcf3d23b5f12abb80960eeb6b7a788cc0be4b9049a8b36a5a"
+}

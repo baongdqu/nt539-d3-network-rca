@@ -1,0 +1,133 @@
+{
+  "schema": "arch-compare-full40-orchestrator-v1-resume-v3",
+  "started_at_utc": "2026-12-27T06:20:27.007706+00:00",
+  "objective": "320 ô mới: 160 ô chính còn thiếu + 160 ô One-Shot/Multi-Agent V1; giữ nguyên artifact cũ",
+  "protected_before": {
+    "final20_raw": {
+      "path": "C:\\Users\\s3cr3t\\baongdqu@gmail.com\\( artificialintellience )\\& & & project _ uit ai ứng dụng - đồ án cuối kỳ\\results\\arch_compare\\final_holdout20_v1.jsonl",
+      "sha256": "dbe9fca1a279ea58bef10cfbc3deaa364a9b226d09fe31d1dc561aedbc55612d",
+      "bytes": 4461506
+    },
+    "final20_csv": {
+      "path": "C:\\Users\\s3cr3t\\baongdqu@gmail.com\\( artificialintellience )\\& & & project _ uit ai ứng dụng - đồ án cuối kỳ\\results\\arch_compare\\final_holdout20_v1.csv",
+      "sha256": "ad1f8abec7c373b23c1d1160f55836b301f9a382176c9989125661eae2ab3a01",
+      "bytes": 36903
+    },
+    "final20_prereg": {
+      "path": "C:\\Users\\s3cr3t\\baongdqu@gmail.com\\( artificialintellience )\\& & & project _ uit ai ứng dụng - đồ án cuối kỳ\\results\\arch_compare\\final_preregistration_v1.json",
+      "sha256": "471fab7db96faad512c73b8699ec1619e79c976b05f196090fe2795a98538b28",
+      "bytes": 8821
+    },
+    "ground_truth": {
+      "path": "C:\\Users\\s3cr3t\\baongdqu@gmail.com\\( artificialintellience )\\& & & project _ uit ai ứng dụng - đồ án cuối kỳ\\results\\ground_truth_40.json",
+      "sha256": "3f63906adee167795b85eaf70a0956190bad3a56641a19fdceca8fa74437f3f8",
+      "bytes": 22508
+    }
+  },
+  "script_sha256": "f45184fd11daef8e1fce24b1172d1c7b436edd7468e36ccb419ce7a2fb1e376f",
+  "preregistered_orchestrator_sha256": "1c71b43804589d10332ee908659dd5b86e4db0e7f719a7a9ae4de61c775cc6e8",
+  "resume_v2_sha256": "ff39c5bbb3be8a4f16dd43991c2b821c33bc146271bda45d1605465e05fc5868",
+  "pre_existing_checkpoints": {
+    "main": {
+      "label": "main",
+      "path": "C:\\Users\\s3cr3t\\baongdqu@gmail.com\\( artificialintellience )\\& & & project _ uit ai ứng dụng - đồ án cuối kỳ\\results\\arch_compare\\final_extension_remaining20_v1.jsonl",
+      "rows": 160,
+      "unique_keys": 160,
+      "errors": 0,
+      "sha256": "4d3e9474ae295e184dc646797a20da036f91a37fe8465d7d02f3a3f79b7a6f04",
+      "bytes": 4486124,
+      "cases": [
+        "ACL-01",
+        "ACL-03",
+        "ACL-06",
+        "ACL-08",
+        "BGP-01",
+        "BGP-04",
+        "BGP-05",
+        "BGP-06",
+        "IFACE-01",
+        "IFACE-03",
+        "IFACE-04",
+        "IFACE-07",
+        "OSPF-03",
+        "OSPF-05",
+        "OSPF-06",
+        "OSPF-08",
+        "PHY-01",
+        "PHY-03",
+        "PHY-05",
+        "PHY-06"
+      ],
+      "systems": [
+        "multi_agent_v2",
+        "multi_agent_v3_panel",
+        "multi_agent_v4_relay",
+        "single_agent"
+      ],
+      "models": [
+        "google/gemini-3.5-flash-lite",
+        "openai/gpt-5.4-nano-2026-03-17"
+      ],
+      "cell_counts": {
+        "multi_agent_v2 | google/gemini-3.5-flash-lite": 20,
+        "multi_agent_v2 | openai/gpt-5.4-nano-2026-03-17": 20,
+        "multi_agent_v3_panel | google/gemini-3.5-flash-lite": 20,
+        "multi_agent_v3_panel | openai/gpt-5.4-nano-2026-03-17": 20,
+        "multi_agent_v4_relay | google/gemini-3.5-flash-lite": 20,
+        "multi_agent_v4_relay | openai/gpt-5.4-nano-2026-03-17": 20,
+        "single_agent | google/gemini-3.5-flash-lite": 20,
+        "single_agent | openai/gpt-5.4-nano-2026-03-17": 20
+      }
+    },
+    "legacy": {
+      "label": "legacy",
+      "path": "C:\\Users\\s3cr3t\\baongdqu@gmail.com\\( artificialintellience )\\& & & project _ uit ai ứng dụng - đồ án cuối kỳ\\results\\arch_compare\\legacy_full40_v1.jsonl",
+      "rows": 32,
+      "unique_keys": 32,
+      "errors": 0,
+      "sha256": "a2f810fc16b61df91e8f31a053d3a064c682ce8054b8d9b551e1be46a7b9759c",
+      "bytes": 216129,
+      "cases": [
+        "PHY-01",
+        "PHY-02",
+        "PHY-03",
+        "PHY-04",
+        "PHY-05",
+        "PHY-06",
+        "PHY-07",
+        "PHY-08"
+      ],
+      "systems": [
+        "multi_agent",
+        "oneshot"
+      ],
+      "models": [
+        "google/gemini-3.5-flash-lite",
+        "openai/gpt-5.4-nano-2026-03-17"
+      ],
+      "cell_counts": {
+        "multi_agent | google/gemini-3.5-flash-lite": 8,
+        "multi_agent | openai/gpt-5.4-nano-2026-03-17": 8,
+        "oneshot | google/gemini-3.5-flash-lite": 8,
+        "oneshot | openai/gpt-5.4-nano-2026-03-17": 8
+      }
+    }
+  },
+  "output_path_mode": "absolute",
+  "python": "C:\\Users\\s3cr3t\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+  "chunks": [],
+  "stage": "waiting_quota",
+  "updated_at": "2026-12-27T06:21:27.247368+00:00",
+  "pid": 17720,
+  "wait_reason": "bắt đầu lại sau reset ngày",
+  "need_remaining": 8.0,
+  "quota": {
+    "updatedAt": "2026-12-27T06:21:05.503241Z",
+    "used": 2.4688,
+    "total": 10,
+    "remaining": 7.5312,
+    "resetsAt": "2026-12-28T04:06:48.3708255Z",
+    "monthly_remaining": 27.1297
+  },
+  "next_reset_utc": "2026-12-28T04:06:48.3708255Z"
+}

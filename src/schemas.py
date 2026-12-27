@@ -8,7 +8,7 @@ class AgentRunResult:
     category: str
     subcategory: str
     gt_device: str
-    system: str  # "oneshot" | "single_agent" | "multi_agent"
+    system: str  # "oneshot" | "single_agent" | "multi_agent" | "multi_agent_v2"
     model: str
     prediction: Dict[str, Any] = field(default_factory=dict)
     raw_output: str = ""
@@ -28,3 +28,13 @@ class AgentRunResult:
     root_cause_correct: bool = False
     strict_joint_correct: bool = False
     evidence_backed_correct: bool = False
+    # Multi-Agent V2 audit trail. All fields are optional/defaulted so existing
+    # JSONL rows and callers of AgentRunResult remain valid without migration.
+    architecture_version: str = ""
+    verification_status: str = ""  # "APPROVED" | "REJECTED" | "INCONCLUSIVE" (V2)
+    terminal_reason: str = ""
+    discovery_tool_calls: int = 0
+    verifier_tool_calls: int = 0
+    verifier_local_reads: int = 0
+    evidence_count: int = 0
+    evidence_ledger: List[Dict[str, Any]] = field(default_factory=list)

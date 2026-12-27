@@ -1,0 +1,25 @@
+{
+  "schema": "arch-compare-full40-lab-recovery-incident-v2",
+  "recorded_at_utc": "2026-12-27T04:55:35.452925+00:00",
+  "attempt_pid": 11780,
+  "runner_pid": 25368,
+  "resume_script": "full40_orchestrator_resume_v2.py sha256 ff39c5bbb3be8a4f16dd43991c2b821c33bc146271bda45d1605465e05fc5868",
+  "observed": "Runner nhận checkpoint 32 dòng nhưng WSL Ubuntu khởi động nguội sau khi job trước kết thúc; lab_health_check thất bại và lab_redeploy bị kẹt; truy vấn WSL trả Wsl/Service/E_UNEXPECTED (Catastrophic failure). Chưa có ô inference mới nào được ghi nối trong lần này.",
+  "recovery": {
+    "stopped": "job_kill + xác minh PID11780/25368 đều vắng",
+    "commands": "wsl --shutdown; job nền độc lập wsl -d Ubuntu-24.04 -u root -- sleep infinity; redeploy sạch destroy--cleanup/deploy--reconfigure; lab_health_check",
+    "redeploy_returncode": 0,
+    "redeploy_elapsed_seconds": 8.7,
+    "health_check_passed": true,
+    "health_check_elapsed_seconds": 22.1
+  },
+  "data_integrity": {
+    "main_jsonl_sha256": "76993873c8d27c5c2832d0ee3a8026da3efc8bdc54334d6ca035bba438197d41",
+    "main_jsonl_bytes": 922895,
+    "rows": 32,
+    "byte_unchanged": true,
+    "inference_calls_during_this_attempt": 0
+  },
+  "followup": "Khởi chạy lại v2 khi lab đã khỏe và WSL được giữ sống độc lập; runner sẽ bỏ qua đúng 32 khóa đã hoàn tất.",
+  "prereg_extension_sha256": "e36cc40f1855c41fcf3d23b5f12abb80960eeb6b7a788cc0be4b9049a8b36a5a"
+}

@@ -1,0 +1,17 @@
+{
+  "schema": "arch-compare-full40-extension-registration-receipt-v1",
+  "registered_at_utc": "2026-12-26T16:21:30.608055+00:00",
+  "registered_at_local": "2026-12-26T23:21:30.608055+07:00",
+  "prereg_path": "results/arch_compare/full40_extension_preregistration_v1.json",
+  "prereg_sha256": "e36cc40f1855c41fcf3d23b5f12abb80960eeb6b7a788cc0be4b9049a8b36a5a",
+  "prereg_bytes": 13778,
+  "frozen_code_files": 19,
+  "orchestrator_sha256": "1c71b43804589d10332ee908659dd5b86e4db0e7f719a7a9ae4de61c775cc6e8",
+  "quota_at_registration": {
+    "daily_remaining": 0.4044,
+    "daily_used": 9.5956,
+    "daily_total": 10.0,
+    "resets_at_utc": "2026-12-27T04:06:46.5561187Z",
+    "note": "Ảnh chụp gần nhất trước khi đăng ký; không phải số dư chính xác sau reset."
+  }
+}

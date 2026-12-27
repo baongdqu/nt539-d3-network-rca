@@ -1,0 +1,44 @@
+{
+  "schema": "arch-compare-full40-legacy-arithmetic-v2-stop-v3-activation-v1",
+  "recorded_at_utc": "2026-12-27T06:20:04.681317+00:00",
+  "what_happened": "Resume v2 hoàn tất thêm 160 dòng main (5 chunk rc0) và 32 dòng legacy PHY-all40 (runner rc0), rồi báo Thiếu/trùng dòng legacy: rows32 errors0 unique32 duplicate0; cần16.",
+  "root_cause": "V2 kế thừa kỳ vọng sai (i+1)*16 từ orchestrator gốc. Legacy thực tế 8 ca/chunk × 2 hệ × 2 model =32 dòng/chunk; v3 đã sửa thành32 và hỗ trợ checkpoint lũy kế. Không phải thiếu dữ liệu, lỗi model hay trùng lặp.",
+  "v2_exit_code": 1,
+  "v2_status_archive": {
+    "file": "full40_orchestrator_status_attempt_v2_legacy_arithmetic.json",
+    "sha256": "532d68a94d3b7d0c57a7b365fcb8e76386c1be65a7c5eb59bc78f619cd1ef9b4"
+  },
+  "v2_error_final": "Traceback (most recent call last):\n  File \"C:\\Users\\s3cr3t\\baongdqu@gmail.com\\( artificialintellience )\\& & & project _ uit ai ứng dụng - đồ án cuối kỳ\\results\\arch_compare\\full40_orchestrator_resume_v2.py\", line 331, in main\n    run_chunk(label, cases, LEGACY_SYSTEMS, LEGACY_OUT, expected_total=(i + 1) * 16)\n  File \"C:\\Users\\s3cr3t\\baongdqu@gmail.com\\( artificialintellience )\\& & & project _ uit ai ứng dụng - đồ án cuối kỳ\\results\\arch_compare\\full40_orchestrator_resume_v2.py\", line 253, in run_chunk\n    raise RuntimeError(f\"Thiếu/trùng dòng ở {out_name}: {after}; cần {expected_total}\")\nRuntimeError: Thiếu/trùng dòng ở legacy_full40_v1.jsonl: {'rows': 32, 'errors': 0, 'unique_keys': 32, 'duplicate_keys': 0, 'systems': ['multi_agent', 'oneshot'], 'cases': ['PHY-01', 'PHY-02', 'PHY-03', 'PHY-04', 'PHY-05', 'PHY-06', 'PHY-07', 'PHY-08'], 'models': ['google/gemini-3.5-flash-lite', 'openai/gpt-5.4-nano-2026-03-17'], 'cost_usd': 0.274771, 'total_tokens': 890406}; cần 16\n",
+  "valid_raw_after_v2_stop": {
+    "final_extension_remaining20_v1.jsonl": {
+      "sha256": "4d3e9474ae295e184dc646797a20da036f91a37fe8465d7d02f3a3f79b7a6f04",
+      "bytes": 4486124,
+      "rows": 160,
+      "unique_keys": 160,
+      "errors": 0,
+      "cost_usd": 2.50495,
+      "total_tokens": 8208460
+    },
+    "legacy_full40_v1.jsonl": {
+      "sha256": "a2f810fc16b61df91e8f31a053d3a064c682ce8054b8d9b551e1be46a7b9759c",
+      "bytes": 216129,
+      "rows": 32,
+      "unique_keys": 32,
+      "errors": 0,
+      "cost_usd": 0.274771,
+      "total_tokens": 890406
+    }
+  },
+  "new_rows_so_far": 192,
+  "new_rows_remaining": 128,
+  "inference_calls_lost": 0,
+  "v3_activation": {
+    "file": "full40_orchestrator_resume_v3.py",
+    "sha256": "f45184fd11daef8e1fce24b1172d1c7b436edd7468e36ccb419ce7a2fb1e376f",
+    "registration_sha256": "7e1d22ca182c2b489052e60f8ea78a0cdc29f5a12f0ada1fbe4be71dc9af4ea7",
+    "preregistered_orchestrator_unchanged_sha256": "1c71b43804589d10332ee908659dd5b86e4db0e7f719a7a9ae4de61c775cc6e8",
+    "expected_skip_keys": 192,
+    "expected_existing_main_rows": 160,
+    "expected_existing_legacy_rows": 32
+  }
+}

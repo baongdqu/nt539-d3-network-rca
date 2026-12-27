@@ -1,0 +1,153 @@
+{
+  "schema": "arch-compare-full40-integrity-manifest-v1",
+  "generated_at_local": "2026-12-27T14:27:45.264303+07:00",
+  "generated_at_utc": "2026-12-27T07:27:45.264303+00:00",
+  "extension_prereg": {
+    "file": "full40_extension_preregistration_v1.json",
+    "sha256": "e36cc40f1855c41fcf3d23b5f12abb80960eeb6b7a788cc0be4b9049a8b36a5a",
+    "bytes": 13778
+  },
+  "orchestrator": {
+    "file": "full40_orchestrator.py",
+    "sha256": "1c71b43804589d10332ee908659dd5b86e4db0e7f719a7a9ae4de61c775cc6e8"
+  },
+  "execution_status": {
+    "file": "full40_orchestrator_status.json",
+    "sha256": "aa6d1523f5bd517f00a9c6df15441410a7845f1777618850daa3c546931e018f",
+    "schema": "arch-compare-full40-orchestrator-v1-resume-v4",
+    "stage": "all_chunks_complete",
+    "chunk_count": 10,
+    "script_sha256": "7170f7d2bb79199ede0cf1e388c6afac12580d4a8c555f853d090505c71fd128"
+  },
+  "resume_chain": [
+    {
+      "file": "full40_orchestrator.py",
+      "sha256": "1c71b43804589d10332ee908659dd5b86e4db0e7f719a7a9ae4de61c775cc6e8",
+      "role": "orchestrator gốc đã đăng ký; giữ nguyên, không tham gia lần chạy hoàn tất"
+    },
+    {
+      "file": "full40_orchestrator_resume_v2.py",
+      "sha256": "ff39c5bbb3be8a4f16dd43991c2b821c33bc146271bda45d1605465e05fc5868",
+      "registration_sha256": "437ba1aa37c9a07d751a809964ab2d26d156a6d5e9f1d03689546067b823b4de",
+      "role": "sửa đường dẫn đầu ra tuyệt đối và resume checkpoint; hoàn tất main160"
+    },
+    {
+      "file": "full40_orchestrator_resume_v3.py",
+      "sha256": "f45184fd11daef8e1fce24b1172d1c7b436edd7468e36ccb419ce7a2fb1e376f",
+      "registration_sha256": "7e1d22ca182c2b489052e60f8ea78a0cdc29f5a12f0ada1fbe4be71dc9af4ea7",
+      "role": "sửa riêng kỳ vọng legacy thành32 dòng/chunk; nạp checkpoint192 dòng nhưng dừng ở cổng ngân sách8 USD, chưa inference"
+    },
+    {
+      "file": "full40_orchestrator_resume_v4.py",
+      "sha256": "7170f7d2bb79199ede0cf1e388c6afac12580d4a8c555f853d090505c71fd128",
+      "registration_sha256": "c760641314c79f24b5016fa91853180d937da516a384f63b8fef58b553b0bab6",
+      "role": "kế thừa v3, chỉ hạ cổng khởi động resume xuống0,8 USD; chạy hoàn tất10 chunk"
+    }
+  ],
+  "sources": [
+    {
+      "label": "old_final20",
+      "file": "final_holdout20_v1.jsonl",
+      "rows": 160,
+      "sha256": "dbe9fca1a279ea58bef10cfbc3deaa364a9b226d09fe31d1dc561aedbc55612d",
+      "bytes": 4461506
+    },
+    {
+      "label": "new_main_remaining20",
+      "file": "final_extension_remaining20_v1.jsonl",
+      "rows": 160,
+      "sha256": "4d3e9474ae295e184dc646797a20da036f91a37fe8465d7d02f3a3f79b7a6f04",
+      "bytes": 4486124
+    },
+    {
+      "label": "new_legacy_full40",
+      "file": "legacy_full40_v1.jsonl",
+      "rows": 160,
+      "sha256": "af803eba32c8b51a4998aeddb54b4aea80f0248409ca6535af94b4626f2c35ce",
+      "bytes": 1085868
+    }
+  ],
+  "combined_raw": {
+    "file": "full40_six_systems_v1.jsonl",
+    "rows": 480,
+    "unique_keys": 480,
+    "errors": 0,
+    "sha256": "88a978b7ce536d188a080f2d2992c5c6f57ec6452a678d14f5eeadbbfa0811f8",
+    "bytes": 10033498
+  },
+  "combined_csv": {
+    "file": "full40_six_systems_v1.csv",
+    "data_rows": 480,
+    "lines_with_header": 481,
+    "sha256": "ad9c0311c4f8689368c16df69fedb3d43c48d4721b8651464c68898a4cb22964",
+    "bytes": 102939
+  },
+  "cells": [
+    {
+      "system": "oneshot",
+      "model": "openai/gpt-5.4-nano-2026-03-17",
+      "n": 40
+    },
+    {
+      "system": "oneshot",
+      "model": "google/gemini-3.5-flash-lite",
+      "n": 40
+    },
+    {
+      "system": "single_agent",
+      "model": "openai/gpt-5.4-nano-2026-03-17",
+      "n": 40
+    },
+    {
+      "system": "single_agent",
+      "model": "google/gemini-3.5-flash-lite",
+      "n": 40
+    },
+    {
+      "system": "multi_agent",
+      "model": "openai/gpt-5.4-nano-2026-03-17",
+      "n": 40
+    },
+    {
+      "system": "multi_agent",
+      "model": "google/gemini-3.5-flash-lite",
+      "n": 40
+    },
+    {
+      "system": "multi_agent_v2",
+      "model": "openai/gpt-5.4-nano-2026-03-17",
+      "n": 40
+    },
+    {
+      "system": "multi_agent_v2",
+      "model": "google/gemini-3.5-flash-lite",
+      "n": 40
+    },
+    {
+      "system": "multi_agent_v3_panel",
+      "model": "openai/gpt-5.4-nano-2026-03-17",
+      "n": 40
+    },
+    {
+      "system": "multi_agent_v3_panel",
+      "model": "google/gemini-3.5-flash-lite",
+      "n": 40
+    },
+    {
+      "system": "multi_agent_v4_relay",
+      "model": "openai/gpt-5.4-nano-2026-03-17",
+      "n": 40
+    },
+    {
+      "system": "multi_agent_v4_relay",
+      "model": "google/gemini-3.5-flash-lite",
+      "n": 40
+    }
+  ],
+  "raw_cost_sum_usd": 6.345362,
+  "new_rows": 320,
+  "new_raw_cost_sum_usd": 3.804903,
+  "source_rule": "original final20 rows + new main remaining20 rows + new legacy full40 rows; no historical/pilot row pooled",
+  "frozen_code_files_verified": 19,
+  "original_frozen_code_files_verified": 10
+}

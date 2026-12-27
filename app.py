@@ -10,6 +10,7 @@ import streamlit as st
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from src.agents.multi_agent import run_multi_agent
+from src.agents.multi_agent_v2 import run_multi_agent_v2
 from src.agents.oneshot import run_oneshot
 from src.agents.single_agent import run_single_agent
 from src.config import CHARTS_DIR, LAB_DIR, MAX_TOOL_CALLS, MODELS, RESULTS_DIR, ROUTER_COUNT, ROUTER_RANGE
@@ -297,7 +298,8 @@ st.markdown(
 ARCH_LABELS = {
     "oneshot": "One-Shot Full Dump",
     "single_agent": "Single-Agent ReAct",
-    "multi_agent": "Multi-Agent LangGraph",
+    "multi_agent": "Multi-Agent V1 (LangGraph)",
+    "multi_agent_v2": "Multi-Agent V2 (Evidence-Grounded)",
 }
 
 
@@ -312,7 +314,7 @@ st.markdown(
   <div class="acad-kicker">UIT – ĐHQG-HCM · NT539.R11 (AI Ứng Dụng Trong Mạng &amp; Truyền Thông) · Đề Tài D3 · Nhóm 15</div>
   <h1 class="acad-title">Single-Agent vs Multi-Agent Network Root Cause Analysis (RCA)</h1>
   <p class="acad-subtitle">
-    Nền tảng thực nghiệm so sánh công bằng ba kiến trúc chẩn đoán sự cố mạng tự động trên môi trường
+    Nền tảng thực nghiệm so sánh công bằng các kiến trúc chẩn đoán sự cố mạng tự động trên môi trường
     Containerlab + FRRouting 10.3.1 (mặc định 10 router R1–R10, 2 host H1–H2, 2 AS chạy OSPF + eBGP;
     bộ sinh topology hỗ trợ thêm quy mô 70 và 150 router).
   </p>
@@ -321,7 +323,7 @@ st.markdown(
     <span class="acad-pill">Core R1–R6: AS65001 ↔ AS65002 · mở rộng OSPF gắn vào anchor site</span>
     <span class="acad-pill">40 Clean Fault Cases (5 Categories)</span>
     <span class="acad-pill">7 Read-Only CLI Tools</span>
-    <span class="acad-pill">Fair Budget: MAX_TOOL_CALLS = {MAX_TOOL_CALLS}</span>
+    <span class="acad-pill">Fair Budget: MAX_TOOL_CALLS = {MAX_TOOL_CALLS} · V2 tách 10 khám phá + 2 kiểm chứng</span>
   </div>
 </div>
 """,
@@ -520,9 +522,10 @@ with tab_live:
     with col3:
         selected_systems = st.multiselect(
             "Kiến trúc so sánh:",
-            ["oneshot", "single_agent", "multi_agent"],
+            ["oneshot", "single_agent", "multi_agent", "multi_agent_v2"],
             default=["single_agent", "multi_agent"],
             format_func=lambda x: ARCH_LABELS.get(x, x),
+            help="Multi-Agent V2 là kiến trúc bằng chứng gốc đang thử nghiệm; bộ số liệu cũ vẫn là kết quả Multi-Agent V1.",
         )
 
     case = case_map[selected_label]
@@ -559,6 +562,7 @@ with tab_live:
                     "oneshot": run_oneshot,
                     "single_agent": run_single_agent,
                     "multi_agent": run_multi_agent,
+                    "multi_agent_v2": run_multi_agent_v2,
                 }
                 for sys_name in selected_systems:
                     st.write(f"Đang chạy `{ARCH_LABELS.get(sys_name, sys_name)}` với `{selected_model}`...")
@@ -620,8 +624,20 @@ with tab_live:
                 m1, m2, m3, m4 = st.columns(4)
                 m1.metric("Tokens", f"{res.total_tokens:,}")
                 m2.metric("Latency", f"{res.latency_s:.2f}s")
-                m3.metric("Tools", f"{res.tool_calls_count}/{MAX_TOOL_CALLS}")
+                m3.metric(
+                    "Tools (D+V)" if sys_name == "multi_agent_v2" else "Tools",
+                    f"{res.tool_calls_count}/{MAX_TOOL_CALLS}",
+                )
                 m4.metric("Cost", f"${res.cost_usd:.4f}")
+
+                if res.architecture_version == "multi_agent_v2":
+                    st.caption(
+                        f"🔎 V2 · Trạng thái kiểm chứng: **{res.verification_status}** "
+                        f"· Kết thúc: `{res.terminal_reason or '—'}` "
+                        f"· Khám phá: {res.discovery_tool_calls} · Kiểm chứng (lab): {res.verifier_tool_calls} "
+                        f"· Đọc/tìm sổ cục bộ: {res.verifier_local_reads} "
+                        f"· Bằng chứng gốc: {res.evidence_count} · Vòng kiểm chứng: {res.verifier_rounds}"
+                    )
 
                 if res.failure_modes:
                     st.warning(f"Failure Mode(s): `{', '.join(res.failure_modes)}`")
@@ -697,6 +713,10 @@ with tab_live:
 
                 with st.expander(f"CLI Tool Execution Trace ({len(res.tool_trace)} calls)", expanded=False):
                     st.json(res.tool_trace)
+
+                if res.architecture_version == "multi_agent_v2":
+                    with st.expander(f"Evidence Ledger — raw, append-only ({res.evidence_count} records)", expanded=False):
+                        st.json(res.evidence_ledger)
 
 with tab_bench:
     st.markdown(

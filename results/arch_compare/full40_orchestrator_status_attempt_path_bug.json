@@ -1,0 +1,93 @@
+{
+  "schema": "arch-compare-full40-orchestrator-v1",
+  "started_at_utc": "2026-12-27T04:30:11.672493+00:00",
+  "objective": "320 ô mới: 160 ô chính còn thiếu + 160 ô One-Shot/Multi-Agent V1; giữ nguyên artifact cũ",
+  "protected_before": {
+    "final20_raw": {
+      "path": "C:\\Users\\s3cr3t\\baongdqu@gmail.com\\( artificialintellience )\\& & & project _ uit ai ứng dụng - đồ án cuối kỳ\\results\\arch_compare\\final_holdout20_v1.jsonl",
+      "sha256": "dbe9fca1a279ea58bef10cfbc3deaa364a9b226d09fe31d1dc561aedbc55612d",
+      "bytes": 4461506
+    },
+    "final20_csv": {
+      "path": "C:\\Users\\s3cr3t\\baongdqu@gmail.com\\( artificialintellience )\\& & & project _ uit ai ứng dụng - đồ án cuối kỳ\\results\\arch_compare\\final_holdout20_v1.csv",
+      "sha256": "ad1f8abec7c373b23c1d1160f55836b301f9a382176c9989125661eae2ab3a01",
+      "bytes": 36903
+    },
+    "final20_prereg": {
+      "path": "C:\\Users\\s3cr3t\\baongdqu@gmail.com\\( artificialintellience )\\& & & project _ uit ai ứng dụng - đồ án cuối kỳ\\results\\arch_compare\\final_preregistration_v1.json",
+      "sha256": "471fab7db96faad512c73b8699ec1619e79c976b05f196090fe2795a98538b28",
+      "bytes": 8821
+    },
+    "ground_truth": {
+      "path": "C:\\Users\\s3cr3t\\baongdqu@gmail.com\\( artificialintellience )\\& & & project _ uit ai ứng dụng - đồ án cuối kỳ\\results\\ground_truth_40.json",
+      "sha256": "3f63906adee167795b85eaf70a0956190bad3a56641a19fdceca8fa74437f3f8",
+      "bytes": 22508
+    }
+  },
+  "script_sha256": "1c71b43804589d10332ee908659dd5b86e4db0e7f719a7a9ae4de61c775cc6e8",
+  "python": "C:\\Users\\s3cr3t\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+  "chunks": [
+    {
+      "label": "PHY-remaining",
+      "out": "final_extension_remaining20_v1.jsonl",
+      "started_utc": "2026-12-27T04:30:12.280714+00:00",
+      "finished_utc": "2026-12-27T04:44:23.500778+00:00",
+      "returncode": 0,
+      "expected_total": 32,
+      "summary": {
+        "rows": 0,
+        "errors": 0,
+        "unique_keys": 0,
+        "systems": [],
+        "cases": [],
+        "models": [],
+        "cost_usd": 0.0
+      },
+      "quota_before": {
+        "updatedAt": "2026-12-27T04:29:56.706504Z",
+        "used": 0.0049,
+        "total": 10,
+        "remaining": 9.9951,
+        "resetsAt": "2026-12-28T04:06:48.3718402Z",
+        "monthly_remaining": 29.5937
+      },
+      "quota_after": {
+        "updatedAt": "2026-12-27T04:43:56.362520Z",
+        "used": 0.4166,
+        "total": 10,
+        "remaining": 9.5834,
+        "resetsAt": "2026-12-28T04:06:48.3760422Z",
+        "monthly_remaining": 29.182
+      },
+      "proxy_daily_units_spent": 0.4117
+    }
+  ],
+  "stage": "failed",
+  "updated_at": "2026-12-27T04:44:23.514999+00:00",
+  "pid": 23324,
+  "quota": {
+    "updatedAt": "2026-12-27T04:29:56.706504Z",
+    "used": 0.0049,
+    "total": 10,
+    "remaining": 9.9951,
+    "resetsAt": "2026-12-28T04:06:48.3718402Z",
+    "monthly_remaining": 29.5937
+  },
+  "current_chunk": "PHY-remaining",
+  "current_out": "final_extension_remaining20_v1.jsonl",
+  "cmd": [
+    "C:\\Users\\s3cr3t\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-u",
+    "C:\\Users\\s3cr3t\\baongdqu@gmail.com\\( artificialintellience )\\& & & project _ uit ai ứng dụng - đồ án cuối kỳ\\scripts\\run_benchmark.py",
+    "--cases",
+    "PHY-01,PHY-03,PHY-05,PHY-06",
+    "--models",
+    "openai/gpt-5.4-nano-2026-03-17,google/gemini-3.5-flash-lite",
+    "--systems",
+    "single_agent,multi_agent_v2,multi_agent_v3_panel,multi_agent_v4_relay",
+    "--out",
+    "final_extension_remaining20_v1.jsonl"
+  ],
+  "last_chunk": "PHY-remaining",
+  "error": "Traceback (most recent call last):\n  File \"C:\\Users\\s3cr3t\\baongdqu@gmail.com\\( artificialintellience )\\& & & project _ uit ai ứng dụng - đồ án cuối kỳ\\results\\arch_compare\\full40_orchestrator.py\", line 260, in main\n    run_chunk(label, cases, MAIN_SYSTEMS, MAIN_OUT, expected_total=(i + 1) * 32)\n  File \"C:\\Users\\s3cr3t\\baongdqu@gmail.com\\( artificialintellience )\\& & & project _ uit ai ứng dụng - đồ án cuối kỳ\\results\\arch_compare\\full40_orchestrator.py\", line 213, in run_chunk\n    raise RuntimeError(f\"Thiếu/trùng dòng ở {out_name}: {after}; cần {expected_total}\")\nRuntimeError: Thiếu/trùng dòng ở final_extension_remaining20_v1.jsonl: {'rows': 0, 'errors': 0, 'unique_keys': 0, 'systems': [], 'cases': [], 'models': [], 'cost_usd': 0.0}; cần 32\n"
+}

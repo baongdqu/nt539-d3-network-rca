@@ -1,0 +1,161 @@
+{
+  "schema": "arch-compare-full40-final-verification-v1",
+  "status": "PASS",
+  "verified_at_local": "2026-12-27T14:37:53.682102+07:00",
+  "verified_at_utc": "2026-12-27T07:37:53.682102+00:00",
+  "branch": "main",
+  "head_commit": "66587f69e475e756e0b8ace927bc15df5f177631",
+  "committed": false,
+  "checks": {
+    "raw_old_final20_unchanged": true,
+    "raw_new_main_160": true,
+    "raw_new_legacy_160": true,
+    "combining_three_sources_exact_bytes": true,
+    "combined_sha_matches_manifest": true,
+    "csv_sha_matches_manifest": true,
+    "analyzer_source_sha": true,
+    "extra_source_sha": true,
+    "invoice_caveat_is_metadata_only": true,
+    "rows480_unique480_error0": true,
+    "v4_all_chunks_exit0": true,
+    "readme_links_report": true,
+    "report_mentions_tests_and_exploratory": true
+  },
+  "research_result": {
+    "rows": 480,
+    "unique_keys": 480,
+    "errors": 0,
+    "abstentions": 0,
+    "cells": 12,
+    "n_per_cell": 40,
+    "raw_cost_metadata_estimate_usd": 6.345362,
+    "new_rows": 320,
+    "new_cost_metadata_estimate_usd": 3.804903,
+    "total_tokens": 20639795,
+    "strict_gemini": {
+      "oneshot": 21,
+      "single_agent": 19,
+      "multi_agent": 17,
+      "multi_agent_v2": 16,
+      "multi_agent_v3_panel": 24,
+      "multi_agent_v4_relay": 28
+    },
+    "strict_nano": {
+      "oneshot": 13,
+      "single_agent": 6,
+      "multi_agent": 10,
+      "multi_agent_v2": 5,
+      "multi_agent_v3_panel": 7,
+      "multi_agent_v4_relay": 14
+    },
+    "primary_exploratory_caveat": "10 so sánh khám phá; tất cả Holm/Bonferroni >= 0.05; không xác nhận nhân quả; không holdout mù"
+  },
+  "tests": {
+    "passed": 45,
+    "breakdown": {
+      "test_arch_compare_analysis": 5,
+      "test_multi_agent_v2": 13,
+      "test_multi_agent_panel_relay": 12,
+      "test_project_offline_selected": 9,
+      "test_full40_artifacts": 6
+    },
+    "lab_dependent_project_tests_not_rerun": [
+      "test_oneshot_collect_full_dump",
+      "test_tools_and_lab_health"
+    ],
+    "py_compile_helpers": 5,
+    "py_compile_exit": 0
+  },
+  "fingerprints": [
+    {
+      "path": "results/arch_compare/REPORT_FULL40_SIX_SYSTEMS.md",
+      "bytes": 40639,
+      "sha256": "ff7acd6425fec4fccd9395d900c375817314ef30b9f1fb38283f4a0403f74d9e"
+    },
+    {
+      "path": "README.md",
+      "bytes": 39261,
+      "sha256": "90925352a832e8e897c996dd39acfdd97b57647c4b5c9df37a98a7fc5974a7d7"
+    },
+    {
+      "path": "results/arch_compare/full40_six_systems_v1_manifest.json",
+      "bytes": 5153,
+      "sha256": "e1b8cc53749884ce95a7586390bce90c6808e006c00f42657fd3631b03899ded"
+    },
+    {
+      "path": "results/arch_compare/full40_six_systems_v1.jsonl",
+      "bytes": 10033498,
+      "sha256": "88a978b7ce536d188a080f2d2992c5c6f57ec6452a678d14f5eeadbbfa0811f8"
+    },
+    {
+      "path": "results/arch_compare/full40_six_systems_v1.csv",
+      "bytes": 102939,
+      "sha256": "ad9c0311c4f8689368c16df69fedb3d43c48d4721b8651464c68898a4cb22964"
+    },
+    {
+      "path": "results/arch_compare/full40_six_systems_v1_analysis/summary.json",
+      "bytes": 200419,
+      "sha256": "c4562f02795101d750cb8f39535e95a98cde6643687859e7bdbb8cf4416ce27c"
+    },
+    {
+      "path": "results/arch_compare/full40_extra_stats.json",
+      "bytes": 38636,
+      "sha256": "39ccb3432165c54d86cc9de78b545e0677ea7fe313fc3ad9a7ef2f867a05980e"
+    },
+    {
+      "path": "results/arch_compare/full40_orchestrator_status.json",
+      "bytes": 25828,
+      "sha256": "aa6d1523f5bd517f00a9c6df15441410a7845f1777618850daa3c546931e018f"
+    },
+    {
+      "path": "results/arch_compare/full40_extension_preregistration_v1.json",
+      "bytes": 13778,
+      "sha256": "e36cc40f1855c41fcf3d23b5f12abb80960eeb6b7a788cc0be4b9049a8b36a5a"
+    },
+    {
+      "path": "results/arch_compare/full40_extension_registration_receipt.json",
+      "bytes": 803,
+      "sha256": "a9fdeb030f9b376fbbccdd92cab16db242a920a567e0f4cba0645419f3e1886b"
+    },
+    {
+      "path": "results/arch_compare/full40_resume_v4_registration.json",
+      "bytes": 2717,
+      "sha256": "c760641314c79f24b5016fa91853180d937da516a384f63b8fef58b553b0bab6"
+    },
+    {
+      "path": "results/arch_compare/finalize_full40.py",
+      "bytes": 13027,
+      "sha256": "7c6ba9a3da2a084f4fd4b08a6a34ae918c7e7ccfc92ba36d65394618be667cdd"
+    },
+    {
+      "path": "results/arch_compare/full40_extra_stats.py",
+      "bytes": 11050,
+      "sha256": "d5628087c8a806ea2c509980050141f86245089826db740c189e281e0c426c20"
+    },
+    {
+      "path": "tests/test_full40_artifacts.py",
+      "bytes": 9749,
+      "sha256": "87c0bd2dda459b610951dead1ddc988f51972d90051cf3b31d6446d700cd30d0"
+    },
+    {
+      "path": "results/arch_compare/full40_finalize.log",
+      "bytes": 680,
+      "sha256": "7df24525a46914826eb85b29f67df9b04923ef5a4b8e1e5007636a4295d8e137"
+    },
+    {
+      "path": "results/arch_compare/full40_analyzer.log",
+      "bytes": 7752,
+      "sha256": "0fbd4287c305ccc6659cc0e305f27202566c759f783ee941fcb77d29b6d08e64"
+    },
+    {
+      "path": "results/arch_compare/full40_extra_stats.log",
+      "bytes": 2106,
+      "sha256": "cdfa42d216382992de08016e807d84cea5e1327911d82d86c68a46d3f355097e"
+    },
+    {
+      "path": "results/arch_compare/full40_orchestrator.log",
+      "bytes": 75430,
+      "sha256": "0a4daf699c992c71784c50568cd5880e1592de95ef125ae9364887d2d0246a2e"
+    }
+  ]
+}

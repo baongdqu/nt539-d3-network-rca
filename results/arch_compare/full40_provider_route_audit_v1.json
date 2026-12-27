@@ -1,0 +1,122 @@
+{
+  "schema": "arch-compare-full40-provider-route-audit-v1",
+  "recorded_at_local": "2026-12-26T23:31:51.276242+07:00",
+  "recorded_at_utc": "2026-12-26T16:31:51.276242+00:00",
+  "purpose": "Người dùng cho phép xem xét API rẻ hơn (OpenCode Go/MartLLM), rồi chốt tiếp tục Kaggle proxy. Không có ô kết quả mở rộng nào được sinh bởi bất kỳ tuyến thử nghiệm nào.",
+  "extension_rows_generated_before_decision": 0,
+  "candidates": {
+    "opencode_go": {
+      "accessible_account_usage_snapshot": {
+        "rolling": {
+          "status": "ok",
+          "percent": 4,
+          "resetsAt": "2026-12-26T17:42:11.000Z"
+        },
+        "weekly": {
+          "status": "ok",
+          "percent": 74,
+          "resetsAt": "2026-12-28T00:00:00.000Z"
+        },
+        "monthly": {
+          "status": "ok",
+          "percent": 53,
+          "resetsAt": "2027-01-18T02:30:33.000Z"
+        }
+      },
+      "catalog_models": 42,
+      "gpt-5.4-nano-present": false,
+      "gemini-3.5-flash-lite-present": false,
+      "usable_for_locked_models": false,
+      "reason": "Cả catalog công khai và danh sách riêng của tài khoản đều không có hai model đích; không thay model khác vì sẽ phá so sánh."
+    },
+    "opencode_console": {
+      "credential_available": true,
+      "catalog_models": 40,
+      "exact_targets_present": true,
+      "locked_model_ids": [
+        "gpt-5.4-nano",
+        "gemini-3.5-flash-lite"
+      ],
+      "published_provider_prices_usd_per_1m": {
+        "gpt-5.4-nano": {
+          "input": 0.2,
+          "output": 1.25
+        },
+        "gemini-3.5-flash-lite": {
+          "input": 0.3,
+          "output": 2.5
+        }
+      },
+      "minimal_native_probe": {
+        "gpt-5.4-nano": {
+          "http": 402,
+          "billing_source": "balance",
+          "balance_empty": true
+        },
+        "gemini-3.5-flash-lite": {
+          "http": 402,
+          "billing_source": "balance",
+          "balance_empty": true
+        }
+      },
+      "usable_for_locked_models": false,
+      "reason": "Số dư Console bằng 0; lời gọi tối thiểu bị từ chối trước khi sinh token. Không tự nạp tiền hoặc mua credit."
+    },
+    "martllm": {
+      "local_credentials_found": false,
+      "public_published_gemini_usd_per_1m": {
+        "input": 0.27,
+        "output": 2.25
+      },
+      "gemini_model_page_found": true,
+      "gpt5.4_nano_current_catalog_entry_found": false,
+      "usable_for_locked_models": false,
+      "reason": "Không có key/credential MartLLM trên máy; catalog hiện tại không xác nhận GPT-5.4 Nano. Không tự đăng ký/nạp tiền."
+    }
+  },
+  "selected_route": "kaggle_proxy_existing",
+  "user_decision": "thôi cứ sử dụng kaggle proxy đi",
+  "kaggle_proxy": {
+    "base_url": "http://127.0.0.1:8789/v1",
+    "existing_proxy_process_unchanged": true,
+    "cost_metadata_rates_usd_per_1m": {
+      "openai/gpt-5.4-nano-2026-03-17": [
+        0.2,
+        1.25
+      ],
+      "google/gemini-3.5-flash-lite": [
+        0.3,
+        2.5
+      ]
+    },
+    "quota_snapshot": {
+      "ok": true,
+      "periods": {
+        "daily": {
+          "used": 9.5981,
+          "total": 10,
+          "remaining": 0.4019,
+          "percent": 95.98,
+          "remainingPercent": 4.02,
+          "resetsAt": "2026-12-27T04:06:46.5561429Z"
+        },
+        "monthly": {
+          "used": 70.2891,
+          "total": 100,
+          "remaining": 29.7109,
+          "percent": 70.29,
+          "remainingPercent": 29.71,
+          "resetsAt": "2027-01-11T23:44:40.1681465Z"
+        }
+      }
+    },
+    "note": "Metadata cost_usd của runner là ước tính theo bảng giá cấu hình, không phải hóa đơn trực tiếp."
+  },
+  "resume": {
+    "original_orchestrator_unchanged_sha256": "1c71b43804589d10332ee908659dd5b86e4db0e7f719a7a9ae4de61c775cc6e8",
+    "original_prereg_unchanged_sha256": "e36cc40f1855c41fcf3d23b5f12abb80960eeb6b7a788cc0be4b9049a8b36a5a",
+    "stale_lock_removed_after_pid_verification": true,
+    "no_extra_model_token_charged_during_audit": true,
+    "judgment_at_that_time": "Các tuyến thay thế không gọi được đúng hai model; tiếp tục Kaggle theo xác nhận của người dùng."
+  }
+}

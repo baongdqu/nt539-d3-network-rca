@@ -64,7 +64,7 @@ def tool_show_running_config(node: str, section: str = "all") -> str:
             node,
             ["sh", "-c", 'echo "[running-config]"; vtysh -c "show running-config"; echo ""; echo "[iptables]"; iptables -L -n -v --line-numbers'],
         )
-        return f"[running-config + iptables on {node} | rc={rc}]\n{_truncate(out, 3600)}"
+        return f"[running-config + iptables on {node} | rc={rc}]\n{_truncate(out, 12000)}"
     rc, out = vtysh_exec(node, "show running-config")
     if sec in ("ospf", "bgp", "interface"):
         lines = out.splitlines()
@@ -91,9 +91,19 @@ def tool_check_interface_status(node: str, iface: str = "all") -> str:
     link_cmd = "ip -s link show" if iface == "all" else f"ip -s link show dev {iface.strip()}"
     rc, out = docker_exec(
         node,
-        ["sh", "-c", f'echo "-- ip -o addr --"; ip -o addr show; echo "-- ip -s link --"; {link_cmd}; echo "-- tc qdisc --"; tc qdisc show'],
+        [
+            "sh",
+            "-c",
+            # Hosts do not ship tc; keep their data-plane report useful instead
+            # of turning the missing optional utility into a tool-level rc=127.
+            f'echo "-- ip -o addr --"; ip -o addr show; echo "-- ip -s link --"; {link_cmd}; '
+            'echo "-- tc qdisc --"; if command -v tc >/dev/null 2>&1; then tc qdisc show; '
+            'else echo "tc not installed on this node"; fi',
+        ],
     )
-    return f"[interface status on {node} ({iface}) | rc={rc}]\n{_truncate(out, 3400)}"
+    # Keep the complete data-plane report. The old 3400-char cap cut off
+    # eth1's link state on R1 in the healthy 10-router lab.
+    return f"[interface status on {node} ({iface}) | rc={rc}]\n{_truncate(out, 12000)}"
 
 
 TOOL_MAP: Dict[str, Callable[..., str]] = {

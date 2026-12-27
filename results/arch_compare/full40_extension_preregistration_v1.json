@@ -1,0 +1,327 @@
+{
+  "schema": "arch-compare-full40-extension-preregistration-v1",
+  "recorded_at_local": "2026-12-26T23:21:30.608055+07:00",
+  "recorded_at_utc": "2026-12-26T16:21:30.608055+00:00",
+  "status": "REGISTERED BEFORE ANY EXTENSION ROW WAS GENERATED. Completeness extension after observing final20; not an independent holdout confirmation.",
+  "requester_intent": "Người dùng yêu cầu kiểm chứng đầy đủ hết các phiên bản AI đã nêu, sau khi được thông báo final chỉ bao phủ 20/40 ca và One-Shot/Multi-Agent V1 chưa vào giao thức final.",
+  "predecessor": {
+    "final_preregistration_v1": {
+      "path": "results/arch_compare/final_preregistration_v1.json",
+      "sha256": "471fab7db96faad512c73b8699ec1619e79c976b05f196090fe2795a98538b28"
+    },
+    "final_holdout20_v1_jsonl": {
+      "path": "results/arch_compare/final_holdout20_v1.jsonl",
+      "sha256": "dbe9fca1a279ea58bef10cfbc3deaa364a9b226d09fe31d1dc561aedbc55612d",
+      "bytes": 4461506,
+      "rows": 160
+    },
+    "final_holdout20_v1_csv": {
+      "path": "results/arch_compare/final_holdout20_v1.csv",
+      "sha256": "ad1f8abec7c373b23c1d1160f55836b301f9a382176c9989125661eae2ab3a01",
+      "bytes": 36903
+    },
+    "report_final_holdout20": {
+      "path": "results/arch_compare/REPORT_FINAL_HOLDOUT20.md",
+      "sha256": "178624eb3e52c35321c19e0beed48122c6d9d2ad72440bd9bfb631ae18bb243a"
+    },
+    "ground_truth_40": {
+      "path": "results/ground_truth_40.json",
+      "sha256": "3f63906adee167795b85eaf70a0956190bad3a56641a19fdceca8fa74437f3f8",
+      "cases": 40
+    },
+    "rule": "Không ghi đè, không sửa, không trộn lại các tệp này. Chỉ đọc chúng như lát cắt lịch sử đã khóa."
+  },
+  "scope": {
+    "dataset": "Toàn bộ 40 ca ground truth hiện hành N10: 8 ca mỗi category × 5 categories.",
+    "models": [
+      "openai/gpt-5.4-nano-2026-03-17",
+      "google/gemini-3.5-flash-lite"
+    ],
+    "all_cases": [
+      "PHY-01",
+      "PHY-02",
+      "PHY-03",
+      "PHY-04",
+      "PHY-05",
+      "PHY-06",
+      "PHY-07",
+      "PHY-08",
+      "OSPF-01",
+      "OSPF-02",
+      "OSPF-03",
+      "OSPF-04",
+      "OSPF-05",
+      "OSPF-06",
+      "OSPF-07",
+      "OSPF-08",
+      "BGP-01",
+      "BGP-02",
+      "BGP-03",
+      "BGP-04",
+      "BGP-05",
+      "BGP-06",
+      "BGP-07",
+      "BGP-08",
+      "ACL-01",
+      "ACL-02",
+      "ACL-03",
+      "ACL-04",
+      "ACL-05",
+      "ACL-06",
+      "ACL-07",
+      "ACL-08",
+      "IFACE-01",
+      "IFACE-02",
+      "IFACE-03",
+      "IFACE-04",
+      "IFACE-05",
+      "IFACE-06",
+      "IFACE-07",
+      "IFACE-08"
+    ],
+    "existing_frozen_observations": {
+      "file": "final_holdout20_v1.jsonl",
+      "rows": 160,
+      "cases": [
+        "ACL-02",
+        "ACL-04",
+        "ACL-05",
+        "ACL-07",
+        "BGP-02",
+        "BGP-03",
+        "BGP-07",
+        "BGP-08",
+        "IFACE-02",
+        "IFACE-05",
+        "IFACE-06",
+        "IFACE-08",
+        "OSPF-01",
+        "OSPF-02",
+        "OSPF-04",
+        "OSPF-07",
+        "PHY-02",
+        "PHY-04",
+        "PHY-07",
+        "PHY-08"
+      ],
+      "systems": [
+        "single_agent",
+        "multi_agent_v2",
+        "multi_agent_v3_panel",
+        "multi_agent_v4_relay"
+      ],
+      "per_cell_n": 20
+    },
+    "new_main_extension": {
+      "file": "final_extension_remaining20_v1.jsonl",
+      "rows": 160,
+      "cases": [
+        "PHY-01",
+        "PHY-03",
+        "PHY-05",
+        "PHY-06",
+        "OSPF-03",
+        "OSPF-05",
+        "OSPF-06",
+        "OSPF-08",
+        "BGP-01",
+        "BGP-04",
+        "BGP-05",
+        "BGP-06",
+        "ACL-01",
+        "ACL-03",
+        "ACL-06",
+        "ACL-08",
+        "IFACE-01",
+        "IFACE-03",
+        "IFACE-04",
+        "IFACE-07"
+      ],
+      "systems": [
+        "single_agent",
+        "multi_agent_v2",
+        "multi_agent_v3_panel",
+        "multi_agent_v4_relay"
+      ],
+      "cases_per_category": 4,
+      "per_cell_n": 20
+    },
+    "new_legacy_extension": {
+      "file": "legacy_full40_v1.jsonl",
+      "rows": 160,
+      "cases": [
+        "PHY-01",
+        "PHY-02",
+        "PHY-03",
+        "PHY-04",
+        "PHY-05",
+        "PHY-06",
+        "PHY-07",
+        "PHY-08",
+        "OSPF-01",
+        "OSPF-02",
+        "OSPF-03",
+        "OSPF-04",
+        "OSPF-05",
+        "OSPF-06",
+        "OSPF-07",
+        "OSPF-08",
+        "BGP-01",
+        "BGP-02",
+        "BGP-03",
+        "BGP-04",
+        "BGP-05",
+        "BGP-06",
+        "BGP-07",
+        "BGP-08",
+        "ACL-01",
+        "ACL-02",
+        "ACL-03",
+        "ACL-04",
+        "ACL-05",
+        "ACL-06",
+        "ACL-07",
+        "ACL-08",
+        "IFACE-01",
+        "IFACE-02",
+        "IFACE-03",
+        "IFACE-04",
+        "IFACE-05",
+        "IFACE-06",
+        "IFACE-07",
+        "IFACE-08"
+      ],
+      "systems": [
+        "oneshot",
+        "multi_agent"
+      ],
+      "per_cell_n": 40,
+      "note": "One-Shot Dump và Multi-Agent V1 (legacy LangGraph Planner/Investigator/Verifier) theo mã hiện hành; kết quả lịch sử N10/6-router/N70/N150 không được trộn vào."
+    },
+    "combined_completeness_matrix": {
+      "file": "full40_six_systems_v1.jsonl",
+      "rows": 480,
+      "systems": 6,
+      "models": 2,
+      "cases": 40,
+      "cells": 12,
+      "per_cell_n": 40
+    },
+    "development_exposure_of_new_remaining_cases": {
+      "never_in_arch_compare_dev_or_final": [
+        "PHY-05",
+        "PHY-06",
+        "OSPF-05",
+        "OSPF-08",
+        "BGP-04",
+        "BGP-05",
+        "ACL-01",
+        "ACL-06",
+        "ACL-08",
+        "IFACE-04",
+        "IFACE-07"
+      ],
+      "seen_in_earlier_arch_compare_pilot_or_smoke": [
+        "PHY-01",
+        "PHY-03",
+        "OSPF-03",
+        "OSPF-06",
+        "BGP-01",
+        "BGP-06",
+        "ACL-03",
+        "IFACE-01",
+        "IFACE-03"
+      ],
+      "scope_note": "Full40 là kiểm chứng hoàn chỉnh/độ phủ, không phải holdout mù hoàn toàn; V1–V4 được phát triển với pilot/smoke trên 9 ca nay nằm trong phần bổ sung. One-Shot và V1 cũng có lịch sử N10 riêng; kết quả mới là một lần chạy độc lập theo mã khóa hiện tại."
+    },
+    "blinding_note": "Đã biết kết quả final20 của bốn hệ chính và kết quả lịch sử N10 của OneShot/Single/MultiV1. Người thiết kế không mù với các thông tin đó; do đó phần mở rộng là exploratory descriptive, không phải xác nhận tiền nghiệm độc lập."
+  },
+  "hypotheses_and_estimands": {
+    "primary_question": "Trên đủ 40 ca, mỗi hệ trong sáu hệ đạt strict joint accuracy nào theo từng model, và các hệ multi-agent V1–V4 khác Single-Agent ra sao theo cặp?",
+    "exploratory_candidates_vs_single": [
+      "oneshot",
+      "multi_agent",
+      "multi_agent_v2",
+      "multi_agent_v3_panel",
+      "multi_agent_v4_relay"
+    ],
+    "comparisons": "5 ứng viên × 2 model = 10 so sánh cặp với Single-Agent trên n=40 cặp/model; báo cáo riêng V1–V4 (8 so sánh multi-agent) và One-Shot như comparator bổ sung.",
+    "not_claimed": [
+      "Không tuyên bố toàn bộ 40 ca là holdout mù sạch sau khi đã thấy final20.",
+      "Không thay thế hay viết lại kết quả final holdout20 đã khóa.",
+      "p lớn/không đạt ngưỡng không chứng minh tương đương.",
+      "Không suy rộng ngoài hai model, lab N10 mô phỏng, một lần chạy/ô."
+    ]
+  },
+  "protocol": {
+    "runner": "python scripts/run_benchmark.py --cases <chunk> --models <2 model cố định> --systems <...> --out <tệp mới trong results/>",
+    "same_code": true,
+    "temperature": 0.0,
+    "max_tool_calls": 12,
+    "chunking": {
+      "main": "5 category chunks × 4 ca; mỗi invocation ghi tiếp 32 hàng vào final_extension_remaining20_v1.jsonl",
+      "legacy": "5 category chunks × 8 ca; mỗi invocation ghi tiếp 16 hàng vào legacy_full40_v1.jsonl"
+    },
+    "integrity": "Sau từng invocation: exit 0; đủ dòng cộng dồn; 0 error; 0 khóa trùng; đúng systems/models; SHA các tệp khóa không đổi.",
+    "evaluator": "Giữ nguyên src/evaluator.py: strict = đúng faulty_device AND đúng fault_category. evidence_backed_correct = strict với hệ tool; riêng oneshot định nghĩa bằng strict vì không có tool_trace. Điểm không chấm subcategory/explanation/fix."
+  },
+  "metrics": {
+    "primary": "strict_joint_correct trên n=40 ca/model/hệ.",
+    "secondary": [
+      "top1_device_correct",
+      "root_cause_correct",
+      "evidence_backed_correct",
+      "paired risk difference pp",
+      "McNemar exact two-sided p chưa hiệu chỉnh",
+      "Newcombe 95% CI cho paired difference",
+      "Wilson 95% CI cho tỷ lệ",
+      "token",
+      "cost_usd ước tính từ bảng giá cấu hình",
+      "latency_s tường",
+      "tool_calls_count",
+      "hit_cutoff",
+      "verification_status/terminal_reason khi có"
+    ],
+    "multiplicity": "10 so sánh khám phá (gồm cả OneShot); báo cáo p thô và Holm/Bonferroni ở mức khám phá. V1–V4 với Single là 8 so sánh. Không tuyên bố xác nhận.",
+    "resources_caveat": "OneShot nhận full dump dựng sẵn dùng chung cho một lần gọi; thời gian thu thập dump và chi phí chuẩn bị không nằm trong latency/cost của từng dòng OneShot. Token/cost là metadata ước tính, không phải hoá đơn. Legacy V1 có trường telemetry mới để trống/0 theo schema tương thích; không suy diễn cơ chế từ nhãn failure heuristic."
+  },
+  "budget_and_waiting": {
+    "quota_at_registration": "Xem registration_receipt hoặc orchestrator log; proxy local cho biết ngày đã gần hết, reset kế tiếp 2026-12-27T04:06:46Z (11:06:46 +07).",
+    "rule": "Không vượt quota, không đổi model/nhà cung cấp, không dùng nguồn trả phí khác. Chờ quota ngày được reset; trước mỗi chunk kiểm tra số dư và chỉ khởi chạy khi đủ dư địa theo chi tiêu proxy quan sát được.",
+    "interruption_rule": "Nếu quota/hạ tầng ngắt: giữ mọi dòng đã ghi, không xóa/không thay bằng ca khác; resume chỉ các khóa còn thiếu. Nếu không đủ thời gian/quota, báo cáo phần hoàn tất và phần thiếu rõ ràng, không nội suy."
+  },
+  "stopping_rule": "Chạy đúng 320 ô mới theo kế hoạch (160 chính + 160 legacy) trừ khi bị ngắt bất khả kháng; không dừng sớm theo kết quả. Đủ raw mới → hợp nhất 480 dòng thành bản phân tích riêng, chạy analyzer gốc, kiểm hash và báo cáo.",
+  "final_outputs": {
+    "main_extension_raw": "results/arch_compare/final_extension_remaining20_v1.jsonl",
+    "legacy_extension_raw": "results/arch_compare/legacy_full40_v1.jsonl",
+    "combined_raw": "results/arch_compare/full40_six_systems_v1.jsonl",
+    "analysis_dir": "results/arch_compare/full40_six_systems_v1_analysis/",
+    "report": "results/arch_compare/REPORT_FULL40_SIX_SYSTEMS.md",
+    "orchestrator": "results/arch_compare/full40_orchestrator.py",
+    "orchestrator_log": "results/arch_compare/full40_orchestrator.log",
+    "registration_receipt": "results/arch_compare/full40_extension_registration_receipt.json"
+  },
+  "code_sha256": {
+    "scripts/analyze_arch_compare.py": "6eb757c9e43391e86154945cc74441b5e2d6de7244d1c412dc58e4596495afa2",
+    "scripts/run_benchmark.py": "bcdc64d3adeb291fe8eb4d80688ac24c07ddb901f44d7be16a46b150109b3a75",
+    "src/agents/__init__.py": "292e5568623e68f22bdeb569fc3930b8d353b6e7c21d48a85360bd82e4ec9413",
+    "src/agents/evidence.py": "732f294efbb969ea7dcaea0a700802e0c36bd6b6135cdc690d8cadd73b5b319b",
+    "src/agents/multi_agent.py": "c9d073c9fbc2e593974f317d2e1747b430921c8aff69363e12f81848491f600c",
+    "src/agents/multi_agent_v2.py": "7824eaa88d379f46779bad7831ba1f7d07a911134736f0b05112f905e326b208",
+    "src/agents/multi_agent_v3_panel.py": "5d93637c11693559dfc53a2dbaf6c5912443dbf5a814de18a657f523915da38e",
+    "src/agents/multi_agent_v4_relay.py": "8ee90927a9cb34dfb8dae089e38d64dc9987b09632f2fec358455cc390fef4bf",
+    "src/agents/oneshot.py": "b183824f70062c6bc19beba32c94e6d6c5f780ce28ddb389d39f8aad22fddf97",
+    "src/agents/single_agent.py": "d8a08e7f8f8f2b8235c99c382042f6a9bf569bd655cdc089dcafffc91c43a453",
+    "src/agents/team_common.py": "0cb0eb091626834c72c1a48fa8cdfe6a00e1a05ac9ec1fd7bacdc3d17d372b67",
+    "src/config.py": "fcc04752020614cba20fa4dc556f6ace91fd497c4e490a30a3a5d27c58291df7",
+    "src/evaluator.py": "358a87ee785d372be1577fea7858abff447ce6679e6c71f2e6fabf9c2e22630d",
+    "src/faults.py": "da955fc7aae51e786e20ba61c4cc45e25b6ab510dddcaeedb82aaad2871d0711",
+    "src/lab_exec.py": "1b35c6ceadaa714350d39614f3646e530cc1932ecabcbebd19e1fa9506ccef77",
+    "src/llm.py": "80fda6a355ddebc83596f04350750f439a0b82360d666abb0c6fce66c2d2f8a4",
+    "src/schemas.py": "97d84b46be3207a0a6cd496771260cb3258808f5b52991b289c95ab437bbf929",
+    "src/tools.py": "b9a1e7a78b20c9974f25860612da5796cdf5dc9c759bb42b4c0e315f418e0423",
+    "src/topology_gen.py": "e03a42c700610691df7e82c5fbf637bc7303fd22e2e9a048e202090349c52aa9"
+  },
+  "orchestrator_sha256": "1c71b43804589d10332ee908659dd5b86e4db0e7f719a7a9ae4de61c775cc6e8",
+  "ground_truth_sha256": "3f63906adee167795b85eaf70a0956190bad3a56641a19fdceca8fa74437f3f8"
+}

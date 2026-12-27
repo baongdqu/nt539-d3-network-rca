@@ -1,0 +1,920 @@
+{
+  "schema": "arch-compare-full40-orchestrator-v1-resume-v4",
+  "started_at_utc": "2026-12-27T06:24:50.776205+00:00",
+  "objective": "320 ô mới: 160 ô chính còn thiếu + 160 ô One-Shot/Multi-Agent V1; giữ nguyên artifact cũ",
+  "protected_before": {
+    "final20_raw": {
+      "path": "C:\\Users\\s3cr3t\\baongdqu@gmail.com\\( artificialintellience )\\& & & project _ uit ai ứng dụng - đồ án cuối kỳ\\results\\arch_compare\\final_holdout20_v1.jsonl",
+      "sha256": "dbe9fca1a279ea58bef10cfbc3deaa364a9b226d09fe31d1dc561aedbc55612d",
+      "bytes": 4461506
+    },
+    "final20_csv": {
+      "path": "C:\\Users\\s3cr3t\\baongdqu@gmail.com\\( artificialintellience )\\& & & project _ uit ai ứng dụng - đồ án cuối kỳ\\results\\arch_compare\\final_holdout20_v1.csv",
+      "sha256": "ad1f8abec7c373b23c1d1160f55836b301f9a382176c9989125661eae2ab3a01",
+      "bytes": 36903
+    },
+    "final20_prereg": {
+      "path": "C:\\Users\\s3cr3t\\baongdqu@gmail.com\\( artificialintellience )\\& & & project _ uit ai ứng dụng - đồ án cuối kỳ\\results\\arch_compare\\final_preregistration_v1.json",
+      "sha256": "471fab7db96faad512c73b8699ec1619e79c976b05f196090fe2795a98538b28",
+      "bytes": 8821
+    },
+    "ground_truth": {
+      "path": "C:\\Users\\s3cr3t\\baongdqu@gmail.com\\( artificialintellience )\\& & & project _ uit ai ứng dụng - đồ án cuối kỳ\\results\\ground_truth_40.json",
+      "sha256": "3f63906adee167795b85eaf70a0956190bad3a56641a19fdceca8fa74437f3f8",
+      "bytes": 22508
+    }
+  },
+  "script_sha256": "7170f7d2bb79199ede0cf1e388c6afac12580d4a8c555f853d090505c71fd128",
+  "preregistered_orchestrator_sha256": "1c71b43804589d10332ee908659dd5b86e4db0e7f719a7a9ae4de61c775cc6e8",
+  "resume_v2_sha256": "ff39c5bbb3be8a4f16dd43991c2b821c33bc146271bda45d1605465e05fc5868",
+  "resume_v3_sha256": "f45184fd11daef8e1fce24b1172d1c7b436edd7468e36ccb419ce7a2fb1e376f",
+  "pre_existing_checkpoints": {
+    "main": {
+      "label": "main",
+      "path": "C:\\Users\\s3cr3t\\baongdqu@gmail.com\\( artificialintellience )\\& & & project _ uit ai ứng dụng - đồ án cuối kỳ\\results\\arch_compare\\final_extension_remaining20_v1.jsonl",
+      "rows": 160,
+      "unique_keys": 160,
+      "errors": 0,
+      "sha256": "4d3e9474ae295e184dc646797a20da036f91a37fe8465d7d02f3a3f79b7a6f04",
+      "bytes": 4486124,
+      "cases": [
+        "ACL-01",
+        "ACL-03",
+        "ACL-06",
+        "ACL-08",
+        "BGP-01",
+        "BGP-04",
+        "BGP-05",
+        "BGP-06",
+        "IFACE-01",
+        "IFACE-03",
+        "IFACE-04",
+        "IFACE-07",
+        "OSPF-03",
+        "OSPF-05",
+        "OSPF-06",
+        "OSPF-08",
+        "PHY-01",
+        "PHY-03",
+        "PHY-05",
+        "PHY-06"
+      ],
+      "systems": [
+        "multi_agent_v2",
+        "multi_agent_v3_panel",
+        "multi_agent_v4_relay",
+        "single_agent"
+      ],
+      "models": [
+        "google/gemini-3.5-flash-lite",
+        "openai/gpt-5.4-nano-2026-03-17"
+      ],
+      "cell_counts": {
+        "multi_agent_v2 | google/gemini-3.5-flash-lite": 20,
+        "multi_agent_v2 | openai/gpt-5.4-nano-2026-03-17": 20,
+        "multi_agent_v3_panel | google/gemini-3.5-flash-lite": 20,
+        "multi_agent_v3_panel | openai/gpt-5.4-nano-2026-03-17": 20,
+        "multi_agent_v4_relay | google/gemini-3.5-flash-lite": 20,
+        "multi_agent_v4_relay | openai/gpt-5.4-nano-2026-03-17": 20,
+        "single_agent | google/gemini-3.5-flash-lite": 20,
+        "single_agent | openai/gpt-5.4-nano-2026-03-17": 20
+      }
+    },
+    "legacy": {
+      "label": "legacy",
+      "path": "C:\\Users\\s3cr3t\\baongdqu@gmail.com\\( artificialintellience )\\& & & project _ uit ai ứng dụng - đồ án cuối kỳ\\results\\arch_compare\\legacy_full40_v1.jsonl",
+      "rows": 32,
+      "unique_keys": 32,
+      "errors": 0,
+      "sha256": "a2f810fc16b61df91e8f31a053d3a064c682ce8054b8d9b551e1be46a7b9759c",
+      "bytes": 216129,
+      "cases": [
+        "PHY-01",
+        "PHY-02",
+        "PHY-03",
+        "PHY-04",
+        "PHY-05",
+        "PHY-06",
+        "PHY-07",
+        "PHY-08"
+      ],
+      "systems": [
+        "multi_agent",
+        "oneshot"
+      ],
+      "models": [
+        "google/gemini-3.5-flash-lite",
+        "openai/gpt-5.4-nano-2026-03-17"
+      ],
+      "cell_counts": {
+        "multi_agent | google/gemini-3.5-flash-lite": 8,
+        "multi_agent | openai/gpt-5.4-nano-2026-03-17": 8,
+        "oneshot | google/gemini-3.5-flash-lite": 8,
+        "oneshot | openai/gpt-5.4-nano-2026-03-17": 8
+      }
+    }
+  },
+  "output_path_mode": "absolute",
+  "python": "C:\\Users\\s3cr3t\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+  "chunks": [
+    {
+      "label": "PHY-remaining",
+      "out": "final_extension_remaining20_v1.jsonl",
+      "started_utc": "2026-12-27T06:24:51.661833+00:00",
+      "finished_utc": "2026-12-27T06:25:01.163188+00:00",
+      "returncode": 0,
+      "expected_total": 160,
+      "summary": {
+        "rows": 160,
+        "errors": 0,
+        "unique_keys": 160,
+        "duplicate_keys": 0,
+        "systems": [
+          "multi_agent_v2",
+          "multi_agent_v3_panel",
+          "multi_agent_v4_relay",
+          "single_agent"
+        ],
+        "cases": [
+          "ACL-01",
+          "ACL-03",
+          "ACL-06",
+          "ACL-08",
+          "BGP-01",
+          "BGP-04",
+          "BGP-05",
+          "BGP-06",
+          "IFACE-01",
+          "IFACE-03",
+          "IFACE-04",
+          "IFACE-07",
+          "OSPF-03",
+          "OSPF-05",
+          "OSPF-06",
+          "OSPF-08",
+          "PHY-01",
+          "PHY-03",
+          "PHY-05",
+          "PHY-06"
+        ],
+        "models": [
+          "google/gemini-3.5-flash-lite",
+          "openai/gpt-5.4-nano-2026-03-17"
+        ],
+        "cost_usd": 2.50495,
+        "total_tokens": 8208460
+      },
+      "quota_before": {
+        "updatedAt": "2026-12-27T06:23:57.066310Z",
+        "used": 2.4713,
+        "total": 10,
+        "remaining": 7.5287,
+        "resetsAt": "2026-12-28T04:06:48.3714081Z",
+        "monthly_remaining": 27.1273
+      },
+      "quota_after": {
+        "updatedAt": "2026-12-27T06:24:57.102576Z",
+        "used": 2.4713,
+        "total": 10,
+        "remaining": 7.5287,
+        "resetsAt": "2026-12-28T04:06:48.3711611Z",
+        "monthly_remaining": 27.1273
+      },
+      "proxy_daily_units_spent": 0.0
+    },
+    {
+      "label": "OSPF-remaining",
+      "out": "final_extension_remaining20_v1.jsonl",
+      "started_utc": "2026-12-27T06:25:01.184031+00:00",
+      "finished_utc": "2026-12-27T06:25:09.463189+00:00",
+      "returncode": 0,
+      "expected_total": 160,
+      "summary": {
+        "rows": 160,
+        "errors": 0,
+        "unique_keys": 160,
+        "duplicate_keys": 0,
+        "systems": [
+          "multi_agent_v2",
+          "multi_agent_v3_panel",
+          "multi_agent_v4_relay",
+          "single_agent"
+        ],
+        "cases": [
+          "ACL-01",
+          "ACL-03",
+          "ACL-06",
+          "ACL-08",
+          "BGP-01",
+          "BGP-04",
+          "BGP-05",
+          "BGP-06",
+          "IFACE-01",
+          "IFACE-03",
+          "IFACE-04",
+          "IFACE-07",
+          "OSPF-03",
+          "OSPF-05",
+          "OSPF-06",
+          "OSPF-08",
+          "PHY-01",
+          "PHY-03",
+          "PHY-05",
+          "PHY-06"
+        ],
+        "models": [
+          "google/gemini-3.5-flash-lite",
+          "openai/gpt-5.4-nano-2026-03-17"
+        ],
+        "cost_usd": 2.50495,
+        "total_tokens": 8208460
+      },
+      "quota_before": {
+        "updatedAt": "2026-12-27T06:24:57.102576Z",
+        "used": 2.4713,
+        "total": 10,
+        "remaining": 7.5287,
+        "resetsAt": "2026-12-28T04:06:48.3711611Z",
+        "monthly_remaining": 27.1273
+      },
+      "quota_after": {
+        "updatedAt": "2026-12-27T06:24:57.102576Z",
+        "used": 2.4713,
+        "total": 10,
+        "remaining": 7.5287,
+        "resetsAt": "2026-12-28T04:06:48.3711611Z",
+        "monthly_remaining": 27.1273
+      },
+      "proxy_daily_units_spent": 0.0
+    },
+    {
+      "label": "BGP-remaining",
+      "out": "final_extension_remaining20_v1.jsonl",
+      "started_utc": "2026-12-27T06:25:09.486546+00:00",
+      "finished_utc": "2026-12-27T06:25:17.421001+00:00",
+      "returncode": 0,
+      "expected_total": 160,
+      "summary": {
+        "rows": 160,
+        "errors": 0,
+        "unique_keys": 160,
+        "duplicate_keys": 0,
+        "systems": [
+          "multi_agent_v2",
+          "multi_agent_v3_panel",
+          "multi_agent_v4_relay",
+          "single_agent"
+        ],
+        "cases": [
+          "ACL-01",
+          "ACL-03",
+          "ACL-06",
+          "ACL-08",
+          "BGP-01",
+          "BGP-04",
+          "BGP-05",
+          "BGP-06",
+          "IFACE-01",
+          "IFACE-03",
+          "IFACE-04",
+          "IFACE-07",
+          "OSPF-03",
+          "OSPF-05",
+          "OSPF-06",
+          "OSPF-08",
+          "PHY-01",
+          "PHY-03",
+          "PHY-05",
+          "PHY-06"
+        ],
+        "models": [
+          "google/gemini-3.5-flash-lite",
+          "openai/gpt-5.4-nano-2026-03-17"
+        ],
+        "cost_usd": 2.50495,
+        "total_tokens": 8208460
+      },
+      "quota_before": {
+        "updatedAt": "2026-12-27T06:24:57.102576Z",
+        "used": 2.4713,
+        "total": 10,
+        "remaining": 7.5287,
+        "resetsAt": "2026-12-28T04:06:48.3711611Z",
+        "monthly_remaining": 27.1273
+      },
+      "quota_after": {
+        "updatedAt": "2026-12-27T06:24:57.102576Z",
+        "used": 2.4713,
+        "total": 10,
+        "remaining": 7.5287,
+        "resetsAt": "2026-12-28T04:06:48.3711611Z",
+        "monthly_remaining": 27.1273
+      },
+      "proxy_daily_units_spent": 0.0
+    },
+    {
+      "label": "ACL-remaining",
+      "out": "final_extension_remaining20_v1.jsonl",
+      "started_utc": "2026-12-27T06:25:17.465892+00:00",
+      "finished_utc": "2026-12-27T06:25:26.501235+00:00",
+      "returncode": 0,
+      "expected_total": 160,
+      "summary": {
+        "rows": 160,
+        "errors": 0,
+        "unique_keys": 160,
+        "duplicate_keys": 0,
+        "systems": [
+          "multi_agent_v2",
+          "multi_agent_v3_panel",
+          "multi_agent_v4_relay",
+          "single_agent"
+        ],
+        "cases": [
+          "ACL-01",
+          "ACL-03",
+          "ACL-06",
+          "ACL-08",
+          "BGP-01",
+          "BGP-04",
+          "BGP-05",
+          "BGP-06",
+          "IFACE-01",
+          "IFACE-03",
+          "IFACE-04",
+          "IFACE-07",
+          "OSPF-03",
+          "OSPF-05",
+          "OSPF-06",
+          "OSPF-08",
+          "PHY-01",
+          "PHY-03",
+          "PHY-05",
+          "PHY-06"
+        ],
+        "models": [
+          "google/gemini-3.5-flash-lite",
+          "openai/gpt-5.4-nano-2026-03-17"
+        ],
+        "cost_usd": 2.50495,
+        "total_tokens": 8208460
+      },
+      "quota_before": {
+        "updatedAt": "2026-12-27T06:24:57.102576Z",
+        "used": 2.4713,
+        "total": 10,
+        "remaining": 7.5287,
+        "resetsAt": "2026-12-28T04:06:48.3711611Z",
+        "monthly_remaining": 27.1273
+      },
+      "quota_after": {
+        "updatedAt": "2026-12-27T06:24:57.102576Z",
+        "used": 2.4713,
+        "total": 10,
+        "remaining": 7.5287,
+        "resetsAt": "2026-12-28T04:06:48.3711611Z",
+        "monthly_remaining": 27.1273
+      },
+      "proxy_daily_units_spent": 0.0
+    },
+    {
+      "label": "IFACE-remaining",
+      "out": "final_extension_remaining20_v1.jsonl",
+      "started_utc": "2026-12-27T06:25:26.516953+00:00",
+      "finished_utc": "2026-12-27T06:25:34.718823+00:00",
+      "returncode": 0,
+      "expected_total": 160,
+      "summary": {
+        "rows": 160,
+        "errors": 0,
+        "unique_keys": 160,
+        "duplicate_keys": 0,
+        "systems": [
+          "multi_agent_v2",
+          "multi_agent_v3_panel",
+          "multi_agent_v4_relay",
+          "single_agent"
+        ],
+        "cases": [
+          "ACL-01",
+          "ACL-03",
+          "ACL-06",
+          "ACL-08",
+          "BGP-01",
+          "BGP-04",
+          "BGP-05",
+          "BGP-06",
+          "IFACE-01",
+          "IFACE-03",
+          "IFACE-04",
+          "IFACE-07",
+          "OSPF-03",
+          "OSPF-05",
+          "OSPF-06",
+          "OSPF-08",
+          "PHY-01",
+          "PHY-03",
+          "PHY-05",
+          "PHY-06"
+        ],
+        "models": [
+          "google/gemini-3.5-flash-lite",
+          "openai/gpt-5.4-nano-2026-03-17"
+        ],
+        "cost_usd": 2.50495,
+        "total_tokens": 8208460
+      },
+      "quota_before": {
+        "updatedAt": "2026-12-27T06:24:57.102576Z",
+        "used": 2.4713,
+        "total": 10,
+        "remaining": 7.5287,
+        "resetsAt": "2026-12-28T04:06:48.3711611Z",
+        "monthly_remaining": 27.1273
+      },
+      "quota_after": {
+        "updatedAt": "2026-12-27T06:24:57.102576Z",
+        "used": 2.4713,
+        "total": 10,
+        "remaining": 7.5287,
+        "resetsAt": "2026-12-28T04:06:48.3711611Z",
+        "monthly_remaining": 27.1273
+      },
+      "proxy_daily_units_spent": 0.0
+    },
+    {
+      "label": "PHY-all40",
+      "out": "legacy_full40_v1.jsonl",
+      "started_utc": "2026-12-27T06:25:34.877790+00:00",
+      "finished_utc": "2026-12-27T06:25:42.361288+00:00",
+      "returncode": 0,
+      "expected_total": 32,
+      "summary": {
+        "rows": 32,
+        "errors": 0,
+        "unique_keys": 32,
+        "duplicate_keys": 0,
+        "systems": [
+          "multi_agent",
+          "oneshot"
+        ],
+        "cases": [
+          "PHY-01",
+          "PHY-02",
+          "PHY-03",
+          "PHY-04",
+          "PHY-05",
+          "PHY-06",
+          "PHY-07",
+          "PHY-08"
+        ],
+        "models": [
+          "google/gemini-3.5-flash-lite",
+          "openai/gpt-5.4-nano-2026-03-17"
+        ],
+        "cost_usd": 0.274771,
+        "total_tokens": 890406
+      },
+      "quota_before": {
+        "updatedAt": "2026-12-27T06:24:57.102576Z",
+        "used": 2.4713,
+        "total": 10,
+        "remaining": 7.5287,
+        "resetsAt": "2026-12-28T04:06:48.3711611Z",
+        "monthly_remaining": 27.1273
+      },
+      "quota_after": {
+        "updatedAt": "2026-12-27T06:24:57.102576Z",
+        "used": 2.4713,
+        "total": 10,
+        "remaining": 7.5287,
+        "resetsAt": "2026-12-28T04:06:48.3711611Z",
+        "monthly_remaining": 27.1273
+      },
+      "proxy_daily_units_spent": 0.0
+    },
+    {
+      "label": "OSPF-all40",
+      "out": "legacy_full40_v1.jsonl",
+      "started_utc": "2026-12-27T06:25:42.395183+00:00",
+      "finished_utc": "2026-12-27T06:43:26.665829+00:00",
+      "returncode": 0,
+      "expected_total": 64,
+      "summary": {
+        "rows": 64,
+        "errors": 0,
+        "unique_keys": 64,
+        "duplicate_keys": 0,
+        "systems": [
+          "multi_agent",
+          "oneshot"
+        ],
+        "cases": [
+          "OSPF-01",
+          "OSPF-02",
+          "OSPF-03",
+          "OSPF-04",
+          "OSPF-05",
+          "OSPF-06",
+          "OSPF-07",
+          "OSPF-08",
+          "PHY-01",
+          "PHY-02",
+          "PHY-03",
+          "PHY-04",
+          "PHY-05",
+          "PHY-06",
+          "PHY-07",
+          "PHY-08"
+        ],
+        "models": [
+          "google/gemini-3.5-flash-lite",
+          "openai/gpt-5.4-nano-2026-03-17"
+        ],
+        "cost_usd": 0.547663,
+        "total_tokens": 1729606
+      },
+      "quota_before": {
+        "updatedAt": "2026-12-27T06:24:57.102576Z",
+        "used": 2.4713,
+        "total": 10,
+        "remaining": 7.5287,
+        "resetsAt": "2026-12-28T04:06:48.3711611Z",
+        "monthly_remaining": 27.1273
+      },
+      "quota_after": {
+        "updatedAt": "2026-12-27T06:42:58.059116Z",
+        "used": 2.7334,
+        "total": 10,
+        "remaining": 7.2666,
+        "resetsAt": "2026-12-28T04:06:48.3712542Z",
+        "monthly_remaining": 26.8652
+      },
+      "proxy_daily_units_spent": 0.2621
+    },
+    {
+      "label": "BGP-all40",
+      "out": "legacy_full40_v1.jsonl",
+      "started_utc": "2026-12-27T06:43:26.709947+00:00",
+      "finished_utc": "2026-12-27T06:58:11.208125+00:00",
+      "returncode": 0,
+      "expected_total": 96,
+      "summary": {
+        "rows": 96,
+        "errors": 0,
+        "unique_keys": 96,
+        "duplicate_keys": 0,
+        "systems": [
+          "multi_agent",
+          "oneshot"
+        ],
+        "cases": [
+          "BGP-01",
+          "BGP-02",
+          "BGP-03",
+          "BGP-04",
+          "BGP-05",
+          "BGP-06",
+          "BGP-07",
+          "BGP-08",
+          "OSPF-01",
+          "OSPF-02",
+          "OSPF-03",
+          "OSPF-04",
+          "OSPF-05",
+          "OSPF-06",
+          "OSPF-07",
+          "OSPF-08",
+          "PHY-01",
+          "PHY-02",
+          "PHY-03",
+          "PHY-04",
+          "PHY-05",
+          "PHY-06",
+          "PHY-07",
+          "PHY-08"
+        ],
+        "models": [
+          "google/gemini-3.5-flash-lite",
+          "openai/gpt-5.4-nano-2026-03-17"
+        ],
+        "cost_usd": 0.809933,
+        "total_tokens": 2534376
+      },
+      "quota_before": {
+        "updatedAt": "2026-12-27T06:42:58.059116Z",
+        "used": 2.7334,
+        "total": 10,
+        "remaining": 7.2666,
+        "resetsAt": "2026-12-28T04:06:48.3712542Z",
+        "monthly_remaining": 26.8652
+      },
+      "quota_after": {
+        "updatedAt": "2026-12-27T06:57:58.247853Z",
+        "used": 2.9972,
+        "total": 10,
+        "remaining": 7.0028,
+        "resetsAt": "2026-12-28T04:06:48.3716685Z",
+        "monthly_remaining": 26.6013
+      },
+      "proxy_daily_units_spent": 0.2638
+    },
+    {
+      "label": "ACL-all40",
+      "out": "legacy_full40_v1.jsonl",
+      "started_utc": "2026-12-27T06:58:11.227971+00:00",
+      "finished_utc": "2026-12-27T07:10:08.113716+00:00",
+      "returncode": 0,
+      "expected_total": 128,
+      "summary": {
+        "rows": 128,
+        "errors": 0,
+        "unique_keys": 128,
+        "duplicate_keys": 0,
+        "systems": [
+          "multi_agent",
+          "oneshot"
+        ],
+        "cases": [
+          "ACL-01",
+          "ACL-02",
+          "ACL-03",
+          "ACL-04",
+          "ACL-05",
+          "ACL-06",
+          "ACL-07",
+          "ACL-08",
+          "BGP-01",
+          "BGP-02",
+          "BGP-03",
+          "BGP-04",
+          "BGP-05",
+          "BGP-06",
+          "BGP-07",
+          "BGP-08",
+          "OSPF-01",
+          "OSPF-02",
+          "OSPF-03",
+          "OSPF-04",
+          "OSPF-05",
+          "OSPF-06",
+          "OSPF-07",
+          "OSPF-08",
+          "PHY-01",
+          "PHY-02",
+          "PHY-03",
+          "PHY-04",
+          "PHY-05",
+          "PHY-06",
+          "PHY-07",
+          "PHY-08"
+        ],
+        "models": [
+          "google/gemini-3.5-flash-lite",
+          "openai/gpt-5.4-nano-2026-03-17"
+        ],
+        "cost_usd": 1.034919,
+        "total_tokens": 3263108
+      },
+      "quota_before": {
+        "updatedAt": "2026-12-27T06:57:58.247853Z",
+        "used": 2.9972,
+        "total": 10,
+        "remaining": 7.0028,
+        "resetsAt": "2026-12-28T04:06:48.3716685Z",
+        "monthly_remaining": 26.6013
+      },
+      "quota_after": {
+        "updatedAt": "2026-12-27T07:10:00.683036Z",
+        "used": 3.2214,
+        "total": 10,
+        "remaining": 6.7786,
+        "resetsAt": "2026-12-28T04:06:48.3711562Z",
+        "monthly_remaining": 26.3772
+      },
+      "proxy_daily_units_spent": 0.2242
+    },
+    {
+      "label": "IFACE-all40",
+      "out": "legacy_full40_v1.jsonl",
+      "started_utc": "2026-12-27T07:10:08.138505+00:00",
+      "finished_utc": "2026-12-27T07:25:43.982055+00:00",
+      "returncode": 0,
+      "expected_total": 160,
+      "summary": {
+        "rows": 160,
+        "errors": 0,
+        "unique_keys": 160,
+        "duplicate_keys": 0,
+        "systems": [
+          "multi_agent",
+          "oneshot"
+        ],
+        "cases": [
+          "ACL-01",
+          "ACL-02",
+          "ACL-03",
+          "ACL-04",
+          "ACL-05",
+          "ACL-06",
+          "ACL-07",
+          "ACL-08",
+          "BGP-01",
+          "BGP-02",
+          "BGP-03",
+          "BGP-04",
+          "BGP-05",
+          "BGP-06",
+          "BGP-07",
+          "BGP-08",
+          "IFACE-01",
+          "IFACE-02",
+          "IFACE-03",
+          "IFACE-04",
+          "IFACE-05",
+          "IFACE-06",
+          "IFACE-07",
+          "IFACE-08",
+          "OSPF-01",
+          "OSPF-02",
+          "OSPF-03",
+          "OSPF-04",
+          "OSPF-05",
+          "OSPF-06",
+          "OSPF-07",
+          "OSPF-08",
+          "PHY-01",
+          "PHY-02",
+          "PHY-03",
+          "PHY-04",
+          "PHY-05",
+          "PHY-06",
+          "PHY-07",
+          "PHY-08"
+        ],
+        "models": [
+          "google/gemini-3.5-flash-lite",
+          "openai/gpt-5.4-nano-2026-03-17"
+        ],
+        "cost_usd": 1.299953,
+        "total_tokens": 4087654
+      },
+      "quota_before": {
+        "updatedAt": "2026-12-27T07:10:00.683036Z",
+        "used": 3.2214,
+        "total": 10,
+        "remaining": 6.7786,
+        "resetsAt": "2026-12-28T04:06:48.3711562Z",
+        "monthly_remaining": 26.3772
+      },
+      "quota_after": {
+        "updatedAt": "2026-12-27T07:24:59.277798Z",
+        "used": 3.4607,
+        "total": 10,
+        "remaining": 6.5393,
+        "resetsAt": "2026-12-28T04:06:48.371133Z",
+        "monthly_remaining": 26.1379
+      },
+      "proxy_daily_units_spent": 0.2393
+    }
+  ],
+  "stage": "all_chunks_complete",
+  "updated_at": "2026-12-27T07:25:44.040883+00:00",
+  "pid": 4872,
+  "initial_budget_gate": {
+    "existing_checkpoint_rows": 192,
+    "required_remaining_usd": 0.8,
+    "reason": "resume sau checkpoint hợp lệ (192 dòng), đủ mức mở màn",
+    "per_chunk_reserves_still_enforced": true
+  },
+  "quota": {
+    "updatedAt": "2026-12-27T06:23:57.066310Z",
+    "used": 2.4713,
+    "total": 10,
+    "remaining": 7.5287,
+    "resetsAt": "2026-12-28T04:06:48.3714081Z",
+    "monthly_remaining": 27.1273
+  },
+  "current_chunk": "IFACE-all40",
+  "current_out": "legacy_full40_v1.jsonl",
+  "cmd": [
+    "C:\\Users\\s3cr3t\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-u",
+    "C:\\Users\\s3cr3t\\baongdqu@gmail.com\\( artificialintellience )\\& & & project _ uit ai ứng dụng - đồ án cuối kỳ\\scripts\\run_benchmark.py",
+    "--cases",
+    "IFACE-01,IFACE-02,IFACE-03,IFACE-04,IFACE-05,IFACE-06,IFACE-07,IFACE-08",
+    "--models",
+    "openai/gpt-5.4-nano-2026-03-17,google/gemini-3.5-flash-lite",
+    "--systems",
+    "oneshot,multi_agent",
+    "--out",
+    "C:\\Users\\s3cr3t\\baongdqu@gmail.com\\( artificialintellience )\\& & & project _ uit ai ứng dụng - đồ án cuối kỳ\\results\\arch_compare\\legacy_full40_v1.jsonl"
+  ],
+  "last_chunk": "IFACE-all40",
+  "main_summary": {
+    "rows": 160,
+    "errors": 0,
+    "unique_keys": 160,
+    "duplicate_keys": 0,
+    "systems": [
+      "multi_agent_v2",
+      "multi_agent_v3_panel",
+      "multi_agent_v4_relay",
+      "single_agent"
+    ],
+    "cases": [
+      "ACL-01",
+      "ACL-03",
+      "ACL-06",
+      "ACL-08",
+      "BGP-01",
+      "BGP-04",
+      "BGP-05",
+      "BGP-06",
+      "IFACE-01",
+      "IFACE-03",
+      "IFACE-04",
+      "IFACE-07",
+      "OSPF-03",
+      "OSPF-05",
+      "OSPF-06",
+      "OSPF-08",
+      "PHY-01",
+      "PHY-03",
+      "PHY-05",
+      "PHY-06"
+    ],
+    "models": [
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-5.4-nano-2026-03-17"
+    ],
+    "cost_usd": 2.50495,
+    "total_tokens": 8208460
+  },
+  "legacy_summary": {
+    "rows": 160,
+    "errors": 0,
+    "unique_keys": 160,
+    "duplicate_keys": 0,
+    "systems": [
+      "multi_agent",
+      "oneshot"
+    ],
+    "cases": [
+      "ACL-01",
+      "ACL-02",
+      "ACL-03",
+      "ACL-04",
+      "ACL-05",
+      "ACL-06",
+      "ACL-07",
+      "ACL-08",
+      "BGP-01",
+      "BGP-02",
+      "BGP-03",
+      "BGP-04",
+      "BGP-05",
+      "BGP-06",
+      "BGP-07",
+      "BGP-08",
+      "IFACE-01",
+      "IFACE-02",
+      "IFACE-03",
+      "IFACE-04",
+      "IFACE-05",
+      "IFACE-06",
+      "IFACE-07",
+      "IFACE-08",
+      "OSPF-01",
+      "OSPF-02",
+      "OSPF-03",
+      "OSPF-04",
+      "OSPF-05",
+      "OSPF-06",
+      "OSPF-07",
+      "OSPF-08",
+      "PHY-01",
+      "PHY-02",
+      "PHY-03",
+      "PHY-04",
+      "PHY-05",
+      "PHY-06",
+      "PHY-07",
+      "PHY-08"
+    ],
+    "models": [
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-5.4-nano-2026-03-17"
+    ],
+    "cost_usd": 1.299953,
+    "total_tokens": 4087654
+  },
+  "final_quota": {
+    "updatedAt": "2026-12-27T07:24:59.277798Z",
+    "used": 3.4607,
+    "total": 10,
+    "remaining": 6.5393,
+    "resetsAt": "2026-12-28T04:06:48.371133Z",
+    "monthly_remaining": 26.1379
+  }
+}

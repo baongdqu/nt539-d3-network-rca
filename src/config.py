@@ -58,3 +58,30 @@ MAX_TOOL_CALLS = 12
 SINGLE_AGENT_MAX_STEPS = 12
 MULTI_AGENT_MAX_VERIFIER_ROUNDS = 3
 MULTI_AGENT_MAX_PLANNER_TURNS = 5
+
+# Multi-Agent V2 (evidence-grounded). Keep these separate from the V1 constants
+# so the historical benchmark configuration stays reproducible.
+def _env_int(name: str, default: int) -> int:
+    raw = os.getenv(name, "").strip()
+    if not raw:
+        return default
+    try:
+        return int(raw)
+    except ValueError:
+        return default
+
+
+# The 12-call laboratory budget is split instead of enlarged: Investigator may
+# spend at most 10 calls, and 2 calls are reserved for the Verifier's own spot
+# checks. Ledger reads/searches are local operations and do not consume calls.
+MULTI_AGENT_V2_VERIFIER_RESERVED_TOOL_CALLS = min(
+    MAX_TOOL_CALLS,
+    max(0, _env_int("NT539_V2_VERIFIER_RESERVE", 2)),
+)
+MULTI_AGENT_V2_DISCOVERY_TOOL_CALLS = MAX_TOOL_CALLS - MULTI_AGENT_V2_VERIFIER_RESERVED_TOOL_CALLS
+MULTI_AGENT_V2_MAX_PLANNER_TURNS = max(1, _env_int("NT539_V2_MAX_PLANNER_TURNS", MULTI_AGENT_MAX_PLANNER_TURNS))
+MULTI_AGENT_V2_MAX_VERIFIER_ROUNDS = max(1, _env_int("NT539_V2_MAX_VERIFIER_ROUNDS", MULTI_AGENT_MAX_VERIFIER_ROUNDS))
+MULTI_AGENT_V2_MAX_INVESTIGATOR_STEPS = max(1, _env_int("NT539_V2_MAX_INVESTIGATOR_STEPS", 4))
+MULTI_AGENT_V2_MAX_PLANNER_EVIDENCE_STEPS = max(0, _env_int("NT539_V2_MAX_PLANNER_EVIDENCE_STEPS", 3))
+MULTI_AGENT_V2_MAX_EVIDENCE_CHARS = max(1000, _env_int("NT539_V2_MAX_EVIDENCE_CHARS", 12000))
+MULTI_AGENT_V2_MAX_VERIFIER_STEPS = max(1, _env_int("NT539_V2_MAX_VERIFIER_STEPS", 4))

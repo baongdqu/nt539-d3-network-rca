@@ -1,0 +1,37 @@
+{
+  "schema": "arch-compare-full40-budget-resume-gate-v3-to-v4-incident",
+  "recorded_at_utc": "2026-12-27T06:23:32.930350+00:00",
+  "attempt_pid": 17720,
+  "attempt_script": "full40_orchestrator_resume_v3.py sha256 f45184fd11daef8e1fce24b1172d1c7b436edd7468e36ccb419ce7a2fb1e376f",
+  "observed": "V3 nạp checkpoint hợp lệ 160 main +32 legacy (cảnh báo RESUME_CHECKPOINT), chưa gọi model/lab. Cổng khởi động kế thừa từ kịch bản chạy mới đòi remaining>=8.0 USD; quota ngày còn7.5312 USD, resetsAt2026-12-28T04:06:48Z. Vì vậy tiến trình ở waiting_quota, sẽ ngủ tới reset dù phần còn lại chỉ128 legacy rows.",
+  "root_cause": "Ngưỡng khởi động ban đầu8.0 USD là để bảo vệ một lượt chạy tươi dài; v3 áp nguyên cho resume đã có192/320 dòng, không phù hợp và làm chậm khoảng22 giờ.",
+  "action": "Dừng an toàn job/PID17720 lúc đang ngủ, xác minh PID vắng, lưu trạng thái, gỡ khóa stale; không có inference trong attempt này.",
+  "raw_unchanged": {
+    "final_extension_remaining20_v1.jsonl": {
+      "sha256": "4d3e9474ae295e184dc646797a20da036f91a37fe8465d7d02f3a3f79b7a6f04",
+      "bytes": 4486124,
+      "rows": 160,
+      "mtime_ns": 1798351613426339000
+    },
+    "legacy_full40_v1.jsonl": {
+      "sha256": "a2f810fc16b61df91e8f31a053d3a064c682ce8054b8d9b551e1be46a7b9759c",
+      "bytes": 216129,
+      "rows": 32,
+      "mtime_ns": 1798352350201167600
+    }
+  },
+  "inference_calls_this_attempt": 0,
+  "quota_observed": {
+    "updatedAt": "2026-12-27T06:21:05.503241Z",
+    "used": 2.4688,
+    "total": 10,
+    "remaining": 7.5312,
+    "resetsAt": "2026-12-28T04:06:48.3708255Z",
+    "monthly_remaining": 27.1297
+  },
+  "v3_status_archive": {
+    "file": "full40_orchestrator_status_attempt_v3_resume_budget_gate.json",
+    "sha256": "48e870599d233d12e94e98e6f05cde5148ce07bac9bcc13ead5e425f918cb110"
+  },
+  "v4_plan": "Sao chép v3 sang v4; chỉ đổi cổng khởi động khi đã có checkpoint: cần>=0.80 USD (và giữ wait_for_budget/reserves trước từng chunk), ghi rõ quota/need trong status. Không đổi inference, prompt, model, ca, hệ, chấm điểm, thư viện hay raw. Đăng ký v4 trước khi chạy."
+}

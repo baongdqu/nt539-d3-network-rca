@@ -1,0 +1,50 @@
+{
+  "schema": "arch-compare-full40-output-path-incident-v1",
+  "recorded_at_utc": "2026-12-27T04:46:11.792798+00:00",
+  "what_happened": "full40_orchestrator.py passed a bare filename to scripts/run_benchmark.py --out; runner hợp nhất RESULTS_DIR / args.out into results/ nên ghi results/final_extension_remaining20_v1.jsonl thay vì results/arch_compare/. Orchestrator kiểm tra đường dẫn arch nên thấy 0 dòng và dừng mã1 sau khi runner đã hoàn tất mã0.",
+  "observed_runner_result": {
+    "returncode": 0,
+    "rows": 32,
+    "unique_keys": 32,
+    "errors": 0,
+    "cases": [
+      "PHY-01",
+      "PHY-03",
+      "PHY-05",
+      "PHY-06"
+    ],
+    "systems": [
+      "single_agent",
+      "multi_agent_v2",
+      "multi_agent_v3_panel",
+      "multi_agent_v4_relay"
+    ],
+    "models": [
+      "openai/gpt-5.4-nano-2026-03-17",
+      "google/gemini-3.5-flash-lite"
+    ],
+    "cost_sum_usd_runner_estimate": 0.470639,
+    "total_tokens": 1537824
+  },
+  "original_jsonl": {
+    "path_relative": "results/final_extension_remaining20_v1.jsonl",
+    "sha256": "76993873c8d27c5c2832d0ee3a8026da3efc8bdc54334d6ca035bba438197d41",
+    "bytes": 922895
+  },
+  "original_csv": {
+    "path_relative": "results/final_extension_remaining20_v1.csv",
+    "sha256": "45aff69c2b10004c1ef73a6b806c2f3ebe6ce9c46439a966c1b49217f2a1893d",
+    "bytes": 7556
+  },
+  "recovery": "Chỉ đổi tên/đường dẫn (os.replace) hai tệp gốc vào thư mục arch_compare, không sửa bất kỳ byte nào; lần chạy resume v2 dùng đường dẫn tuyệt đối cho --out để không lặp lỗi. Runner tự bỏ qua các khóa đã hoàn tất nên không gọi lại 32 ô này.",
+  "protected_before": {
+    "ground_truth_sha256": "3f63906adee167795b85eaf70a0956190bad3a56641a19fdceca8fa74437f3f8",
+    "prereg_extension_sha256": "e36cc40f1855c41fcf3d23b5f12abb80960eeb6b7a788cc0be4b9049a8b36a5a"
+  },
+  "affected_scientific_code": "Không; chỉ orchestration/collector. src/*, scripts/run_benchmark.py giữ nguyên.",
+  "after_move": {
+    "jsonl_relative": "results\\arch_compare\\final_extension_remaining20_v1.jsonl",
+    "csv_relative": "results\\arch_compare\\final_extension_remaining20_v1.csv",
+    "byte_identical": true
+  }
+}

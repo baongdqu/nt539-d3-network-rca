@@ -1,0 +1,222 @@
+{
+  "schema": "arch-compare-final-preregistration-v1",
+  "recorded_at_utc": "2026-12-26T13:26:32.654790+00:00",
+  "recorded_at_local": "2026-12-26T20:26:32.654790+07:00",
+  "status": "fixed before any final-subset row was generated",
+  "predecessors": {
+    "dev_only_pilot": "pilot_clean_v1.jsonl (9 cases)",
+    "dev_only_smokes": [
+      "postfix_smoke_v1.jsonl",
+      "postfix_smoke_v2.jsonl",
+      "v4_smoke_v3.jsonl"
+    ],
+    "not_final": true
+  },
+  "hypothesis": "Three structurally distinct multi-agent architectures improve strict joint RCA accuracy over a single ReAct agent under paired cases, models, lab and tool budget; multi-agent may cost more.",
+  "architectures": {
+    "single_agent": "Single ReAct agent; baseline control",
+    "multi_agent_v2": "Planner/Executor + independent evidence verifier with at most one revise round (V2 unchanged from clean pilot); original roles",
+    "multi_agent_v3_panel": "Three independent parallel specialist lenses (path, routing protocol, policy) + Chief Adjudicator reading merged shared evidence; V3",
+    "multi_agent_v4_relay": "Sequential hierarchical relay Surveyor -> Mechanism Analyst -> Red-Team Reviewer with fresh verification tools and one-way authority; V4"
+  },
+  "models": [
+    "openai/gpt-5.4-nano-2026-03-17",
+    "google/gemini-3.5-flash-lite"
+  ],
+  "controls": {
+    "same_cases": true,
+    "same_lab": "Containerlab FRR 10 routers, same injection/revert harness",
+    "same_tools": "shared read-only TOOL_MAP and evidence ledger",
+    "temperature": 0.0,
+    "max_tool_calls": 12
+  },
+  "case_selection": {
+    "pool": "All 40 benchmark cases minus the 9 cases used during development/pilot. The 31 unseen cases only.",
+    "rule": "Within each of 5 categories independently, rank unseen case_id by first 12 hex chars of SHA256(\"arch-compare-final-v1|\"+case_id); take the smallest 4. No outcome data were inspected for these cases before fixing this list.",
+    "reason": "Remaining daily API budget cannot fund all 320 runs; a fixed balanced subset gives 4 cases/category, n=20 per system/model, n=160 total. Avoid spending selection on already-seen pilot cases.",
+    "n_cases": 20,
+    "n_rows_planned": 160,
+    "cases_per_category": 4,
+    "full40_feasible_now": false,
+    "not_claimed": "Selected 20-case subset only; not a full 40-case estimate. All 31 unseen cases would form a larger possible holdout but are outside this final subset."
+  },
+  "selected_cases": [
+    {
+      "case_id": "ACL-07",
+      "category": "ACL_Error",
+      "subcategory": "ACL_Deny_ICMP",
+      "gt_device": "R3",
+      "selection_hash": "344ab9654b93"
+    },
+    {
+      "case_id": "ACL-04",
+      "category": "ACL_Error",
+      "subcategory": "ACL_Rule_Shadowing",
+      "gt_device": "R4",
+      "selection_hash": "425fb36d8c39"
+    },
+    {
+      "case_id": "ACL-02",
+      "category": "ACL_Error",
+      "subcategory": "ACL_Deny_HTTP",
+      "gt_device": "R6",
+      "selection_hash": "756e8e7aaede"
+    },
+    {
+      "case_id": "ACL-05",
+      "category": "ACL_Error",
+      "subcategory": "ACL_Deny_Host",
+      "gt_device": "R1",
+      "selection_hash": "8e740f590ba9"
+    },
+    {
+      "case_id": "BGP-08",
+      "category": "BGP_Error",
+      "subcategory": "Wrong_Neighbor_IP",
+      "gt_device": "R4",
+      "selection_hash": "180429f93e92"
+    },
+    {
+      "case_id": "BGP-02",
+      "category": "BGP_Error",
+      "subcategory": "Wrong_Remote_AS",
+      "gt_device": "R4",
+      "selection_hash": "242d28e2526e"
+    },
+    {
+      "case_id": "BGP-07",
+      "category": "BGP_Error",
+      "subcategory": "Missing_Advertisement",
+      "gt_device": "R2",
+      "selection_hash": "697d7dd67761"
+    },
+    {
+      "case_id": "BGP-03",
+      "category": "BGP_Error",
+      "subcategory": "Wrong_Remote_AS",
+      "gt_device": "R3",
+      "selection_hash": "6c2e919f273a"
+    },
+    {
+      "case_id": "IFACE-05",
+      "category": "Interface_IP_Error",
+      "subcategory": "Wrong_IP",
+      "gt_device": "R2",
+      "selection_hash": "0bb50bdafe5f"
+    },
+    {
+      "case_id": "IFACE-08",
+      "category": "Interface_IP_Error",
+      "subcategory": "Admin_Shutdown",
+      "gt_device": "R5",
+      "selection_hash": "26700b610717"
+    },
+    {
+      "case_id": "IFACE-02",
+      "category": "Interface_IP_Error",
+      "subcategory": "Wrong_IP",
+      "gt_device": "R6",
+      "selection_hash": "4bad0a20b3db"
+    },
+    {
+      "case_id": "IFACE-06",
+      "category": "Interface_IP_Error",
+      "subcategory": "Duplicate_IP",
+      "gt_device": "R4",
+      "selection_hash": "6eddfed0b899"
+    },
+    {
+      "case_id": "OSPF-02",
+      "category": "OSPF_Error",
+      "subcategory": "Missing_Network",
+      "gt_device": "R6",
+      "selection_hash": "1ea2bd66a5c0"
+    },
+    {
+      "case_id": "OSPF-07",
+      "category": "OSPF_Error",
+      "subcategory": "Timer_Mismatch",
+      "gt_device": "R3",
+      "selection_hash": "4dbe5a8702e5"
+    },
+    {
+      "case_id": "OSPF-04",
+      "category": "OSPF_Error",
+      "subcategory": "Passive_Interface",
+      "gt_device": "R6",
+      "selection_hash": "5bcc9f3dba2b"
+    },
+    {
+      "case_id": "OSPF-01",
+      "category": "OSPF_Error",
+      "subcategory": "Missing_Network",
+      "gt_device": "R1",
+      "selection_hash": "60796d1b6905"
+    },
+    {
+      "case_id": "PHY-07",
+      "category": "Physical_Link",
+      "subcategory": "Packet_Loss",
+      "gt_device": "R6",
+      "selection_hash": "25e3c97f2db8"
+    },
+    {
+      "case_id": "PHY-02",
+      "category": "Physical_Link",
+      "subcategory": "Link_Down",
+      "gt_device": "R6",
+      "selection_hash": "4eb09b9e8985"
+    },
+    {
+      "case_id": "PHY-08",
+      "category": "Physical_Link",
+      "subcategory": "Link_Down",
+      "gt_device": "R3",
+      "selection_hash": "77b04633dbbc"
+    },
+    {
+      "case_id": "PHY-04",
+      "category": "Physical_Link",
+      "subcategory": "Packet_Loss",
+      "gt_device": "R4",
+      "selection_hash": "a3b340a38316"
+    }
+  ],
+  "metrics_primary": "strict_joint_correct = exact faulty_device AND exact fault_category (both required)",
+  "metrics_secondary": [
+    "top1_device_correct",
+    "root_cause_correct (category only)",
+    "evidence_backed_correct",
+    "paired risk difference (candidate - Single) in percentage points",
+    "exact two-sided McNemar p unadjusted",
+    "Newcombe 95% CI for paired risk difference",
+    "Wilson 95% CI for accuracy",
+    "prompt/completion/total tokens",
+    "recorded USD cost metadata",
+    "wall latency",
+    "tool calls",
+    "errors/abstentions/verification statuses"
+  ],
+  "analysis_unit": "one paired observation per case x model x architecture cell; paired against Single same case x same model",
+  "multiplicity": "6 prespecified candidate-vs-Single comparisons (3 architectures x 2 models); report unadjusted exact p and 95% CIs; treat as exploratory if not significant after Holm/Bonferroni and because n=20 is small.",
+  "stopping_rule": "Run one final job for the fixed 160 cells with all systems/models. Do not add or swap cases after observing results. If the API quota interrupts, report only fully observed matched cells and declare missingness; do not fabricate or substitute.",
+  "code_sha256": {
+    "src/agents/team_common.py": "0cb0eb091626834c72c1a48fa8cdfe6a00e1a05ac9ec1fd7bacdc3d17d372b67",
+    "src/agents/multi_agent_v2.py": "7824eaa88d379f46779bad7831ba1f7d07a911134736f0b05112f905e326b208",
+    "src/agents/multi_agent_v3_panel.py": "5d93637c11693559dfc53a2dbaf6c5912443dbf5a814de18a657f523915da38e",
+    "src/agents/multi_agent_v4_relay.py": "8ee90927a9cb34dfb8dae089e38d64dc9987b09632f2fec358455cc390fef4bf",
+    "src/tools.py": "b9a1e7a78b20c9974f25860612da5796cdf5dc9c759bb42b4c0e315f418e0423",
+    "src/lab_exec.py": "1b35c6ceadaa714350d39614f3646e530cc1932ecabcbebd19e1fa9506ccef77",
+    "src/llm.py": "80fda6a355ddebc83596f04350750f439a0b82360d666abb0c6fce66c2d2f8a4",
+    "src/evaluator.py": "358a87ee785d372be1577fea7858abff447ce6679e6c71f2e6fabf9c2e22630d",
+    "scripts/run_benchmark.py": "bcdc64d3adeb291fe8eb4d80688ac24c07ddb901f44d7be16a46b150109b3a75",
+    "scripts/analyze_arch_compare.py": "6eb757c9e43391e86154945cc74441b5e2d6de7244d1c412dc58e4596495afa2"
+  },
+  "ground_truth_sha256": "3F63906ADEE167795B85EAF70A0956190BAD3A56641A19FDCECA8FA74437F3F8",
+  "final_outputs": {
+    "raw": "results/arch_compare/final_holdout20_v1.jsonl",
+    "log": "results/arch_compare/final_holdout20_v1.log",
+    "analysis_dir": "results/arch_compare/final_holdout20_v1_analysis",
+    "report": "results/arch_compare/REPORT_FINAL_HOLDOUT20.md"
+  }
+}

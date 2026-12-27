@@ -1,0 +1,1952 @@
+{
+  "title": "Pilot sạch V1 (phân tích lại theo đúng ngữ nghĩa evaluator)",
+  "source": "results\\arch_compare\\pilot_clean_v1.jsonl",
+  "source_sha256": "c50f525391d6895c91cc754b32b03d9e443313b6e568bad1827ce19f3c3f2323",
+  "n_rows": 72,
+  "n_unique_keys": 72,
+  "duplicates": [],
+  "present_systems": [
+    "single_agent",
+    "multi_agent_v2",
+    "multi_agent_v3_panel",
+    "multi_agent_v4_relay"
+  ],
+  "unknown_systems": [],
+  "models": [
+    "google/gemini-3.5-flash-lite",
+    "openai/gpt-5.4-nano-2026-03-17"
+  ],
+  "cells": {
+    "openai/gpt-5.4-nano-2026-03-17": {
+      "single_agent": {
+        "n": 9,
+        "strict_joint_correct": 1,
+        "strict_joint_correct_pct": 11.11111111111111,
+        "top1_device_correct": 4,
+        "top1_device_correct_pct": 44.44444444444444,
+        "root_cause_correct": 2,
+        "root_cause_correct_pct": 22.22222222222222,
+        "evidence_backed_correct": 1,
+        "evidence_backed_correct_pct": 11.11111111111111,
+        "error_count": 0,
+        "abstention_count": 0,
+        "hit_cutoff_count": 8,
+        "prompt_tokens_avg": 28427.88888888889,
+        "prompt_tokens_median": 27333.0,
+        "prompt_tokens_total": 255851.0,
+        "completion_tokens_avg": 818.2222222222222,
+        "completion_tokens_median": 817.0,
+        "completion_tokens_total": 7364.0,
+        "total_tokens_avg": 29246.11111111111,
+        "total_tokens_median": 28260.0,
+        "total_tokens_total": 263215.0,
+        "cost_usd_avg": 0.006708444444444444,
+        "cost_usd_median": 0.006789,
+        "cost_usd_total": 0.060376,
+        "latency_s_avg": 38.71333333333334,
+        "latency_s_median": 42.748,
+        "latency_s_total": 348.42,
+        "tool_calls_count_avg": 11.88888888888889,
+        "tool_calls_count_median": 12.0,
+        "tool_calls_count_total": 107.0,
+        "infra_retries_total": 0.0,
+        "infra_timeouts_total": 0.0,
+        "discovery_tool_calls_total": 0.0,
+        "verifier_tool_calls_total": 0.0,
+        "evidence_count_total": 0.0,
+        "error_rows": 0,
+        "verification_status_counts": {
+          "(không có)": 9
+        },
+        "terminal_reason_counts": {
+          "(không có)": 9
+        },
+        "failure_mode_counts": {
+          "Budget_Exhausted": 7,
+          "Infinite_Loop": 1
+        },
+        "vs_single_total_tokens_avg_ratio": 1.0,
+        "vs_single_cost_usd_avg_ratio": 1.0,
+        "vs_single_latency_s_avg_ratio": 1.0,
+        "vs_single_tool_calls_count_avg_ratio": 1.0,
+        "strict_delta_vs_single_pp": 0.0
+      },
+      "multi_agent_v2": {
+        "n": 9,
+        "strict_joint_correct": 2,
+        "strict_joint_correct_pct": 22.22222222222222,
+        "top1_device_correct": 3,
+        "top1_device_correct_pct": 33.333333333333336,
+        "root_cause_correct": 4,
+        "root_cause_correct_pct": 44.44444444444444,
+        "evidence_backed_correct": 2,
+        "evidence_backed_correct_pct": 22.22222222222222,
+        "error_count": 0,
+        "abstention_count": 0,
+        "hit_cutoff_count": 9,
+        "prompt_tokens_avg": 76261.55555555556,
+        "prompt_tokens_median": 70997.0,
+        "prompt_tokens_total": 686354.0,
+        "completion_tokens_avg": 4451.0,
+        "completion_tokens_median": 4472.0,
+        "completion_tokens_total": 40059.0,
+        "total_tokens_avg": 80712.55555555556,
+        "total_tokens_median": 75489.0,
+        "total_tokens_total": 726413.0,
+        "cost_usd_avg": 0.02081588888888889,
+        "cost_usd_median": 0.019916,
+        "cost_usd_total": 0.187343,
+        "latency_s_avg": 44.659888888888894,
+        "latency_s_median": 45.058,
+        "latency_s_total": 401.939,
+        "tool_calls_count_avg": 11.0,
+        "tool_calls_count_median": 11.0,
+        "tool_calls_count_total": 99.0,
+        "infra_retries_total": 0.0,
+        "infra_timeouts_total": 0.0,
+        "discovery_tool_calls_total": 90.0,
+        "verifier_tool_calls_total": 9.0,
+        "evidence_count_total": 99.0,
+        "error_rows": 0,
+        "verification_status_counts": {
+          "REJECTED": 9
+        },
+        "terminal_reason_counts": {
+          "verifier_round_cap": 9
+        },
+        "failure_mode_counts": {
+          "Budget_Exhausted": 6,
+          "Infinite_Loop": 1
+        },
+        "vs_single_total_tokens_avg_ratio": 2.759770529795035,
+        "vs_single_cost_usd_avg_ratio": 3.1029382536107066,
+        "vs_single_latency_s_avg_ratio": 1.1536048447276275,
+        "vs_single_tool_calls_count_avg_ratio": 0.9252336448598131,
+        "strict_delta_vs_single_pp": 11.11111111111111
+      },
+      "multi_agent_v3_panel": {
+        "n": 9,
+        "strict_joint_correct": 4,
+        "strict_joint_correct_pct": 44.44444444444444,
+        "top1_device_correct": 5,
+        "top1_device_correct_pct": 55.55555555555556,
+        "root_cause_correct": 4,
+        "root_cause_correct_pct": 44.44444444444444,
+        "evidence_backed_correct": 4,
+        "evidence_backed_correct_pct": 44.44444444444444,
+        "error_count": 0,
+        "abstention_count": 0,
+        "hit_cutoff_count": 9,
+        "prompt_tokens_avg": 34310.333333333336,
+        "prompt_tokens_median": 33688.0,
+        "prompt_tokens_total": 308793.0,
+        "completion_tokens_avg": 3263.8888888888887,
+        "completion_tokens_median": 3230.0,
+        "completion_tokens_total": 29375.0,
+        "total_tokens_avg": 37574.22222222222,
+        "total_tokens_median": 36919.0,
+        "total_tokens_total": 338168.0,
+        "cost_usd_avg": 0.010942,
+        "cost_usd_median": 0.010775,
+        "cost_usd_total": 0.098478,
+        "latency_s_avg": 25.19377777777778,
+        "latency_s_median": 27.292,
+        "latency_s_total": 226.744,
+        "tool_calls_count_avg": 12.0,
+        "tool_calls_count_median": 12.0,
+        "tool_calls_count_total": 108.0,
+        "infra_retries_total": 0.0,
+        "infra_timeouts_total": 0.0,
+        "discovery_tool_calls_total": 108.0,
+        "verifier_tool_calls_total": 0.0,
+        "evidence_count_total": 108.0,
+        "error_rows": 0,
+        "verification_status_counts": {
+          "PANEL_ARBITRATED": 9
+        },
+        "terminal_reason_counts": {
+          "judge_selected": 9
+        },
+        "failure_mode_counts": {
+          "Infinite_Loop": 5
+        },
+        "vs_single_total_tokens_avg_ratio": 1.2847596071652452,
+        "vs_single_cost_usd_avg_ratio": 1.6310785742679212,
+        "vs_single_latency_s_avg_ratio": 0.6507777969117731,
+        "vs_single_tool_calls_count_avg_ratio": 1.0093457943925233,
+        "strict_delta_vs_single_pp": 33.33333333333333
+      },
+      "multi_agent_v4_relay": {
+        "n": 9,
+        "strict_joint_correct": 3,
+        "strict_joint_correct_pct": 33.333333333333336,
+        "top1_device_correct": 6,
+        "top1_device_correct_pct": 66.66666666666667,
+        "root_cause_correct": 3,
+        "root_cause_correct_pct": 33.333333333333336,
+        "evidence_backed_correct": 3,
+        "evidence_backed_correct_pct": 33.333333333333336,
+        "error_count": 1,
+        "abstention_count": 0,
+        "hit_cutoff_count": 9,
+        "prompt_tokens_avg": 44786.11111111111,
+        "prompt_tokens_median": 41019.0,
+        "prompt_tokens_total": 403075.0,
+        "completion_tokens_avg": 2369.5555555555557,
+        "completion_tokens_median": 2403.0,
+        "completion_tokens_total": 21326.0,
+        "total_tokens_avg": 47155.666666666664,
+        "total_tokens_median": 43485.0,
+        "total_tokens_total": 424401.0,
+        "cost_usd_avg": 0.011919333333333332,
+        "cost_usd_median": 0.011292,
+        "cost_usd_total": 0.107274,
+        "latency_s_avg": 42.675777777777775,
+        "latency_s_median": 40.314,
+        "latency_s_total": 384.082,
+        "tool_calls_count_avg": 11.333333333333334,
+        "tool_calls_count_median": 12.0,
+        "tool_calls_count_total": 102.0,
+        "infra_retries_total": 0.0,
+        "infra_timeouts_total": 0.0,
+        "discovery_tool_calls_total": 84.0,
+        "verifier_tool_calls_total": 18.0,
+        "evidence_count_total": 102.0,
+        "error_rows": 0,
+        "verification_status_counts": {
+          "REVISED": 8,
+          "REVIEW_INVALID_FALLBACK": 1
+        },
+        "terminal_reason_counts": {
+          "red_team_revision": 8,
+          "red_team_revision_invalid_fallback": 1
+        },
+        "failure_mode_counts": {
+          "Budget_Exhausted": 5,
+          "Tool_Or_Parse_Error": 1
+        },
+        "vs_single_total_tokens_avg_ratio": 1.6123739148604752,
+        "vs_single_cost_usd_avg_ratio": 1.77676560222605,
+        "vs_single_latency_s_avg_ratio": 1.1023534814304572,
+        "vs_single_tool_calls_count_avg_ratio": 0.9532710280373832,
+        "strict_delta_vs_single_pp": 22.222222222222225
+      }
+    },
+    "google/gemini-3.5-flash-lite": {
+      "single_agent": {
+        "n": 9,
+        "strict_joint_correct": 3,
+        "strict_joint_correct_pct": 33.333333333333336,
+        "top1_device_correct": 5,
+        "top1_device_correct_pct": 55.55555555555556,
+        "root_cause_correct": 6,
+        "root_cause_correct_pct": 66.66666666666667,
+        "evidence_backed_correct": 3,
+        "evidence_backed_correct_pct": 33.333333333333336,
+        "error_count": 0,
+        "abstention_count": 0,
+        "hit_cutoff_count": 0,
+        "prompt_tokens_avg": 67212.44444444444,
+        "prompt_tokens_median": 70088.0,
+        "prompt_tokens_total": 604912.0,
+        "completion_tokens_avg": 474.1111111111111,
+        "completion_tokens_median": 482.0,
+        "completion_tokens_total": 4267.0,
+        "total_tokens_avg": 67686.55555555556,
+        "total_tokens_median": 70547.0,
+        "total_tokens_total": 609179.0,
+        "cost_usd_avg": 0.02134888888888889,
+        "cost_usd_median": 0.022384,
+        "cost_usd_total": 0.19214,
+        "latency_s_avg": 42.35433333333334,
+        "latency_s_median": 34.886,
+        "latency_s_total": 381.189,
+        "tool_calls_count_avg": 10.333333333333334,
+        "tool_calls_count_median": 11.0,
+        "tool_calls_count_total": 93.0,
+        "infra_retries_total": 0.0,
+        "infra_timeouts_total": 0.0,
+        "discovery_tool_calls_total": 0.0,
+        "verifier_tool_calls_total": 0.0,
+        "evidence_count_total": 0.0,
+        "error_rows": 0,
+        "verification_status_counts": {
+          "(không có)": 9
+        },
+        "terminal_reason_counts": {
+          "(không có)": 9
+        },
+        "failure_mode_counts": {
+          "Context_Bloat": 6
+        },
+        "vs_single_total_tokens_avg_ratio": 1.0,
+        "vs_single_cost_usd_avg_ratio": 1.0,
+        "vs_single_latency_s_avg_ratio": 1.0,
+        "vs_single_tool_calls_count_avg_ratio": 1.0,
+        "strict_delta_vs_single_pp": 0.0
+      },
+      "multi_agent_v2": {
+        "n": 9,
+        "strict_joint_correct": 6,
+        "strict_joint_correct_pct": 66.66666666666667,
+        "top1_device_correct": 7,
+        "top1_device_correct_pct": 77.77777777777777,
+        "root_cause_correct": 8,
+        "root_cause_correct_pct": 88.88888888888889,
+        "evidence_backed_correct": 6,
+        "evidence_backed_correct_pct": 66.66666666666667,
+        "error_count": 0,
+        "abstention_count": 0,
+        "hit_cutoff_count": 6,
+        "prompt_tokens_avg": 36691.444444444445,
+        "prompt_tokens_median": 42314.0,
+        "prompt_tokens_total": 330223.0,
+        "completion_tokens_avg": 1217.888888888889,
+        "completion_tokens_median": 1312.0,
+        "completion_tokens_total": 10961.0,
+        "total_tokens_avg": 37909.333333333336,
+        "total_tokens_median": 43742.0,
+        "total_tokens_total": 341184.0,
+        "cost_usd_avg": 0.01405211111111111,
+        "cost_usd_median": 0.016264,
+        "cost_usd_total": 0.126469,
+        "latency_s_avg": 36.659666666666666,
+        "latency_s_median": 33.044,
+        "latency_s_total": 329.937,
+        "tool_calls_count_avg": 8.444444444444445,
+        "tool_calls_count_median": 10.0,
+        "tool_calls_count_total": 76.0,
+        "infra_retries_total": 0.0,
+        "infra_timeouts_total": 0.0,
+        "discovery_tool_calls_total": 76.0,
+        "verifier_tool_calls_total": 0.0,
+        "evidence_count_total": 76.0,
+        "error_rows": 0,
+        "verification_status_counts": {
+          "APPROVED": 9
+        },
+        "terminal_reason_counts": {
+          "approved": 9
+        },
+        "failure_mode_counts": {
+          "Budget_Exhausted": 1,
+          "Infinite_Loop": 2
+        },
+        "vs_single_total_tokens_avg_ratio": 0.5600718343869372,
+        "vs_single_cost_usd_avg_ratio": 0.6582127615280524,
+        "vs_single_latency_s_avg_ratio": 0.8655470121121018,
+        "vs_single_tool_calls_count_avg_ratio": 0.8172043010752688,
+        "strict_delta_vs_single_pp": 33.333333333333336
+      },
+      "multi_agent_v3_panel": {
+        "n": 9,
+        "strict_joint_correct": 5,
+        "strict_joint_correct_pct": 55.55555555555556,
+        "top1_device_correct": 7,
+        "top1_device_correct_pct": 77.77777777777777,
+        "root_cause_correct": 6,
+        "root_cause_correct_pct": 66.66666666666667,
+        "evidence_backed_correct": 5,
+        "evidence_backed_correct_pct": 55.55555555555556,
+        "error_count": 0,
+        "abstention_count": 0,
+        "hit_cutoff_count": 9,
+        "prompt_tokens_avg": 39883.666666666664,
+        "prompt_tokens_median": 39508.0,
+        "prompt_tokens_total": 358953.0,
+        "completion_tokens_avg": 1651.7777777777778,
+        "completion_tokens_median": 1658.0,
+        "completion_tokens_total": 14866.0,
+        "total_tokens_avg": 41535.444444444445,
+        "total_tokens_median": 41166.0,
+        "total_tokens_total": 373819.0,
+        "cost_usd_avg": 0.016094444444444446,
+        "cost_usd_median": 0.015916,
+        "cost_usd_total": 0.14485,
+        "latency_s_avg": 19.89777777777778,
+        "latency_s_median": 21.734,
+        "latency_s_total": 179.08,
+        "tool_calls_count_avg": 12.0,
+        "tool_calls_count_median": 12.0,
+        "tool_calls_count_total": 108.0,
+        "infra_retries_total": 0.0,
+        "infra_timeouts_total": 0.0,
+        "discovery_tool_calls_total": 108.0,
+        "verifier_tool_calls_total": 0.0,
+        "evidence_count_total": 108.0,
+        "error_rows": 0,
+        "verification_status_counts": {
+          "PANEL_ARBITRATED": 9
+        },
+        "terminal_reason_counts": {
+          "judge_selected": 9
+        },
+        "failure_mode_counts": {
+          "Infinite_Loop": 4
+        },
+        "vs_single_total_tokens_avg_ratio": 0.6136439371678931,
+        "vs_single_cost_usd_avg_ratio": 0.7538773810762985,
+        "vs_single_latency_s_avg_ratio": 0.4697931996988371,
+        "vs_single_tool_calls_count_avg_ratio": 1.161290322580645,
+        "strict_delta_vs_single_pp": 22.22222222222222
+      },
+      "multi_agent_v4_relay": {
+        "n": 9,
+        "strict_joint_correct": 8,
+        "strict_joint_correct_pct": 88.88888888888889,
+        "top1_device_correct": 8,
+        "top1_device_correct_pct": 88.88888888888889,
+        "root_cause_correct": 9,
+        "root_cause_correct_pct": 100.0,
+        "evidence_backed_correct": 8,
+        "evidence_backed_correct_pct": 88.88888888888889,
+        "error_count": 0,
+        "abstention_count": 0,
+        "hit_cutoff_count": 9,
+        "prompt_tokens_avg": 39841.666666666664,
+        "prompt_tokens_median": 40344.0,
+        "prompt_tokens_total": 358575.0,
+        "completion_tokens_avg": 1278.3333333333333,
+        "completion_tokens_median": 1266.0,
+        "completion_tokens_total": 11505.0,
+        "total_tokens_avg": 41120.0,
+        "total_tokens_median": 41643.0,
+        "total_tokens_total": 370080.0,
+        "cost_usd_avg": 0.015148222222222223,
+        "cost_usd_median": 0.015351,
+        "cost_usd_total": 0.136334,
+        "latency_s_avg": 26.910666666666668,
+        "latency_s_median": 23.796,
+        "latency_s_total": 242.196,
+        "tool_calls_count_avg": 6.888888888888889,
+        "tool_calls_count_median": 7.0,
+        "tool_calls_count_total": 62.0,
+        "infra_retries_total": 0.0,
+        "infra_timeouts_total": 0.0,
+        "discovery_tool_calls_total": 60.0,
+        "verifier_tool_calls_total": 2.0,
+        "evidence_count_total": 62.0,
+        "error_rows": 0,
+        "verification_status_counts": {
+          "UPHELD": 9
+        },
+        "terminal_reason_counts": {
+          "red_team_upheld": 9
+        },
+        "failure_mode_counts": {
+          "Budget_Exhausted": 1
+        },
+        "vs_single_total_tokens_avg_ratio": 0.6075061681377723,
+        "vs_single_cost_usd_avg_ratio": 0.7095555324242739,
+        "vs_single_latency_s_avg_ratio": 0.6353698558982551,
+        "vs_single_tool_calls_count_avg_ratio": 0.6666666666666666,
+        "strict_delta_vs_single_pp": 55.55555555555555
+      }
+    }
+  },
+  "categories": [
+    "ACL_Error",
+    "BGP_Error",
+    "Interface_IP_Error",
+    "OSPF_Error",
+    "Physical_Link"
+  ],
+  "category_cells": {
+    "ACL_Error": {
+      "google/gemini-3.5-flash-lite": {
+        "single_agent": {
+          "n": 1,
+          "strict_correct": 0,
+          "strict_pct": 0.0
+        },
+        "multi_agent_v2": {
+          "n": 1,
+          "strict_correct": 1,
+          "strict_pct": 100.0
+        },
+        "multi_agent_v3_panel": {
+          "n": 1,
+          "strict_correct": 0,
+          "strict_pct": 0.0
+        },
+        "multi_agent_v4_relay": {
+          "n": 1,
+          "strict_correct": 1,
+          "strict_pct": 100.0
+        }
+      },
+      "openai/gpt-5.4-nano-2026-03-17": {
+        "single_agent": {
+          "n": 1,
+          "strict_correct": 0,
+          "strict_pct": 0.0
+        },
+        "multi_agent_v2": {
+          "n": 1,
+          "strict_correct": 0,
+          "strict_pct": 0.0
+        },
+        "multi_agent_v3_panel": {
+          "n": 1,
+          "strict_correct": 1,
+          "strict_pct": 100.0
+        },
+        "multi_agent_v4_relay": {
+          "n": 1,
+          "strict_correct": 1,
+          "strict_pct": 100.0
+        }
+      }
+    },
+    "BGP_Error": {
+      "google/gemini-3.5-flash-lite": {
+        "single_agent": {
+          "n": 2,
+          "strict_correct": 0,
+          "strict_pct": 0.0
+        },
+        "multi_agent_v2": {
+          "n": 2,
+          "strict_correct": 1,
+          "strict_pct": 50.0
+        },
+        "multi_agent_v3_panel": {
+          "n": 2,
+          "strict_correct": 1,
+          "strict_pct": 50.0
+        },
+        "multi_agent_v4_relay": {
+          "n": 2,
+          "strict_correct": 1,
+          "strict_pct": 50.0
+        }
+      },
+      "openai/gpt-5.4-nano-2026-03-17": {
+        "single_agent": {
+          "n": 2,
+          "strict_correct": 0,
+          "strict_pct": 0.0
+        },
+        "multi_agent_v2": {
+          "n": 2,
+          "strict_correct": 2,
+          "strict_pct": 100.0
+        },
+        "multi_agent_v3_panel": {
+          "n": 2,
+          "strict_correct": 0,
+          "strict_pct": 0.0
+        },
+        "multi_agent_v4_relay": {
+          "n": 2,
+          "strict_correct": 0,
+          "strict_pct": 0.0
+        }
+      }
+    },
+    "Interface_IP_Error": {
+      "google/gemini-3.5-flash-lite": {
+        "single_agent": {
+          "n": 2,
+          "strict_correct": 0,
+          "strict_pct": 0.0
+        },
+        "multi_agent_v2": {
+          "n": 2,
+          "strict_correct": 1,
+          "strict_pct": 50.0
+        },
+        "multi_agent_v3_panel": {
+          "n": 2,
+          "strict_correct": 1,
+          "strict_pct": 50.0
+        },
+        "multi_agent_v4_relay": {
+          "n": 2,
+          "strict_correct": 2,
+          "strict_pct": 100.0
+        }
+      },
+      "openai/gpt-5.4-nano-2026-03-17": {
+        "single_agent": {
+          "n": 2,
+          "strict_correct": 0,
+          "strict_pct": 0.0
+        },
+        "multi_agent_v2": {
+          "n": 2,
+          "strict_correct": 0,
+          "strict_pct": 0.0
+        },
+        "multi_agent_v3_panel": {
+          "n": 2,
+          "strict_correct": 0,
+          "strict_pct": 0.0
+        },
+        "multi_agent_v4_relay": {
+          "n": 2,
+          "strict_correct": 0,
+          "strict_pct": 0.0
+        }
+      }
+    },
+    "OSPF_Error": {
+      "google/gemini-3.5-flash-lite": {
+        "single_agent": {
+          "n": 2,
+          "strict_correct": 2,
+          "strict_pct": 100.0
+        },
+        "multi_agent_v2": {
+          "n": 2,
+          "strict_correct": 1,
+          "strict_pct": 50.0
+        },
+        "multi_agent_v3_panel": {
+          "n": 2,
+          "strict_correct": 1,
+          "strict_pct": 50.0
+        },
+        "multi_agent_v4_relay": {
+          "n": 2,
+          "strict_correct": 2,
+          "strict_pct": 100.0
+        }
+      },
+      "openai/gpt-5.4-nano-2026-03-17": {
+        "single_agent": {
+          "n": 2,
+          "strict_correct": 0,
+          "strict_pct": 0.0
+        },
+        "multi_agent_v2": {
+          "n": 2,
+          "strict_correct": 0,
+          "strict_pct": 0.0
+        },
+        "multi_agent_v3_panel": {
+          "n": 2,
+          "strict_correct": 1,
+          "strict_pct": 50.0
+        },
+        "multi_agent_v4_relay": {
+          "n": 2,
+          "strict_correct": 1,
+          "strict_pct": 50.0
+        }
+      }
+    },
+    "Physical_Link": {
+      "google/gemini-3.5-flash-lite": {
+        "single_agent": {
+          "n": 2,
+          "strict_correct": 1,
+          "strict_pct": 50.0
+        },
+        "multi_agent_v2": {
+          "n": 2,
+          "strict_correct": 2,
+          "strict_pct": 100.0
+        },
+        "multi_agent_v3_panel": {
+          "n": 2,
+          "strict_correct": 2,
+          "strict_pct": 100.0
+        },
+        "multi_agent_v4_relay": {
+          "n": 2,
+          "strict_correct": 2,
+          "strict_pct": 100.0
+        }
+      },
+      "openai/gpt-5.4-nano-2026-03-17": {
+        "single_agent": {
+          "n": 2,
+          "strict_correct": 1,
+          "strict_pct": 50.0
+        },
+        "multi_agent_v2": {
+          "n": 2,
+          "strict_correct": 0,
+          "strict_pct": 0.0
+        },
+        "multi_agent_v3_panel": {
+          "n": 2,
+          "strict_correct": 2,
+          "strict_pct": 100.0
+        },
+        "multi_agent_v4_relay": {
+          "n": 2,
+          "strict_correct": 1,
+          "strict_pct": 50.0
+        }
+      }
+    }
+  },
+  "paired": [
+    {
+      "model": "google/gemini-3.5-flash-lite",
+      "candidate": "multi_agent_v2",
+      "baseline": "single_agent",
+      "metric": "strict_joint_correct",
+      "n_pairs": 9,
+      "candidate_acc": 0.6666666666666666,
+      "single_acc": 0.3333333333333333,
+      "delta_pp": 33.333333333333336,
+      "candidate_only": 4,
+      "single_only": 1,
+      "both_correct": 2,
+      "both_wrong": 2,
+      "mcnemar_exact_p": 0.375,
+      "delta_ci_low_pp": -10.855824428941972,
+      "delta_ci_high_pp": 63.42065827588613
+    },
+    {
+      "model": "google/gemini-3.5-flash-lite",
+      "candidate": "multi_agent_v2",
+      "baseline": "single_agent",
+      "metric": "top1_device_correct",
+      "n_pairs": 9,
+      "candidate_acc": 0.7777777777777778,
+      "single_acc": 0.5555555555555556,
+      "delta_pp": 22.22222222222222,
+      "candidate_only": 3,
+      "single_only": 1,
+      "both_correct": 4,
+      "both_wrong": 1,
+      "mcnemar_exact_p": 0.625,
+      "delta_ci_low_pp": -19.14356383890425,
+      "delta_ci_high_pp": 55.198843523984365
+    },
+    {
+      "model": "google/gemini-3.5-flash-lite",
+      "candidate": "multi_agent_v2",
+      "baseline": "single_agent",
+      "metric": "root_cause_correct",
+      "n_pairs": 9,
+      "candidate_acc": 0.8888888888888888,
+      "single_acc": 0.6666666666666666,
+      "delta_pp": 22.22222222222222,
+      "candidate_only": 3,
+      "single_only": 1,
+      "both_correct": 5,
+      "both_wrong": 0,
+      "mcnemar_exact_p": 0.625,
+      "delta_ci_low_pp": -16.52905875464411,
+      "delta_ci_high_pp": 54.77298448017061
+    },
+    {
+      "model": "google/gemini-3.5-flash-lite",
+      "candidate": "multi_agent_v2",
+      "baseline": "single_agent",
+      "metric": "evidence_backed_correct",
+      "n_pairs": 9,
+      "candidate_acc": 0.6666666666666666,
+      "single_acc": 0.3333333333333333,
+      "delta_pp": 33.333333333333336,
+      "candidate_only": 4,
+      "single_only": 1,
+      "both_correct": 2,
+      "both_wrong": 2,
+      "mcnemar_exact_p": 0.375,
+      "delta_ci_low_pp": -10.855824428941972,
+      "delta_ci_high_pp": 63.42065827588613
+    },
+    {
+      "model": "google/gemini-3.5-flash-lite",
+      "candidate": "multi_agent_v3_panel",
+      "baseline": "single_agent",
+      "metric": "strict_joint_correct",
+      "n_pairs": 9,
+      "candidate_acc": 0.5555555555555556,
+      "single_acc": 0.3333333333333333,
+      "delta_pp": 22.22222222222222,
+      "candidate_only": 3,
+      "single_only": 1,
+      "both_correct": 2,
+      "both_wrong": 3,
+      "mcnemar_exact_p": 0.625,
+      "delta_ci_low_pp": -20.333594750717218,
+      "delta_ci_high_pp": 55.482922826794514
+    },
+    {
+      "model": "google/gemini-3.5-flash-lite",
+      "candidate": "multi_agent_v3_panel",
+      "baseline": "single_agent",
+      "metric": "top1_device_correct",
+      "n_pairs": 9,
+      "candidate_acc": 0.7777777777777778,
+      "single_acc": 0.5555555555555556,
+      "delta_pp": 22.22222222222222,
+      "candidate_only": 3,
+      "single_only": 1,
+      "both_correct": 4,
+      "both_wrong": 1,
+      "mcnemar_exact_p": 0.625,
+      "delta_ci_low_pp": -19.14356383890425,
+      "delta_ci_high_pp": 55.198843523984365
+    },
+    {
+      "model": "google/gemini-3.5-flash-lite",
+      "candidate": "multi_agent_v3_panel",
+      "baseline": "single_agent",
+      "metric": "root_cause_correct",
+      "n_pairs": 9,
+      "candidate_acc": 0.6666666666666666,
+      "single_acc": 0.6666666666666666,
+      "delta_pp": 0.0,
+      "candidate_only": 2,
+      "single_only": 2,
+      "both_correct": 4,
+      "both_wrong": 1,
+      "mcnemar_exact_p": 1.0,
+      "delta_ci_low_pp": -37.801645373832706,
+      "delta_ci_high_pp": 37.801645373832706
+    },
+    {
+      "model": "google/gemini-3.5-flash-lite",
+      "candidate": "multi_agent_v3_panel",
+      "baseline": "single_agent",
+      "metric": "evidence_backed_correct",
+      "n_pairs": 9,
+      "candidate_acc": 0.5555555555555556,
+      "single_acc": 0.3333333333333333,
+      "delta_pp": 22.22222222222222,
+      "candidate_only": 3,
+      "single_only": 1,
+      "both_correct": 2,
+      "both_wrong": 3,
+      "mcnemar_exact_p": 0.625,
+      "delta_ci_low_pp": -20.333594750717218,
+      "delta_ci_high_pp": 55.482922826794514
+    },
+    {
+      "model": "google/gemini-3.5-flash-lite",
+      "candidate": "multi_agent_v4_relay",
+      "baseline": "single_agent",
+      "metric": "strict_joint_correct",
+      "n_pairs": 9,
+      "candidate_acc": 0.8888888888888888,
+      "single_acc": 0.3333333333333333,
+      "delta_pp": 55.55555555555556,
+      "candidate_only": 5,
+      "single_only": 0,
+      "both_correct": 3,
+      "both_wrong": 1,
+      "mcnemar_exact_p": 0.0625,
+      "delta_ci_low_pp": 10.551344106866765,
+      "delta_ci_high_pp": 78.70366245014263
+    },
+    {
+      "model": "google/gemini-3.5-flash-lite",
+      "candidate": "multi_agent_v4_relay",
+      "baseline": "single_agent",
+      "metric": "top1_device_correct",
+      "n_pairs": 9,
+      "candidate_acc": 0.8888888888888888,
+      "single_acc": 0.5555555555555556,
+      "delta_pp": 33.333333333333336,
+      "candidate_only": 3,
+      "single_only": 0,
+      "both_correct": 5,
+      "both_wrong": 1,
+      "mcnemar_exact_p": 0.25,
+      "delta_ci_low_pp": -7.930317254760283,
+      "delta_ci_high_pp": 63.62967004371042
+    },
+    {
+      "model": "google/gemini-3.5-flash-lite",
+      "candidate": "multi_agent_v4_relay",
+      "baseline": "single_agent",
+      "metric": "root_cause_correct",
+      "n_pairs": 9,
+      "candidate_acc": 1.0,
+      "single_acc": 0.6666666666666666,
+      "delta_pp": 33.333333333333336,
+      "candidate_only": 3,
+      "single_only": 0,
+      "both_correct": 6,
+      "both_wrong": 0,
+      "mcnemar_exact_p": 0.25,
+      "delta_ci_low_pp": -3.3749921670036898,
+      "delta_ci_high_pp": 64.57978644196037
+    },
+    {
+      "model": "google/gemini-3.5-flash-lite",
+      "candidate": "multi_agent_v4_relay",
+      "baseline": "single_agent",
+      "metric": "evidence_backed_correct",
+      "n_pairs": 9,
+      "candidate_acc": 0.8888888888888888,
+      "single_acc": 0.3333333333333333,
+      "delta_pp": 55.55555555555556,
+      "candidate_only": 5,
+      "single_only": 0,
+      "both_correct": 3,
+      "both_wrong": 1,
+      "mcnemar_exact_p": 0.0625,
+      "delta_ci_low_pp": 10.551344106866765,
+      "delta_ci_high_pp": 78.70366245014263
+    },
+    {
+      "model": "openai/gpt-5.4-nano-2026-03-17",
+      "candidate": "multi_agent_v2",
+      "baseline": "single_agent",
+      "metric": "strict_joint_correct",
+      "n_pairs": 9,
+      "candidate_acc": 0.2222222222222222,
+      "single_acc": 0.1111111111111111,
+      "delta_pp": 11.11111111111111,
+      "candidate_only": 2,
+      "single_only": 1,
+      "both_correct": 0,
+      "both_wrong": 6,
+      "mcnemar_exact_p": 1.0,
+      "delta_ci_low_pp": -24.969895559487792,
+      "delta_ci_high_pp": 44.88519739854631
+    },
+    {
+      "model": "openai/gpt-5.4-nano-2026-03-17",
+      "candidate": "multi_agent_v2",
+      "baseline": "single_agent",
+      "metric": "top1_device_correct",
+      "n_pairs": 9,
+      "candidate_acc": 0.3333333333333333,
+      "single_acc": 0.4444444444444444,
+      "delta_pp": -11.11111111111111,
+      "candidate_only": 3,
+      "single_only": 4,
+      "both_correct": 0,
+      "both_wrong": 2,
+      "mcnemar_exact_p": 1.0,
+      "delta_ci_low_pp": -46.98979959695286,
+      "delta_ci_high_pp": 29.262041793724592
+    },
+    {
+      "model": "openai/gpt-5.4-nano-2026-03-17",
+      "candidate": "multi_agent_v2",
+      "baseline": "single_agent",
+      "metric": "root_cause_correct",
+      "n_pairs": 9,
+      "candidate_acc": 0.4444444444444444,
+      "single_acc": 0.2222222222222222,
+      "delta_pp": 22.22222222222222,
+      "candidate_only": 3,
+      "single_only": 1,
+      "both_correct": 1,
+      "both_wrong": 4,
+      "mcnemar_exact_p": 0.625,
+      "delta_ci_low_pp": -19.14356383890425,
+      "delta_ci_high_pp": 55.19884352398437
+    },
+    {
+      "model": "openai/gpt-5.4-nano-2026-03-17",
+      "candidate": "multi_agent_v2",
+      "baseline": "single_agent",
+      "metric": "evidence_backed_correct",
+      "n_pairs": 9,
+      "candidate_acc": 0.2222222222222222,
+      "single_acc": 0.1111111111111111,
+      "delta_pp": 11.11111111111111,
+      "candidate_only": 2,
+      "single_only": 1,
+      "both_correct": 0,
+      "both_wrong": 6,
+      "mcnemar_exact_p": 1.0,
+      "delta_ci_low_pp": -24.969895559487792,
+      "delta_ci_high_pp": 44.88519739854631
+    },
+    {
+      "model": "openai/gpt-5.4-nano-2026-03-17",
+      "candidate": "multi_agent_v3_panel",
+      "baseline": "single_agent",
+      "metric": "strict_joint_correct",
+      "n_pairs": 9,
+      "candidate_acc": 0.4444444444444444,
+      "single_acc": 0.1111111111111111,
+      "delta_pp": 33.333333333333336,
+      "candidate_only": 3,
+      "single_only": 0,
+      "both_correct": 1,
+      "both_wrong": 5,
+      "mcnemar_exact_p": 0.25,
+      "delta_ci_low_pp": -7.930317254760276,
+      "delta_ci_high_pp": 63.62967004371041
+    },
+    {
+      "model": "openai/gpt-5.4-nano-2026-03-17",
+      "candidate": "multi_agent_v3_panel",
+      "baseline": "single_agent",
+      "metric": "top1_device_correct",
+      "n_pairs": 9,
+      "candidate_acc": 0.5555555555555556,
+      "single_acc": 0.4444444444444444,
+      "delta_pp": 11.11111111111111,
+      "candidate_only": 2,
+      "single_only": 1,
+      "both_correct": 3,
+      "both_wrong": 3,
+      "mcnemar_exact_p": 1.0,
+      "delta_ci_low_pp": -29.746121452162008,
+      "delta_ci_high_pp": 47.267732734476745
+    },
+    {
+      "model": "openai/gpt-5.4-nano-2026-03-17",
+      "candidate": "multi_agent_v3_panel",
+      "baseline": "single_agent",
+      "metric": "root_cause_correct",
+      "n_pairs": 9,
+      "candidate_acc": 0.4444444444444444,
+      "single_acc": 0.2222222222222222,
+      "delta_pp": 22.22222222222222,
+      "candidate_only": 3,
+      "single_only": 1,
+      "both_correct": 1,
+      "both_wrong": 4,
+      "mcnemar_exact_p": 0.625,
+      "delta_ci_low_pp": -19.14356383890425,
+      "delta_ci_high_pp": 55.19884352398437
+    },
+    {
+      "model": "openai/gpt-5.4-nano-2026-03-17",
+      "candidate": "multi_agent_v3_panel",
+      "baseline": "single_agent",
+      "metric": "evidence_backed_correct",
+      "n_pairs": 9,
+      "candidate_acc": 0.4444444444444444,
+      "single_acc": 0.1111111111111111,
+      "delta_pp": 33.333333333333336,
+      "candidate_only": 3,
+      "single_only": 0,
+      "both_correct": 1,
+      "both_wrong": 5,
+      "mcnemar_exact_p": 0.25,
+      "delta_ci_low_pp": -7.930317254760276,
+      "delta_ci_high_pp": 63.62967004371041
+    },
+    {
+      "model": "openai/gpt-5.4-nano-2026-03-17",
+      "candidate": "multi_agent_v4_relay",
+      "baseline": "single_agent",
+      "metric": "strict_joint_correct",
+      "n_pairs": 9,
+      "candidate_acc": 0.3333333333333333,
+      "single_acc": 0.1111111111111111,
+      "delta_pp": 22.22222222222222,
+      "candidate_only": 2,
+      "single_only": 0,
+      "both_correct": 1,
+      "both_wrong": 6,
+      "mcnemar_exact_p": 0.5,
+      "delta_ci_low_pp": -16.529058754644108,
+      "delta_ci_high_pp": 54.77298448017061
+    },
+    {
+      "model": "openai/gpt-5.4-nano-2026-03-17",
+      "candidate": "multi_agent_v4_relay",
+      "baseline": "single_agent",
+      "metric": "top1_device_correct",
+      "n_pairs": 9,
+      "candidate_acc": 0.6666666666666666,
+      "single_acc": 0.4444444444444444,
+      "delta_pp": 22.22222222222222,
+      "candidate_only": 2,
+      "single_only": 0,
+      "both_correct": 4,
+      "both_wrong": 3,
+      "mcnemar_exact_p": 0.5,
+      "delta_ci_low_pp": -20.333594750717218,
+      "delta_ci_high_pp": 55.48292282679451
+    },
+    {
+      "model": "openai/gpt-5.4-nano-2026-03-17",
+      "candidate": "multi_agent_v4_relay",
+      "baseline": "single_agent",
+      "metric": "root_cause_correct",
+      "n_pairs": 9,
+      "candidate_acc": 0.3333333333333333,
+      "single_acc": 0.2222222222222222,
+      "delta_pp": 11.11111111111111,
+      "candidate_only": 2,
+      "single_only": 1,
+      "both_correct": 1,
+      "both_wrong": 5,
+      "mcnemar_exact_p": 1.0,
+      "delta_ci_low_pp": -27.748909140384512,
+      "delta_ci_high_pp": 46.17022772840152
+    },
+    {
+      "model": "openai/gpt-5.4-nano-2026-03-17",
+      "candidate": "multi_agent_v4_relay",
+      "baseline": "single_agent",
+      "metric": "evidence_backed_correct",
+      "n_pairs": 9,
+      "candidate_acc": 0.3333333333333333,
+      "single_acc": 0.1111111111111111,
+      "delta_pp": 22.22222222222222,
+      "candidate_only": 2,
+      "single_only": 0,
+      "both_correct": 1,
+      "both_wrong": 6,
+      "mcnemar_exact_p": 0.5,
+      "delta_ci_low_pp": -16.529058754644108,
+      "delta_ci_high_pp": 54.77298448017061
+    }
+  ],
+  "error_details": [
+    {
+      "case_id": "IFACE-01",
+      "model": "openai/gpt-5.4-nano-2026-03-17",
+      "system": "multi_agent_v4_relay",
+      "error": "Red-team reviewer issue: fault_category must be exactly one of Physical_Link, OSPF_Error, BGP_Error, ACL_Error, Interface_IP_Error; got 'INCONCLUSIVE'."
+    }
+  ],
+  "matrix": [
+    {
+      "model": "google/gemini-3.5-flash-lite",
+      "case_id": "ACL-03",
+      "category": "ACL_Error",
+      "gt_device": "R2",
+      "gt_category": "ACL_Error",
+      "single_agent": {
+        "strict": false,
+        "device": true,
+        "category_correct": false,
+        "pred_device": "R2",
+        "pred_category": "BGP_Error",
+        "error": "",
+        "status": "",
+        "abstained": false
+      },
+      "multi_agent_v2": {
+        "strict": true,
+        "device": true,
+        "category_correct": true,
+        "pred_device": "R2",
+        "pred_category": "ACL_Error",
+        "error": "",
+        "status": "APPROVED",
+        "abstained": false
+      },
+      "multi_agent_v3_panel": {
+        "strict": false,
+        "device": true,
+        "category_correct": false,
+        "pred_device": "R2",
+        "pred_category": "BGP_Error",
+        "error": "",
+        "status": "PANEL_ARBITRATED",
+        "abstained": false
+      },
+      "multi_agent_v4_relay": {
+        "strict": true,
+        "device": true,
+        "category_correct": true,
+        "pred_device": "R2",
+        "pred_category": "ACL_Error",
+        "error": "",
+        "status": "UPHELD",
+        "abstained": false
+      }
+    },
+    {
+      "model": "google/gemini-3.5-flash-lite",
+      "case_id": "BGP-01",
+      "category": "BGP_Error",
+      "gt_device": "R2",
+      "gt_category": "BGP_Error",
+      "single_agent": {
+        "strict": false,
+        "device": true,
+        "category_correct": false,
+        "pred_device": "R2",
+        "pred_category": "Interface_IP_Error",
+        "error": "",
+        "status": "",
+        "abstained": false
+      },
+      "multi_agent_v2": {
+        "strict": true,
+        "device": true,
+        "category_correct": true,
+        "pred_device": "R2",
+        "pred_category": "BGP_Error",
+        "error": "",
+        "status": "APPROVED",
+        "abstained": false
+      },
+      "multi_agent_v3_panel": {
+        "strict": true,
+        "device": true,
+        "category_correct": true,
+        "pred_device": "R2",
+        "pred_category": "BGP_Error",
+        "error": "",
+        "status": "PANEL_ARBITRATED",
+        "abstained": false
+      },
+      "multi_agent_v4_relay": {
+        "strict": true,
+        "device": true,
+        "category_correct": true,
+        "pred_device": "R2",
+        "pred_category": "BGP_Error",
+        "error": "",
+        "status": "UPHELD",
+        "abstained": false
+      }
+    },
+    {
+      "model": "google/gemini-3.5-flash-lite",
+      "case_id": "BGP-06",
+      "category": "BGP_Error",
+      "gt_device": "R4",
+      "gt_category": "BGP_Error",
+      "single_agent": {
+        "strict": false,
+        "device": false,
+        "category_correct": true,
+        "pred_device": "R2",
+        "pred_category": "BGP_Error",
+        "error": "",
+        "status": "",
+        "abstained": false
+      },
+      "multi_agent_v2": {
+        "strict": false,
+        "device": false,
+        "category_correct": true,
+        "pred_device": "R2",
+        "pred_category": "BGP_Error",
+        "error": "",
+        "status": "APPROVED",
+        "abstained": false
+      },
+      "multi_agent_v3_panel": {
+        "strict": false,
+        "device": false,
+        "category_correct": false,
+        "pred_device": "R2",
+        "pred_category": "OSPF_Error",
+        "error": "",
+        "status": "PANEL_ARBITRATED",
+        "abstained": false
+      },
+      "multi_agent_v4_relay": {
+        "strict": false,
+        "device": false,
+        "category_correct": true,
+        "pred_device": "R2",
+        "pred_category": "BGP_Error",
+        "error": "",
+        "status": "UPHELD",
+        "abstained": false
+      }
+    },
+    {
+      "model": "google/gemini-3.5-flash-lite",
+      "case_id": "IFACE-01",
+      "category": "Interface_IP_Error",
+      "gt_device": "R1",
+      "gt_category": "Interface_IP_Error",
+      "single_agent": {
+        "strict": false,
+        "device": false,
+        "category_correct": true,
+        "pred_device": "R6",
+        "pred_category": "Interface_IP_Error",
+        "error": "",
+        "status": "",
+        "abstained": false
+      },
+      "multi_agent_v2": {
+        "strict": true,
+        "device": true,
+        "category_correct": true,
+        "pred_device": "R1",
+        "pred_category": "Interface_IP_Error",
+        "error": "",
+        "status": "APPROVED",
+        "abstained": false
+      },
+      "multi_agent_v3_panel": {
+        "strict": true,
+        "device": true,
+        "category_correct": true,
+        "pred_device": "R1",
+        "pred_category": "Interface_IP_Error",
+        "error": "",
+        "status": "PANEL_ARBITRATED",
+        "abstained": false
+      },
+      "multi_agent_v4_relay": {
+        "strict": true,
+        "device": true,
+        "category_correct": true,
+        "pred_device": "R1",
+        "pred_category": "Interface_IP_Error",
+        "error": "",
+        "status": "UPHELD",
+        "abstained": false
+      }
+    },
+    {
+      "model": "google/gemini-3.5-flash-lite",
+      "case_id": "IFACE-03",
+      "category": "Interface_IP_Error",
+      "gt_device": "R1",
+      "gt_category": "Interface_IP_Error",
+      "single_agent": {
+        "strict": false,
+        "device": false,
+        "category_correct": true,
+        "pred_device": "R2",
+        "pred_category": "Interface_IP_Error",
+        "error": "",
+        "status": "",
+        "abstained": false
+      },
+      "multi_agent_v2": {
+        "strict": false,
+        "device": true,
+        "category_correct": false,
+        "pred_device": "R1",
+        "pred_category": "Physical_Link",
+        "error": "",
+        "status": "APPROVED",
+        "abstained": false
+      },
+      "multi_agent_v3_panel": {
+        "strict": false,
+        "device": true,
+        "category_correct": false,
+        "pred_device": "R1",
+        "pred_category": "Physical_Link",
+        "error": "",
+        "status": "PANEL_ARBITRATED",
+        "abstained": false
+      },
+      "multi_agent_v4_relay": {
+        "strict": true,
+        "device": true,
+        "category_correct": true,
+        "pred_device": "R1",
+        "pred_category": "Interface_IP_Error",
+        "error": "",
+        "status": "UPHELD",
+        "abstained": false
+      }
+    },
+    {
+      "model": "google/gemini-3.5-flash-lite",
+      "case_id": "OSPF-03",
+      "category": "OSPF_Error",
+      "gt_device": "R1",
+      "gt_category": "OSPF_Error",
+      "single_agent": {
+        "strict": true,
+        "device": true,
+        "category_correct": true,
+        "pred_device": "R1",
+        "pred_category": "OSPF_Error",
+        "error": "",
+        "status": "",
+        "abstained": false
+      },
+      "multi_agent_v2": {
+        "strict": true,
+        "device": true,
+        "category_correct": true,
+        "pred_device": "R1",
+        "pred_category": "OSPF_Error",
+        "error": "",
+        "status": "APPROVED",
+        "abstained": false
+      },
+      "multi_agent_v3_panel": {
+        "strict": false,
+        "device": false,
+        "category_correct": true,
+        "pred_device": "R2",
+        "pred_category": "OSPF_Error",
+        "error": "",
+        "status": "PANEL_ARBITRATED",
+        "abstained": false
+      },
+      "multi_agent_v4_relay": {
+        "strict": true,
+        "device": true,
+        "category_correct": true,
+        "pred_device": "R1",
+        "pred_category": "OSPF_Error",
+        "error": "",
+        "status": "UPHELD",
+        "abstained": false
+      }
+    },
+    {
+      "model": "google/gemini-3.5-flash-lite",
+      "case_id": "OSPF-06",
+      "category": "OSPF_Error",
+      "gt_device": "R4",
+      "gt_category": "OSPF_Error",
+      "single_agent": {
+        "strict": true,
+        "device": true,
+        "category_correct": true,
+        "pred_device": "R4",
+        "pred_category": "OSPF_Error",
+        "error": "",
+        "status": "",
+        "abstained": false
+      },
+      "multi_agent_v2": {
+        "strict": false,
+        "device": false,
+        "category_correct": true,
+        "pred_device": "R6",
+        "pred_category": "OSPF_Error",
+        "error": "",
+        "status": "APPROVED",
+        "abstained": false
+      },
+      "multi_agent_v3_panel": {
+        "strict": true,
+        "device": true,
+        "category_correct": true,
+        "pred_device": "R4",
+        "pred_category": "OSPF_Error",
+        "error": "",
+        "status": "PANEL_ARBITRATED",
+        "abstained": false
+      },
+      "multi_agent_v4_relay": {
+        "strict": true,
+        "device": true,
+        "category_correct": true,
+        "pred_device": "R4",
+        "pred_category": "OSPF_Error",
+        "error": "",
+        "status": "UPHELD",
+        "abstained": false
+      }
+    },
+    {
+      "model": "google/gemini-3.5-flash-lite",
+      "case_id": "PHY-01",
+      "category": "Physical_Link",
+      "gt_device": "R1",
+      "gt_category": "Physical_Link",
+      "single_agent": {
+        "strict": false,
+        "device": false,
+        "category_correct": false,
+        "pred_device": "R2",
+        "pred_category": "BGP_Error",
+        "error": "",
+        "status": "",
+        "abstained": false
+      },
+      "multi_agent_v2": {
+        "strict": true,
+        "device": true,
+        "category_correct": true,
+        "pred_device": "R1",
+        "pred_category": "Physical_Link",
+        "error": "",
+        "status": "APPROVED",
+        "abstained": false
+      },
+      "multi_agent_v3_panel": {
+        "strict": true,
+        "device": true,
+        "category_correct": true,
+        "pred_device": "R1",
+        "pred_category": "Physical_Link",
+        "error": "",
+        "status": "PANEL_ARBITRATED",
+        "abstained": false
+      },
+      "multi_agent_v4_relay": {
+        "strict": true,
+        "device": true,
+        "category_correct": true,
+        "pred_device": "R1",
+        "pred_category": "Physical_Link",
+        "error": "",
+        "status": "UPHELD",
+        "abstained": false
+      }
+    },
+    {
+      "model": "google/gemini-3.5-flash-lite",
+      "case_id": "PHY-03",
+      "category": "Physical_Link",
+      "gt_device": "R2",
+      "gt_category": "Physical_Link",
+      "single_agent": {
+        "strict": true,
+        "device": true,
+        "category_correct": true,
+        "pred_device": "R2",
+        "pred_category": "Physical_Link",
+        "error": "",
+        "status": "",
+        "abstained": false
+      },
+      "multi_agent_v2": {
+        "strict": true,
+        "device": true,
+        "category_correct": true,
+        "pred_device": "R2",
+        "pred_category": "Physical_Link",
+        "error": "",
+        "status": "APPROVED",
+        "abstained": false
+      },
+      "multi_agent_v3_panel": {
+        "strict": true,
+        "device": true,
+        "category_correct": true,
+        "pred_device": "R2",
+        "pred_category": "Physical_Link",
+        "error": "",
+        "status": "PANEL_ARBITRATED",
+        "abstained": false
+      },
+      "multi_agent_v4_relay": {
+        "strict": true,
+        "device": true,
+        "category_correct": true,
+        "pred_device": "R2",
+        "pred_category": "Physical_Link",
+        "error": "",
+        "status": "UPHELD",
+        "abstained": false
+      }
+    },
+    {
+      "model": "openai/gpt-5.4-nano-2026-03-17",
+      "case_id": "ACL-03",
+      "category": "ACL_Error",
+      "gt_device": "R2",
+      "gt_category": "ACL_Error",
+      "single_agent": {
+        "strict": false,
+        "device": false,
+        "category_correct": false,
+        "pred_device": "R1",
+        "pred_category": "Physical_Link",
+        "error": "",
+        "status": "",
+        "abstained": false
+      },
+      "multi_agent_v2": {
+        "strict": false,
+        "device": false,
+        "category_correct": false,
+        "pred_device": "R1",
+        "pred_category": "OSPF_Error",
+        "error": "",
+        "status": "REJECTED",
+        "abstained": false
+      },
+      "multi_agent_v3_panel": {
+        "strict": true,
+        "device": true,
+        "category_correct": true,
+        "pred_device": "R2",
+        "pred_category": "ACL_Error",
+        "error": "",
+        "status": "PANEL_ARBITRATED",
+        "abstained": false
+      },
+      "multi_agent_v4_relay": {
+        "strict": true,
+        "device": true,
+        "category_correct": true,
+        "pred_device": "R2",
+        "pred_category": "ACL_Error",
+        "error": "",
+        "status": "REVISED",
+        "abstained": false
+      }
+    },
+    {
+      "model": "openai/gpt-5.4-nano-2026-03-17",
+      "case_id": "BGP-01",
+      "category": "BGP_Error",
+      "gt_device": "R2",
+      "gt_category": "BGP_Error",
+      "single_agent": {
+        "strict": false,
+        "device": false,
+        "category_correct": false,
+        "pred_device": "R1",
+        "pred_category": "Physical_Link",
+        "error": "",
+        "status": "",
+        "abstained": false
+      },
+      "multi_agent_v2": {
+        "strict": true,
+        "device": true,
+        "category_correct": true,
+        "pred_device": "R2",
+        "pred_category": "BGP_Error",
+        "error": "",
+        "status": "REJECTED",
+        "abstained": false
+      },
+      "multi_agent_v3_panel": {
+        "strict": false,
+        "device": false,
+        "category_correct": false,
+        "pred_device": "R3",
+        "pred_category": "Physical_Link",
+        "error": "",
+        "status": "PANEL_ARBITRATED",
+        "abstained": false
+      },
+      "multi_agent_v4_relay": {
+        "strict": false,
+        "device": false,
+        "category_correct": false,
+        "pred_device": "R1",
+        "pred_category": "OSPF_Error",
+        "error": "",
+        "status": "REVISED",
+        "abstained": false
+      }
+    },
+    {
+      "model": "openai/gpt-5.4-nano-2026-03-17",
+      "case_id": "BGP-06",
+      "category": "BGP_Error",
+      "gt_device": "R4",
+      "gt_category": "BGP_Error",
+      "single_agent": {
+        "strict": false,
+        "device": false,
+        "category_correct": false,
+        "pred_device": "R1",
+        "pred_category": "OSPF_Error",
+        "error": "",
+        "status": "",
+        "abstained": false
+      },
+      "multi_agent_v2": {
+        "strict": true,
+        "device": true,
+        "category_correct": true,
+        "pred_device": "R4",
+        "pred_category": "BGP_Error",
+        "error": "",
+        "status": "REJECTED",
+        "abstained": false
+      },
+      "multi_agent_v3_panel": {
+        "strict": false,
+        "device": false,
+        "category_correct": false,
+        "pred_device": "R1",
+        "pred_category": "Physical_Link",
+        "error": "",
+        "status": "PANEL_ARBITRATED",
+        "abstained": false
+      },
+      "multi_agent_v4_relay": {
+        "strict": false,
+        "device": false,
+        "category_correct": false,
+        "pred_device": "R1",
+        "pred_category": "Physical_Link",
+        "error": "",
+        "status": "REVISED",
+        "abstained": false
+      }
+    },
+    {
+      "model": "openai/gpt-5.4-nano-2026-03-17",
+      "case_id": "IFACE-01",
+      "category": "Interface_IP_Error",
+      "gt_device": "R1",
+      "gt_category": "Interface_IP_Error",
+      "single_agent": {
+        "strict": false,
+        "device": true,
+        "category_correct": false,
+        "pred_device": "R1",
+        "pred_category": "Physical_Link",
+        "error": "",
+        "status": "",
+        "abstained": false
+      },
+      "multi_agent_v2": {
+        "strict": false,
+        "device": false,
+        "category_correct": true,
+        "pred_device": "R6",
+        "pred_category": "Interface_IP_Error",
+        "error": "",
+        "status": "REJECTED",
+        "abstained": false
+      },
+      "multi_agent_v3_panel": {
+        "strict": false,
+        "device": false,
+        "category_correct": false,
+        "pred_device": "R6",
+        "pred_category": "ACL_Error",
+        "error": "",
+        "status": "PANEL_ARBITRATED",
+        "abstained": false
+      },
+      "multi_agent_v4_relay": {
+        "strict": false,
+        "device": true,
+        "category_correct": false,
+        "pred_device": "R1",
+        "pred_category": "OSPF_Error",
+        "error": "Red-team reviewer issue: fault_category must be exactly one of Physical_Link, OSPF_Error, BGP_Error, ACL_Error, Interface_IP_Error; got 'INCONCLUSIVE'.",
+        "status": "REVIEW_INVALID_FALLBACK",
+        "abstained": false
+      }
+    },
+    {
+      "model": "openai/gpt-5.4-nano-2026-03-17",
+      "case_id": "IFACE-03",
+      "category": "Interface_IP_Error",
+      "gt_device": "R1",
+      "gt_category": "Interface_IP_Error",
+      "single_agent": {
+        "strict": false,
+        "device": true,
+        "category_correct": false,
+        "pred_device": "R1",
+        "pred_category": "Physical_Link",
+        "error": "",
+        "status": "",
+        "abstained": false
+      },
+      "multi_agent_v2": {
+        "strict": false,
+        "device": false,
+        "category_correct": false,
+        "pred_device": "R6",
+        "pred_category": "ACL_Error",
+        "error": "",
+        "status": "REJECTED",
+        "abstained": false
+      },
+      "multi_agent_v3_panel": {
+        "strict": false,
+        "device": true,
+        "category_correct": false,
+        "pred_device": "R1",
+        "pred_category": "OSPF_Error",
+        "error": "",
+        "status": "PANEL_ARBITRATED",
+        "abstained": false
+      },
+      "multi_agent_v4_relay": {
+        "strict": false,
+        "device": true,
+        "category_correct": false,
+        "pred_device": "R1",
+        "pred_category": "Physical_Link",
+        "error": "",
+        "status": "REVISED",
+        "abstained": false
+      }
+    },
+    {
+      "model": "openai/gpt-5.4-nano-2026-03-17",
+      "case_id": "OSPF-03",
+      "category": "OSPF_Error",
+      "gt_device": "R1",
+      "gt_category": "OSPF_Error",
+      "single_agent": {
+        "strict": false,
+        "device": true,
+        "category_correct": false,
+        "pred_device": "R1",
+        "pred_category": "Physical_Link",
+        "error": "",
+        "status": "",
+        "abstained": false
+      },
+      "multi_agent_v2": {
+        "strict": false,
+        "device": false,
+        "category_correct": false,
+        "pred_device": "R6",
+        "pred_category": "ACL_Error",
+        "error": "",
+        "status": "REJECTED",
+        "abstained": false
+      },
+      "multi_agent_v3_panel": {
+        "strict": true,
+        "device": true,
+        "category_correct": true,
+        "pred_device": "R1",
+        "pred_category": "OSPF_Error",
+        "error": "",
+        "status": "PANEL_ARBITRATED",
+        "abstained": false
+      },
+      "multi_agent_v4_relay": {
+        "strict": true,
+        "device": true,
+        "category_correct": true,
+        "pred_device": "R1",
+        "pred_category": "OSPF_Error",
+        "error": "",
+        "status": "REVISED",
+        "abstained": false
+      }
+    },
+    {
+      "model": "openai/gpt-5.4-nano-2026-03-17",
+      "case_id": "OSPF-06",
+      "category": "OSPF_Error",
+      "gt_device": "R4",
+      "gt_category": "OSPF_Error",
+      "single_agent": {
+        "strict": false,
+        "device": false,
+        "category_correct": true,
+        "pred_device": "R1",
+        "pred_category": "OSPF_Error",
+        "error": "",
+        "status": "",
+        "abstained": false
+      },
+      "multi_agent_v2": {
+        "strict": false,
+        "device": true,
+        "category_correct": false,
+        "pred_device": "R4",
+        "pred_category": "BGP_Error",
+        "error": "",
+        "status": "REJECTED",
+        "abstained": false
+      },
+      "multi_agent_v3_panel": {
+        "strict": false,
+        "device": false,
+        "category_correct": false,
+        "pred_device": "R6",
+        "pred_category": "Physical_Link",
+        "error": "",
+        "status": "PANEL_ARBITRATED",
+        "abstained": false
+      },
+      "multi_agent_v4_relay": {
+        "strict": false,
+        "device": false,
+        "category_correct": false,
+        "pred_device": "R6",
+        "pred_category": "Physical_Link",
+        "error": "",
+        "status": "REVISED",
+        "abstained": false
+      }
+    },
+    {
+      "model": "openai/gpt-5.4-nano-2026-03-17",
+      "case_id": "PHY-01",
+      "category": "Physical_Link",
+      "gt_device": "R1",
+      "gt_category": "Physical_Link",
+      "single_agent": {
+        "strict": false,
+        "device": false,
+        "category_correct": false,
+        "pred_device": "R6",
+        "pred_category": "OSPF_Error",
+        "error": "",
+        "status": "",
+        "abstained": false
+      },
+      "multi_agent_v2": {
+        "strict": false,
+        "device": false,
+        "category_correct": false,
+        "pred_device": "R6",
+        "pred_category": "Interface_IP_Error",
+        "error": "",
+        "status": "REJECTED",
+        "abstained": false
+      },
+      "multi_agent_v3_panel": {
+        "strict": true,
+        "device": true,
+        "category_correct": true,
+        "pred_device": "R1",
+        "pred_category": "Physical_Link",
+        "error": "",
+        "status": "PANEL_ARBITRATED",
+        "abstained": false
+      },
+      "multi_agent_v4_relay": {
+        "strict": false,
+        "device": true,
+        "category_correct": false,
+        "pred_device": "R1",
+        "pred_category": "OSPF_Error",
+        "error": "",
+        "status": "REVISED",
+        "abstained": false
+      }
+    },
+    {
+      "model": "openai/gpt-5.4-nano-2026-03-17",
+      "case_id": "PHY-03",
+      "category": "Physical_Link",
+      "gt_device": "R2",
+      "gt_category": "Physical_Link",
+      "single_agent": {
+        "strict": true,
+        "device": true,
+        "category_correct": true,
+        "pred_device": "R2",
+        "pred_category": "Physical_Link",
+        "error": "",
+        "status": "",
+        "abstained": false
+      },
+      "multi_agent_v2": {
+        "strict": false,
+        "device": false,
+        "category_correct": true,
+        "pred_device": "R1",
+        "pred_category": "Physical_Link",
+        "error": "",
+        "status": "REJECTED",
+        "abstained": false
+      },
+      "multi_agent_v3_panel": {
+        "strict": true,
+        "device": true,
+        "category_correct": true,
+        "pred_device": "R2",
+        "pred_category": "Physical_Link",
+        "error": "",
+        "status": "PANEL_ARBITRATED",
+        "abstained": false
+      },
+      "multi_agent_v4_relay": {
+        "strict": true,
+        "device": true,
+        "category_correct": true,
+        "pred_device": "R2",
+        "pred_category": "Physical_Link",
+        "error": "",
+        "status": "REVISED",
+        "abstained": false
+      }
+    }
+  ]
+}
