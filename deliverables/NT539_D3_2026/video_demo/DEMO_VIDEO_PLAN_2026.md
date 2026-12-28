@@ -1,3 +1,6 @@
+> ⚠️ **BẢN LƯU LỊCH SỬ 27/12/2026 — KHÔNG DÙNG LÀM KẾ HOẠCH THI HÀNH HIỆN TẠI.**  
+> App đã được cập nhật tab chính thức `Full40 · Sáu kiến trúc` và ca `PHY-02/Nano` đã được thẩm định lại từ raw ngày 28/12. Kế hoạch hiện hành là [DEMO_VIDEO_EXECUTION_PLAN_V2_2026-12-28.md](DEMO_VIDEO_EXECUTION_PLAN_V2_2026-12-28.md). Bản này giữ để truy vết; các chỗ “cấm dùng app”, “ứng viên chưa thẩm định” và đề xuất dựng viewer tổng hợp mới đã lỗi thời.
+
 # KẾ HOẠCH SẢN XUẤT VIDEO DEMO
 ## NT539.R11 – Đồ án cuối kỳ – Đề tài D3 – Nhóm 15 – Bản 2026
 
