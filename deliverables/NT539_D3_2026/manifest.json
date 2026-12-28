@@ -1,0 +1,173 @@
+{
+  "schema": "nt539.d3.2026.deliverables.v1",
+  "project": "NT539.R11 – Đồ án cuối kỳ – Đề tài D3: Single-Agent vs Multi-Agent cho chẩn đoán nguyên nhân gốc sự cố mạng",
+  "group": "Nhóm 15 – Nguyễn Duy Quốc Bảo (23520119), Huỳnh Vũ Khánh Hưng (24520592)",
+  "verified_at_local": "2026-12-27T17:12:41+07:00",
+  "source_commit": "efd93dcdd776df75f56889311868dd3123d98651",
+  "scope_note": "Báo cáo và slide tổng hợp mới; không commit/push các tệp này; không sửa artifact nguồn hay báo cáo/slide mẫu cũ. Không gọi API/model/lab khi dựng tài liệu.",
+  "deliverables": [
+    {
+      "path": "deliverables/NT539_D3_2026/REPORT_NT539_D3_2026_A4_10P.docx",
+      "bytes": 145343,
+      "sha256": "9122584c6d72804640f2a47aebec73c5677bac652da533222ae2cd9cfff852d1",
+      "role": "Báo cáo Word gốc A4, 10 trang thiết kế",
+      "pages": 10
+    },
+    {
+      "path": "deliverables/NT539_D3_2026/REPORT_NT539_D3_2026_A4_10P.pdf",
+      "bytes": 499277,
+      "sha256": "8c29d3a6a82aef8a12c158af90d4c74cc909cbc7aa42389eb717e4898e99dd47",
+      "role": "Báo cáo PDF để nộp/đọc, 10 trang A4",
+      "pages": 10
+    },
+    {
+      "path": "deliverables/NT539_D3_2026/SLIDES_NT539_D3_2026_13S.pptx",
+      "bytes": 340385,
+      "sha256": "45f9daa265486beceda881999e89129b024f9d9f60de76c37b77bd50b013ea1b",
+      "role": "Bộ slide PowerPoint gốc 16:9, 13 slide, kèm ghi chú",
+      "pages": 13
+    },
+    {
+      "path": "deliverables/NT539_D3_2026/SLIDES_NT539_D3_2026_13S.pdf",
+      "bytes": 1757264,
+      "sha256": "9708e6f65bb4cc00317dec694e9934cbfa87da13e33907d38131fe55aebfa202",
+      "role": "Bộ slide PDF để trình chiếu, 13 trang 16:9",
+      "pages": 13
+    }
+  ],
+  "assets": [
+    {
+      "path": "deliverables/NT539_D3_2026/assets/paired_forest.png",
+      "bytes": 83775,
+      "sha256": "e6e082d935c09b1ffb17f37ca839dd18e31dc32514d741bb24f6de76276a4589"
+    },
+    {
+      "path": "deliverables/NT539_D3_2026/assets/resources.png",
+      "bytes": 62585,
+      "sha256": "5a055bfd1393a53686c19a17532ffb191f4ec25aa512c4ddc0f7dd18d3964f86"
+    },
+    {
+      "path": "deliverables/NT539_D3_2026/assets/slices.png",
+      "bytes": 47880,
+      "sha256": "92bf1bd3b937cdc16b8dc0f203f2fb4b5aede35ee345a3d5d5f482bd71c44779"
+    },
+    {
+      "path": "deliverables/NT539_D3_2026/assets/strict_accuracy.png",
+      "bytes": 89205,
+      "sha256": "1d7ac7fbba68bc4b5dca6f21a0e812d324f3136f37b2aa1685c72181188c328f"
+    }
+  ],
+  "build_and_verify_scripts": [
+    {
+      "path": "scripts/build_report_assets_2026.py",
+      "bytes": 14750,
+      "sha256": "681961dabee04a219c515cc21deabb1f4a9cfa6ee9b4852748bbc50151ac319a"
+    },
+    {
+      "path": "scripts/build_project_report_docx_2026.py",
+      "bytes": 56456,
+      "sha256": "d039ef33f4f17a69c8954a6e1185d80c4dddf43d4ce206e8d8f5aea998ac9122"
+    },
+    {
+      "path": "scripts/build_project_slides_pptx_2026.py",
+      "bytes": 40473,
+      "sha256": "de5f5fe9a7d400d405652a39cb42e436134e106c213b2357aaeef9236bbb37a5"
+    },
+    {
+      "path": "scripts/finalize_report_slides_2026.py",
+      "bytes": 14364,
+      "sha256": "005910921471621d1755af870537fc65afc3c6d74a77d2379dee6fb9490e695a"
+    }
+  ],
+  "locked_sources": [
+    {
+      "path": "results/arch_compare/full40_six_systems_v1.jsonl",
+      "bytes": 10033498,
+      "sha256": "88a978b7ce536d188a080f2d2992c5c6f57ec6452a678d14f5eeadbbfa0811f8"
+    },
+    {
+      "path": "results/arch_compare/full40_six_systems_v1_manifest.json",
+      "bytes": 5153,
+      "sha256": "e1b8cc53749884ce95a7586390bce90c6808e006c00f42657fd3631b03899ded"
+    },
+    {
+      "path": "results/arch_compare/full40_extra_stats.json",
+      "bytes": 38636,
+      "sha256": "39ccb3432165c54d86cc9de78b545e0677ea7fe313fc3ad9a7ef2f867a05980e"
+    }
+  ],
+  "evidence_summary": {
+    "matrix": "6 hệ × 40 ca × 2 model = 480 khóa duy nhất; 0 lỗi; 0 trùng; 0 abstention",
+    "strict_correct_k_over_40": {
+      "google/gemini-3.5-flash-lite / multi_agent": 17,
+      "openai/gpt-5.4-nano-2026-03-17 / multi_agent": 10,
+      "google/gemini-3.5-flash-lite / multi_agent_v2": 16,
+      "openai/gpt-5.4-nano-2026-03-17 / multi_agent_v2": 5,
+      "google/gemini-3.5-flash-lite / multi_agent_v3_panel": 24,
+      "openai/gpt-5.4-nano-2026-03-17 / multi_agent_v3_panel": 7,
+      "google/gemini-3.5-flash-lite / multi_agent_v4_relay": 28,
+      "openai/gpt-5.4-nano-2026-03-17 / multi_agent_v4_relay": 14,
+      "google/gemini-3.5-flash-lite / oneshot": 21,
+      "openai/gpt-5.4-nano-2026-03-17 / oneshot": 13,
+      "google/gemini-3.5-flash-lite / single_agent": 19,
+      "openai/gpt-5.4-nano-2026-03-17 / single_agent": 6
+    },
+    "paired_family_size": 10,
+    "paired_n_per_model": 40,
+    "paired_v4_vs_single_gemini": {
+      "delta_pp": 22.5,
+      "ci95_pp": [
+        0.9787401742831499,
+        41.32378408113439
+      ],
+      "mcnemar_exact_p": 0.03515625,
+      "holm_p": 0.3515625,
+      "bonferroni_p": 0.3515625
+    },
+    "paired_v4_vs_single_nano": {
+      "delta_pp": 20.0,
+      "ci95_pp": [
+        0.932995505564211,
+        37.40955108809196
+      ],
+      "mcnemar_exact_p": 0.057373046875,
+      "holm_p": 0.458984375,
+      "bonferroni_p": 0.57373046875
+    },
+    "paired_holm_rejections": 0,
+    "paired_bonferroni_rejections": 0,
+    "min_holm_p": 0.3515625,
+    "total_tokens_metadata": 20639795,
+    "total_cost_usd_metadata": 6.345362,
+    "new_extension_cost_usd_metadata": 3.804903,
+    "cost_note": "USD ước tính từ usage metadata, không phải hóa đơn/quota; chưa gồm chuẩn bị dump One-Shot.",
+    "inference_note": "Thiết kế khám phá/độ phủ, không phải holdout mù; 480 ô không xác nhận vượt trội, không nhân quả, không tương đương."
+  },
+  "validation": {
+    "source_hashes_match_locked": true,
+    "report_docx_a4": true,
+    "report_pdf_pages": 10,
+    "report_pdf_size_pt": [
+      595.303937,
+      841.889764
+    ],
+    "report_docx_tables": 17,
+    "report_inline_chart_images": 1,
+    "slides_pptx_count": 13,
+    "slides_pptx_aspect": "16:9 (13.3333 × 7.5 in)",
+    "slides_pdf_pages": 13,
+    "slides_pdf_size_pt": [
+      960.0,
+      540.0
+    ],
+    "slides_picture_shapes": 4,
+    "slides_with_speaker_notes": 13,
+    "notes_characters_min_max": [
+      206,
+      346
+    ],
+    "visual_review": "Đã render và soát 10 trang báo cáo cùng 13 slide; không phát hiện tràn/cắt chữ; trang bìa và trang kết có dải thông điệp khóa.",
+    "automated_checks": "PASS – giữ nguyên nguồn; giới hạn trang; tọa độ giấy; khóa chuỗi số liệu và caveat; cấm câu chữ sai."
+  },
+  "manifest_self_hash": null
+}

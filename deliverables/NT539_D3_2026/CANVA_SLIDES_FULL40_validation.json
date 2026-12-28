@@ -1,0 +1,78 @@
+{
+  "schema": "canva-slides-full40-qa-v1",
+  "checked_at_utc": "2026-12-28T02:15:09+00:00",
+  "status": "PASS",
+  "deliverables": {
+    "pptx": {
+      "path": "xyz Bảo vệ đồ án NT539.R11 – So sánh Single-Agent và Multi-Agent (Nhóm 15).pptx",
+      "bytes": 340470,
+      "sha256": "0f7931b24812ab1a29813c1862607b37a21314ad395c3699edf50b0d01073777"
+    },
+    "pdf": {
+      "path": "xyz Bảo vệ đồ án NT539.R11 – So sánh Single-Agent và Multi-Agent (Nhóm 15).pdf",
+      "bytes": 1757490,
+      "sha256": "d82a2a2cf0812f83664e3b297e938fd3729aebd78f40ef12bcc0444419ea4b91"
+    }
+  },
+  "canva_source_preserved": {
+    "path": "deliverables/NT539_D3_2026/canva_source/Canva_export_goc_2026-12-28_3_kien_truc.pptx",
+    "bytes": 238002,
+    "sha256": "9c511862e3080636b8529b978ef274c0ee8f6e0962913149e89b7c2cbd075ed8",
+    "slides": 13,
+    "systems_observed": 3,
+    "status": "original export bytes unchanged"
+  },
+  "full40_content_source": {
+    "path": "deliverables/NT539_D3_2026/SLIDES_NT539_D3_2026_13S.pptx",
+    "sha256": "45f9daa265486beceda881999e89129b024f9d9f60de76c37b77bd50b013ea1b",
+    "note": "Bộ 13 slide full40 đã dựng từ raw khóa; không sửa khi xuất bản xyz."
+  },
+  "locked_raw": {
+    "path": "results/arch_compare/full40_six_systems_v1.jsonl",
+    "sha256": "88a978b7ce536d188a080f2d2992c5c6f57ec6452a678d14f5eeadbbfa0811f8"
+  },
+  "result": {
+    "slides": 13,
+    "aspect": "16:9",
+    "editable_text_boxes_and_shapes": 417,
+    "chart_images": 4,
+    "speaker_notes": 13,
+    "notes_min_chars": 206,
+    "systems": [
+      "One-Shot Dump",
+      "Single-Agent",
+      "V1 legacy",
+      "V2 Evidence",
+      "V3 Panel",
+      "V4 Relay"
+    ],
+    "matrix": "6 systems × 40 cases × 2 models = 480 locked cells",
+    "strict_percent": {
+      "openai/gpt-5.4-nano-2026-03-17 / oneshot": 32.5,
+      "openai/gpt-5.4-nano-2026-03-17 / single_agent": 15.0,
+      "openai/gpt-5.4-nano-2026-03-17 / multi_agent": 25.0,
+      "openai/gpt-5.4-nano-2026-03-17 / multi_agent_v2": 12.5,
+      "openai/gpt-5.4-nano-2026-03-17 / multi_agent_v3_panel": 17.5,
+      "openai/gpt-5.4-nano-2026-03-17 / multi_agent_v4_relay": 35.0,
+      "google/gemini-3.5-flash-lite / oneshot": 52.5,
+      "google/gemini-3.5-flash-lite / single_agent": 47.5,
+      "google/gemini-3.5-flash-lite / multi_agent": 42.5,
+      "google/gemini-3.5-flash-lite / multi_agent_v2": 40.0,
+      "google/gemini-3.5-flash-lite / multi_agent_v3_panel": 60.0,
+      "google/gemini-3.5-flash-lite / multi_agent_v4_relay": 70.0
+    },
+    "holm_rejections_0_05": 0,
+    "bonferroni_rejections_0_05": 0,
+    "caveat": "exploratory signal; not confirmation, superiority or causality"
+  },
+  "checks": {
+    "names_and_mechanisms": "six architectures present on slide 5 with roles and budgets",
+    "accuracy": "all 12 strict percentages matched full40_extra_stats.json",
+    "paired": "V4 deltas, Newcombe CI, raw p and Holm matched JSON; 0/10 survive correction",
+    "slices": "four V4-vs-Single counts derived from extra_stats slices matched slide 8",
+    "resources": "token/cost/latency/tool ratios, totals and warnings matched summary.json/extra stats",
+    "process_status": "V2/V3/V4 verification and terminal status counts matched summary.json",
+    "stale_results_removed": "old N6/3-system numbers and claims absent from PPTX and PDF",
+    "pdf": "13 pages 960×540 pt text-extracted and all pages visually inspected at 96 dpi via rendered images"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "schema": "canva-full40-report-qa-v1",
+  "checked_at_utc": "2026-12-28T01:53:24+00:00",
+  "status": "PASS",
+  "docx": {
+    "path": "deliverables/NT539_D3_2026/REPORT_NT539_D3_2026_CANVA_FULL40.docx",
+    "bytes": 288590,
+    "sha256": "abf4c518dd9867dba08c4ff2db64292a70a8fe8937e1bf0f81fc98a7cf79dffc"
+  },
+  "pdf": {
+    "path": "deliverables/NT539_D3_2026/REPORT_NT539_D3_2026_CANVA_FULL40.pdf",
+    "bytes": 593745,
+    "sha256": "1fe9aae61e1856907b4315dc1d0869eebccfd1f47f0765222b19406d450a6fc2",
+    "pages": 10,
+    "paper": "A4"
+  },
+  "original_preserved": {
+    "path": "xyz Bao_cao_do_an_mon_hoc.docx",
+    "sha256": "f0225c7e347d4149d939a8e842d8acaff64711f4deb59db93ecbd017ed857c1a"
+  },
+  "raw_preserved": {
+    "path": "results/arch_compare/full40_six_systems_v1.jsonl",
+    "sha256": "88a978b7ce536d188a080f2d2992c5c6f57ec6452a678d14f5eeadbbfa0811f8",
+    "rows": 480,
+    "unique_keys": 480,
+    "unique_cases": 40
+  },
+  "checks": {
+    "headings_toc_verified": 17,
+    "captions_toc_verified": 5,
+    "table_rows_compared_with_source": [
+      6,
+      12,
+      10,
+      6
+    ],
+    "architecture_table": "6 systems + header; checked names and mechanisms",
+    "main_results_cells": "strict, %, Wilson 95%, evidence-backed: all matched full40_extra_stats.json",
+    "paired_cells": "delta, Newcombe CI, discordant counts, raw p, Holm, Bonferroni: all matched extra stats",
+    "resource_ratios": "token/cost/latency/tool ratios and hit_cutoff: matched summary.json",
+    "pdf_visual": "all 10 pages rendered and inspected; tables and references within page border"
+  },
+  "fixed_during_qa": [
+    "Nano V3 Panel Wilson upper bound 32,0 -> 31,9",
+    "Gemini V2 Evidence latency ratio 0,94 -> 0,95; tool ratio 0,87 -> 0,93",
+    "Clarified V3 Nano only +1 strict case versus Single; removed unverified Containerlab version"
+  ]
+}
