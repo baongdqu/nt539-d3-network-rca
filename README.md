@@ -2,19 +2,32 @@
 
 Đồ án cuối kỳ môn **NT539.R11 — AI ứng dụng trong Mạng & Truyền thông (UIT – ĐHQG-HCM)**, Nhóm 15.
 
+## 🏁 Bản chính thức 28/12/2026 — full40 sáu kiến trúc + hoàn thiện proposal
+
+**Bắt đầu từ đây khi đọc, nộp hoặc trình bày.** Bản chính thức đã mở rộng baseline ba kiến trúc ban đầu thành **sáu kiến trúc full40**, đồng thời bổ sung kiểm toán đầu ra và failure modes theo đề cương hai trang. Video demo vẫn chưa quay; kế hoạch riêng không được xem là video.
+
+- 📕 **Báo cáo chính:** [REPORT_NT539_D3_2026_CANVA_FULL40_V2.pdf](deliverables/NT539_D3_2026/REPORT_NT539_D3_2026_CANVA_FULL40_V2.pdf) · [DOCX](deliverables/NT539_D3_2026/REPORT_NT539_D3_2026_CANVA_FULL40_V2.docx). Gồm báo cáo full40 mười trang giữ nguyên + bốn trang **Phụ lục A** đối chiếu proposal, hợp đồng đầu ra và tín hiệu thất bại. Bản gốc `...FULL40.pdf` vẫn giữ để truy vết.
+- 📊 **Slide trình bày:** [SLIDES_NT539_D3_2026_13S_APPENDIX_A.pdf](deliverables/NT539_D3_2026/SLIDES_NT539_D3_2026_13S_APPENDIX_A.pdf) · [PPTX](deliverables/NT539_D3_2026/SLIDES_NT539_D3_2026_13S_APPENDIX_A.pptx). Giữ **13 trang chính** và thêm **hai slide backup A1/A2** về đầu ra/failure modes; các footer `xx / 13` của báo cáo chính không đổi.
+- 🔒 **Kết quả khóa:** 6 hệ × 40 ca × 2 model = **480/480 ô**, 0 lỗi, 0 trùng, 0 abstention; raw `results/arch_compare/full40_six_systems_v1.jsonl` SHA-256 `88a978b7ce536d188a080f2d2992c5c6f57ec6452a678d14f5eeadbbfa0811f8`. V4 Relay dẫn strict trong mẫu khám phá: Gemini 28/40 = 70,0%, Nano 14/40 = 35,0%; không so sánh nào trong 10 so sánh sống sót Holm/Bonferroni. Không nêu V4 vượt trội xác nhận hay nhân quả.
+- 🔎 **Kiểm toán bổ sung:** [FAILURE_MODES_AND_OUTPUT_CONTRACT_AUDIT.md](results/arch_compare/FAILURE_MODES_AND_OUTPUT_CONTRACT_AUDIT.md) và JSON `results/arch_compare/proposal_completion_audit_v1.json`. Đầu ra hợp lệ cấu trúc **480/480**, nhưng `fault_subcategory` tự do chỉ khớp ground truth sau chuẩn hóa **39/480**; bốn trường giải thích/bằng chứng/khuyến nghị chưa được chấm ngữ nghĩa. Trong 300 ca sai: 46 One-Shot sai kiểu tĩnh, 220 chạm trần, 34 dừng sớm nhưng sai, 91 có gọi lặp y hệt, 48 chưa gọi đúng thiết bị GT, 36 được Verifier duyệt/giữ nhưng sai. Đây là proxy mô tả, không phải nhãn nhân quả.
+- 🧪 **Mã kiểm toán:** `src/evaluator.py` bổ sung kiểm tra sáu trường, `subcategory_exact_correct` và `failure_signals` đa nhãn; raw cũ cùng `failure_modes` legacy không bị sửa. Script tái lập: `python -X utf8 scripts/audit_full40_proposal_outputs.py`; kiểm thử: `python -X utf8 -m unittest discover -s tests -p "test_proposal_completion.py" -v` (6 test).
+- 🗂️ **Lịch sử được giữ nguyên:** các báo cáo/slide full40 bản 13 trang, baseline ba kiến trúc, N70/N150 và bản Canva gốc vẫn còn trong repo để truy vết. Các đoạn "bổ sung 2026-12-27", "chưa benchmark", "số liệu chính vẫn baseline 6 router" dưới đây mô tả trạng thái **trước đợt hoàn thiện 28/12**; không dùng chúng làm kết luận chính thức.
+
+> 🗂️ **Lịch sử 2026-12-27 (trước đợt hoàn thiện 28/12):** báo cáo độ phủ đủ 480 ô (khám phá, khi đó chưa thay báo cáo cũ): [Báo cáo kiểm chứng sáu hệ × 40 ca × 2 model](results/arch_compare/REPORT_FULL40_SIX_SYSTEMS.md) trình bày **480/480 ô** gồm One-Shot, Single-Agent, Multi-Agent V1 legacy, V2, V3 Panel và V4 Relay. Raw mới đã khóa: `results/arch_compare/final_extension_remaining20_v1.jsonl` (160 dòng Single/V2–V4 trên 20 ca còn lại), `results/arch_compare/legacy_full40_v1.jsonl` (160 dòng One-Shot/V1 trên đủ 40 ca) và hợp nhất `results/arch_compare/full40_six_systems_v1.jsonl` (480 dòng duy nhất, 0 lỗi). **V4 strict cao nhất ở cả hai model (Gemini 28/40, Nano 14/40)**; đây là tín hiệu khám phá, cả 10 so sánh đều không đạt sau hiệu chỉnh đa kiểm định. Final20 cũ và mọi báo cáo/số liệu cũ vẫn giữ nguyên, không bị thay thế; mô tả/giới hạn nằm trong báo cáo mới và manifest `results/arch_compare/full40_six_systems_v1_manifest.json`.
+
 > 🧭 **Bổ sung 2026-12-27 — báo cáo độ phủ đủ 480 ô (khám phá, không thay báo cáo cũ):** [Báo cáo kiểm chứng sáu hệ × 40 ca × 2 model](results/arch_compare/REPORT_FULL40_SIX_SYSTEMS.md) trình bày **480/480 ô** gồm One-Shot, Single-Agent, Multi-Agent V1 legacy, V2, V3 Panel và V4 Relay. Raw mới đã khóa: `results/arch_compare/final_extension_remaining20_v1.jsonl` (160 dòng Single/V2–V4 trên 20 ca còn lại), `results/arch_compare/legacy_full40_v1.jsonl` (160 dòng One-Shot/V1 trên đủ 40 ca) và hợp nhất `results/arch_compare/full40_six_systems_v1.jsonl` (480 dòng duy nhất, 0 lỗi). **V4 strict cao nhất ở cả hai model (Gemini 28/40, Nano 14/40)**; đây là tín hiệu khám phá, cả 10 so sánh đều không đạt sau hiệu chỉnh đa kiểm định. Final20 cũ và mọi báo cáo/số liệu cũ vẫn giữ nguyên, không bị thay thế; mô tả/giới hạn nằm trong báo cáo mới và manifest `results/arch_compare/full40_six_systems_v1_manifest.json`.
 
 So sánh thực nghiệm 3 kiến trúc (**One-Shot Full Dump**, **Single-Agent ReAct**, **Multi-Agent LangGraph: Planner / Investigator / Verifier**) trên cùng một bộ sinh topology **Containerlab + FRRouting**, cùng **7 CLI tools chỉ đọc** và ngân sách tool công bằng (`MAX_TOOL_CALLS = 12`), trên **40 kịch bản gieo lỗi sạch có Ground Truth**.
 
-> **Phạm vi phiên bản mở rộng:** Lab mặc định hiện là **10 router (R1–R10, 2 host H1–H2)**; các biến thể **N70** và **N150** nằm trong `lab/scales/` để kiểm chứng khả năng nhân rộng. **Toàn bộ số liệu khoa học chính vẫn là baseline 6 router** trong `results/benchmark_runs.jsonl` và các tệp baseline liên quan; không ghi đè, không trộn pilot mở rộng vào baseline.
+> **Phạm vi các phiên bản lịch sử:** Lab mặc định hiện là **10 router (R1–R10, 2 host H1–H2)**; các biến thể **N70** và **N150** nằm trong `lab/scales/` để kiểm chứng khả năng nhân rộng. Trước đợt full40 sáu kiến trúc, số liệu khoa học chính là baseline 6 router trong `results/benchmark_runs.jsonl`; kết quả chính thức hiện nay là full40 N10 ở Mục 0. Không trộn baseline/pilot mở rộng vào ma trận full40.
 >
-> **Trạng thái số liệu:** baseline là **Benchmark v3 – 240 bản ghi hợp lệ cuối cùng (40 ca × 3 kiến trúc × 2 model)**, 0 lỗi API. Tệp thô baseline có 242 dòng vì 2 lần timeout cũ ở dòng 193 và 196 đã được chạy lại và thay thế bằng dòng 241–242. Hai bản `archive_v1_leaky/` và `archive_v2_err/` chỉ để kiểm toán phương pháp luận.
+> **Trạng thái lịch sử của baseline:** **Benchmark v3 – 240 bản ghi hợp lệ cuối cùng (40 ca × 3 kiến trúc × 2 model)**, 0 lỗi API. Tệp thô baseline có 242 dòng vì 2 lần timeout cũ ở dòng 193 và 196 đã được chạy lại và thay thế bằng dòng 241–242. Hai bản `archive_v1_leaky/` và `archive_v2_err/` chỉ để kiểm toán phương pháp luận.
 >
 > **Trạng thái mở rộng đầy đủ trên Azure (cập nhật 2026-12-26, giờ UTC):** **N70 đã chạy trọn 240/240 lượt có phản hồi**, lưu và kiểm tra toàn vẹn tại `results/benchmark_runs_n70.jsonl`, phân tích tại `results/n70_analysis/`. **N150 đã deploy 152 container và verify đủ 40/40 ca lỗi**; lượt chạy cuối đã sinh đủ **240 dòng thô duy nhất**, gồm **200 lượt có phản hồi và 40 lỗi API thật** — cả 40 lỗi đều là HTTP 400 `context_length_exceeded` của **GPT-5.4-Nano One-Shot** (đầu vào 292.133–294.275 token, vượt trần 272.000), không có lỗi 403 và không có lỗi ở năm ô còn lại. Đây **không phải ma trận cân bằng 240 câu trả lời**; độ chính xác của Nano One-Shot trên N150 là **N/A**, tuyệt đối không báo cáo là 0% năng lực. Raw/CSV/validation/phân tích cuối ở `results/`, dẫn xuất từ đúng một lượt chạy sạch; bằng chứng gián đoạn cũ 60 dòng vẫn được giữ riêng. Lab đã destroy còn 0 container, VM từng được xác nhận `deallocated`; chi tiết ở Mục 3.2. **Sau khi chốt báo cáo, ngày 26-12, theo yêu cầu và xác nhận của người dùng, toàn bộ resource group `nt539-rca-rg` đã được xóa** (`az group delete --yes` exit 0; `az group exists` trả về false); các tệp dữ liệu và báo cáo local không bị ảnh hưởng.
 >
 > **Verifier Impact (baseline):** `results/verifier_impact.json` tách `Not Verified (vr=0)` (chưa từng đến Verifier), `Round 1 Approved (vr=1)` và `Rejected & Retried (vr>=2)`. `vr=0` không được gộp vào nhóm được duyệt vòng 1; đây là thống kê mô tả có selection bias, không phải kết luận nhân quả.
 
-> **Multi-Agent V2 (bổ sung mới, chưa benchmark):** thiết kế lại Multi-Agent theo hướng **bằng chứng gốc** — raw CLI output vào Evidence Ledger bất biến, Planner mở được raw, Verifier bắt buộc với mọi candidate kể cả candidate cưỡng bức, có 2 call lab dự trữ riêng và đọc/tìm ledger cục bộ miễn phí. V1 và toàn bộ số liệu trong `results/` được giữ nguyên; mọi bảng số liệu trong README vẫn là kết quả **V1/cũ**, chưa phải kết quả V2. Thiết kế, bất biến và cách bật ở [docs/MULTI_AGENT_V2.md](docs/MULTI_AGENT_V2.md); kiểm thử giao thức offline: `python tests/test_multi_agent_v2.py -v`. Chạy benchmark V2 khi cần bằng `python scripts/run_benchmark.py --systems multi_agent_v2 --out benchmark_v2.jsonl` (lệnh này gọi LLM/lab thật; runner mặc định vẫn giữ ba hệ cũ).
+> **Multi-Agent V2–V4 (thiết kế bổ sung; nay đã có kết quả full40 — xem Mục 0):** V2 đưa raw CLI vào Evidence Ledger bất biến, Planner mở được raw, Verifier bắt buộc với mọi candidate. V3 Panel chạy ba chuyên gia song song và Judge; V4 Relay nối Surveyor → Mechanism Analyst → Red-Team Reviewer. V1 và raw cũ được giữ nguyên. Các bảng trong Mục 3–4 dưới đây là **lịch sử V1/ba hệ**, không phải kết quả V2–V4; thiết kế V2 ở [docs/MULTI_AGENT_V2.md](docs/MULTI_AGENT_V2.md). Kết quả chính thức: V2 16/40 Gemini và 5/40 Nano; V3 24/40 và 7/40; V4 28/40 và 14/40. Mọi lệnh benchmark lại sẽ gọi LLM/lab thật và cần ngân sách riêng.
 
 ## 1. Mở rộng topology: N10 mặc định, N70 và N150
 
@@ -41,7 +54,7 @@ Bộ sinh `src/topology_gen.py` (CLI `scripts/build_scale_lab.py`) giữ nguyên
 
 Đo thật trên N150: **31,98 s**, **794.276 ký tự**, 8 khối × 150 router, SHA-256 `f713ddc2282da2c000b2b1e3c2523ed78411b3d76a4edb0bb0dfd3d2c6f7fc1a`. Đây là dump một ca; nội dung thay đổi nhẹ theo lỗi đang gieo.
 
-## 3. Kết quả benchmark đầy đủ trên cloud và pilot lịch sử (khác baseline, không thay baseline)
+## 3. Kết quả benchmark đầy đủ trên cloud và pilot lịch sử (không trộn vào full40)
 
 ### 3.1 Benchmark đầy đủ N70 trên Azure — 240/240 lượt
 
@@ -130,7 +143,7 @@ Thiết kế và 5 ca đại diện giống N150. Dữ liệu: `results/benchmar
 - Kết quả pilot **thay đổi theo quy mô**: Multi Nano strict 60% ở N70 nhưng 0% ở N150; ở N150 Gemini Single đạt strict 40% (đồng hạng với Multi) và Top-1 80% cao nhất, còn ở N70 Single có strict 40% (nhỉnh hơn Multi 20%) nhưng Top-1 chỉ 40%. Đây là cảnh báo chống suy rộng, không phải bằng chứng xếp hạng kiến trúc; chỉ mô tả 5 ca/nhóm, không kiểm định ý nghĩa thống kê và không thay baseline.
 <!-- N70_RESULT_END -->
 
-## 4. Benchmark 10 router (mặc định mới)
+## 4. Benchmark N10 lịch sử trước full40 (không phải bảng kết quả chính thức)
 
 <!-- N10_RESULT_START -->
 Thiết kế: lab mặc định **10 router R1–R10 + H1/H2**, 40 kịch bản lỗi × 2 model × 3 hệ = **240 lượt**. Dữ liệu: `results/benchmark_runs_n10.jsonl` (CSV: `results/benchmark_runs_n10.csv`); phân tích: `results/n10_analysis/`; biên bản kiểm tra: `results/n10_dataset_validation.txt`. Số liệu baseline 6 router ở trên được giữ nguyên tuyệt đối.
@@ -160,11 +173,11 @@ Thiết kế: lab mặc định **10 router R1–R10 + H1/H2**, 40 kịch bản 
 - `src/topology_gen.py`, `scripts/build_scale_lab.py`: sinh topology mở rộng; metadata ghi số router, dải R, danh sách router hợp lệ.
 - `src/config.py`: cấu hình qua biến môi trường (`OPENAI_BASE_URL`, `OPENAI_API_KEY`, `NT539_WSL_DISTRO`, `NT539_LAB_DIR`); mặc định đọc `lab/` (N10) và suy ra phạm vi router từ metadata.
 - `src/lab_exec.py`: WSL2 hoặc Linux native, health-check `ping`, HTTP:80, traceroute 5 chặng; deploy/health timeout theo số router.
-- `src/faults.py`, `src/evaluator.py`, `src/agents/`: 40 kịch bản sạch, chấm điểm, 3 kiến trúc benchmark và Multi-Agent V2 (bằng chứng gốc, `evidence.py` + `multi_agent_v2.py`); prompt/tool dùng R1–RN.
+- `src/faults.py`, `src/evaluator.py`, `src/agents/`: 40 kịch bản sạch, chấm điểm, One-Shot, Single-Agent, V1 legacy, V2 Evidence (`evidence.py` + `multi_agent_v2.py`), V3 Panel và V4 Relay; prompt/tool dùng R1–RN. Evaluator mới bổ sung `prediction_contract_valid`, `subcategory_exact_correct`, `failure_signals` additive, không đổi công thức strict hay nhãn legacy.
 - `src/tools.py`: 7 CLI tools chỉ đọc, phạm vi router từ metadata.
-- `scripts/verify_faults.py`, `scripts/run_benchmark.py`, `scripts/analyze_and_plot.py`: kiểm chứng, chạy benchmark (hỗ trợ resume), phân tích và vẽ biểu đồ; đều nhận `--lab-dir` (verify/benchmark) và `--out-dir/--label` (analyze).
-- `app.py`: Streamlit demo; tiêu đề mặc định 10 router, ghi rõ sơ đồ chỉ vẽ lõi R1–R6, banner benchmark vẫn là baseline 6 router.
-- `REPORT_NT539_D3.html`, `REPORT_NT539_D3.pdf`, `SLIDES_NT539_D3.html`, `SLIDES_NT539_D3.pdf`: báo cáo kỹ thuật và slide bảo vệ; phần mở rộng được bổ sung thành mục/phụ lục riêng, không thay số baseline.
+- `scripts/verify_faults.py`, `scripts/run_benchmark.py`, `scripts/analyze_and_plot.py`: kiểm chứng, chạy benchmark, phân tích lịch sử; `scripts/audit_full40_proposal_outputs.py` kiểm toán offline đầu ra/failure modes; `scripts/build_proposal_completion_addendum_2026.py` và `scripts/append_proposal_completion_slides_2026.py` dựng phụ lục từ raw khóa, không sửa raw.
+- `app.py`: Streamlit demo; tab đầu đọc **full40 sáu kiến trúc** từ artifact khóa, có bảng strict/tài nguyên, kiểm toán đầu ra và failure signals; tab Benchmark v3 cũ được giữ và ghi rõ là lịch sử. Tab live giữ 4 runner sẵn có (One-Shot, Single, V1, V2); V3/V4 hiện xem kết quả offline, không chạy live trong UI để tránh phát sinh chi phí ngoài ý muốn.
+- `deliverables/NT539_D3_2026/REPORT_NT539_D3_2026_CANVA_FULL40_V2.pdf` và `SLIDES_NT539_D3_2026_13S_APPENDIX_A.pdf`: bộ chính thức 28/12 (báo cáo lõi 10 trang + phụ lục A; 13 slide chính + phụ lục A1/A2). Các tệp `REPORT_NT539_D3.*`, `SLIDES_NT539_D3.*`, báo cáo/slide full40 bản trước là tài liệu lịch sử để truy vết.
 - `PROGRESS_SLIDES_NT539_D3.html/.pdf`: bộ slide báo cáo tiến độ riêng (15 trang, 1920×1080), không thay thế slide bảo vệ.
 
 ## 6. Cài đặt và chạy lại
@@ -215,3 +228,15 @@ Một số test đọc kết quả baseline và phân tích (McNemar/Verifier Im
 Kết quả đo cuối ngày 2026-12-25 trên lab N10 vừa redeploy sạch: **Ran 11 tests in 13.863s — OK**, log tại `results/tests_final.log`; biên bản redeploy `results/redeploy_n10_final_clean.log` ghi `redeploy_ok True` lúc 21:30:22 sau khi WSL được giữ hoạt động. Test `test_oneshot_collect_full_dump` đã kiểm tra dump N10 có đủ 8 khối cho mỗi router; `test_topology_generator_scales` kiểm tra cấu trúc dict thực tế của bộ sinh (config/router), số link lõi + link phụ và số router của N6/N10/N70/N150.
 
 **Xác minh lại trên Azure ngày 2026-12-26 (UTC):** sau khi tái tạo hạ tầng tạm từ đầu theo đúng commit `5cad957`, triển khai sạch N10 (12 container), đường đi chính H1 → H2 đạt và health-check trả về `True`. Chạy riêng hai kiểm thử tích hợp trực tiếp cho kết quả **Ran 2 tests in 2.941s — OK**; sau đó chạy lại toàn bộ bộ kiểm thử cho kết quả **Ran 11 tests in 3.864s — OK**. Đây là kết quả trên lab Azure đang hoạt động; máy local không có lab thì hai kiểm thử phụ thuộc lab vẫn sẽ báo lỗi môi trường. Ngay sau khi đối chiếu SHA-256 log local–remote, toàn bộ `nt539-rca-rg` đã được xóa và `az group exists --name nt539-rca-rg` trả về `false`. Biên bản và hash bằng chứng: `results/n10_azure_reverification.md`; log triển khai, kiểm thử riêng và toàn bộ bộ kiểm thử được lưu tương ứng tại `results/deploy_n10_azure_reverify.log`, `results/targeted_integration_n10_azure_reverify.log`, `results/unittest_full_n10_azure_reverify.log`.
+
+**Đợt hoàn thiện proposal ngày 2026-12-28 — kiểm thử offline, không gọi API/lab:** chạy lại độc lập năm bộ với Python hệ thống:
+
+```bash
+python -X utf8 -m unittest discover -s tests -p "test_full40_artifacts.py" -q
+python -X utf8 -m unittest discover -s tests -p "test_arch_compare_analysis.py" -q
+python -X utf8 -m unittest discover -s tests -p "test_multi_agent_v2.py" -q
+python -X utf8 -m unittest discover -s tests -p "test_multi_agent_panel_relay.py" -q
+python -X utf8 -m unittest discover -s tests -p "test_proposal_completion.py" -q
+```
+
+Kết quả: **6 + 5 + 13 + 12 + 6 = 42 test pass**, không có failure/error. Sáu test mới bao phủ: đủ/thiếu/rỗng sáu trường, chuẩn hóa subcategory, tín hiệu đa nhãn không đổi `failure_modes` legacy, các con số audit tái lập được và raw hash bất biến. Hai test phụ thuộc lab trong `test_project.py` không chạy trong đợt offline này; biên bản 45 test offline trước đó vẫn giữ tại `results/arch_compare/full40_final_verification_v1.json`. `app.py` được kiểm tra bằng `streamlit.testing.v1.AppTest`: **0 exception**, 6 tab, 8 dataframe, các metric full40 hiển thị đúng; đây là kiểm tra runtime bằng AppTest, không phải ảnh chụp video.

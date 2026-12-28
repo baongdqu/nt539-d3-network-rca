@@ -1,5 +1,6 @@
 import base64
 import html
+import json
 import sys
 import time
 from pathlib import Path
@@ -302,6 +303,20 @@ ARCH_LABELS = {
     "multi_agent_v2": "Multi-Agent V2 (Evidence-Grounded)",
 }
 
+# Official 2026-12-28 deliverable: locked full40 six-system matrix (offline only).
+FULL40_DIR = RESULTS_DIR / "arch_compare"
+FULL40_RAW = FULL40_DIR / "full40_six_systems_v1.jsonl"
+FULL40_EXTRA = FULL40_DIR / "full40_extra_stats.json"
+FULL40_AUDIT = FULL40_DIR / "proposal_completion_audit_v1.json"
+FULL40_LABELS = {
+    "oneshot": "One-Shot Dump",
+    "single_agent": "Single-Agent ReAct",
+    "multi_agent": "V1 legacy",
+    "multi_agent_v2": "V2 Evidence",
+    "multi_agent_v3_panel": "V3 Panel",
+    "multi_agent_v4_relay": "V4 Relay",
+}
+
 
 def _esc(val: object) -> str:
     return html.escape(str(val or ""))
@@ -324,6 +339,7 @@ st.markdown(
     <span class="acad-pill">40 Clean Fault Cases (5 Categories)</span>
     <span class="acad-pill">7 Read-Only CLI Tools</span>
     <span class="acad-pill">Fair Budget: MAX_TOOL_CALLS = {MAX_TOOL_CALLS} · V2 tách 10 khám phá + 2 kiểm chứng</span>
+    <span class="acad-pill">Bản chính thức 28/12: Full40 · 6 kiến trúc · 480 ô khóa · khám phá, không nhân quả</span>
   </div>
 </div>
 """,
@@ -500,7 +516,137 @@ with st.expander("Sơ đồ Topology Mạng Lab (Containerlab · FRRouting 10.3.
     )
 
 # ── Main Tabs ────────────────────────────────────────────────────────────────
-tab_live, tab_bench = st.tabs(["🔬 Live Lab Experiment", "📊 Benchmark v3 & Statistical Analysis"])
+tab_full40, tab_live, tab_bench = st.tabs([
+    "🏁 Full40 · Sáu kiến trúc (chính thức)",
+    "🔬 Live Lab Experiment",
+    "🗂️ Benchmark v3 · Lịch sử",
+])
+
+with tab_full40:
+    st.markdown(
+        """
+<div class="stat-banner">
+  <strong>Bản chính thức 28/12/2026 — full40 sáu kiến trúc, đọc offline từ artifact khóa.</strong>
+  Ma trận <code>6 hệ × 40 ca × 2 model = 480 ô</code>: One-Shot, Single-Agent, V1 legacy, V2 Evidence, V3 Panel, V4 Relay;
+  cùng 7 tool và trần 12 tool. Đây là <strong>tín hiệu khám phá</strong>, không phải xác nhận nhân quả.
+  Tab này không gọi API/model/lab và không sửa raw.
+</div>
+""",
+        unsafe_allow_html=True,
+    )
+    try:
+        full40_audit = json.loads(FULL40_AUDIT.read_text(encoding="utf-8"))
+        full40_extra = json.loads(FULL40_EXTRA.read_text(encoding="utf-8"))
+        oc = full40_audit["output_contract"]
+        fs = full40_audit["failure_signals"]
+        strict_rows = []
+        for cell in oc["by_cell"]:
+            strict_rows.append({
+                "Model": cell["model"],
+                "Kiến trúc": cell["label"],
+                "Strict đúng": f"{cell['strict_correct']}/{cell['n']}",
+                "Strict %": round(100 * cell["strict_correct"] / cell["n"], 1),
+                "Hợp đồng cấu trúc đúng": f"{cell['contract_valid']}/{cell['n']}",
+                "Subcategory khớp chuẩn hóa": f"{cell['subcategory_exact_normalized']}/{cell['n']}",
+            })
+        c1, c2, c3, c4 = st.columns(4)
+        c1.metric("Ô đã khóa", f"{oc['rows_total']}/480", "0 lỗi · 0 trùng · 0 abstention")
+        c2.metric("Hợp lệ cấu trúc JSON", f"{oc['rows_valid']}/480", f"{oc['valid_rate_pct']:.1f}%")
+        c3.metric("V4 Relay · strict", "70,0% / 35,0%", "Gemini / Nano · dẫn mẫu khám phá")
+        c4.metric("Subcategory khớp chuẩn hóa", f"{oc['subcategory_exact_normalized']}/480", "nhãn con tự do — chưa phải metric chính")
+
+        res_tab, fail_tab, contract_tab = st.tabs([
+            "📈 Kết quả & tài nguyên khóa",
+            "🚦 Failure signals kiểm toán",
+            "📋 Hợp đồng đầu ra & giới hạn",
+        ])
+        with res_tab:
+            st.subheader("1. Strict joint trên 480 dòng đã khóa")
+            st.dataframe(pd.DataFrame(strict_rows), width="stretch", hide_index=True)
+            st.warning(
+                "V4 Relay dẫn điểm ở cả hai model: Gemini 28/40 = 70,0%; Nano 14/40 = 35,0%. "
+                "So với Single-Agent là +22,5 và +20,0 điểm %; chỉ Gemini có p thô 0,03516 < 0,05, "
+                "nhưng sau Holm/Bonferroni không so sánh nào trong 10 so sánh đạt 0,05. "
+                "Không kết luận V4 vượt trội xác nhận, không suy luận nhân quả."
+            )
+            st.subheader("2. Tài nguyên mô tả — trung bình mỗi lượt")
+            resource_rows = []
+            for r in full40_extra.get("resources_and_status", []):
+                resource_rows.append({
+                    "Model": "Gemini" if "gemini" in r["model"].lower() else "Nano",
+                    "Kiến trúc": FULL40_LABELS.get(r["system"], r["system"]),
+                    "Strict đúng": r["strict_joint_correct"],
+                    "Token TB": round(r["total_tokens_avg"], 1),
+                    "Chi phí USD TB (ước tính metadata)": round(r["cost_usd_avg"], 6),
+                    "Độ trễ TB (s)": round(r["latency_s_avg"], 2),
+                    "Tool call TB": round(r["tool_calls_count_avg"], 2),
+                    "Chạm trần (hit_cutoff)": r["hit_cutoff_count"],
+                })
+            st.dataframe(pd.DataFrame(resource_rows), width="stretch", hide_index=True)
+            st.caption(
+                "Raw: results/arch_compare/full40_six_systems_v1.jsonl · SHA-256 88a978b7…811f8. "
+                "Chi phí là ước tính từ usage metadata, không phải hóa đơn; chưa gồm công sức tạo dump One-Shot."
+            )
+        with fail_tab:
+            st.subheader(f"1. Tín hiệu đa nhãn trên {fs['failed_rows']} ca strict sai")
+            st.caption("Mỗi ca có thể mang nhiều tín hiệu; các số không cộng thành tổng ca sai. Đây là proxy quan sát được, không phải chẩn đoán nhân quả hay hallucination do người chấm.")
+            signal_vn = {
+                "API_OR_PARSE_ERROR": "Lỗi API hoặc không có prediction",
+                "STATIC_DIAGNOSIS_MISMATCH": "One-Shot sai kiểu tĩnh; không có tool trace tương tác",
+                "BUDGET_EXHAUSTED": "Ca tương tác sai và chạm trần ngân sách",
+                "EARLY_STOP_MISDIAGNOSIS": "Ca tương tác sai nhưng tự dừng trước trần",
+                "REPEATED_IDENTICAL_TOOL_CALL": "Gọi lặp y hệt cùng tool + cùng đối số",
+                "GROUND_TRUTH_DEVICE_NOT_PROBED": "Thiết bị ground truth chưa từng xuất hiện trong node/src",
+                "VERIFIER_ACCEPTED_WRONG_DIAGNOSIS": "V2 APPROVED hoặc V4 UPHELD nhưng strict sai",
+            }
+            summary_signals = pd.DataFrame([
+                {"Mã tín hiệu": k, "Ý nghĩa quan sát được": signal_vn.get(k, ""), "Số ca sai": v}
+                for k, v in fs["signal_totals_on_failed_rows"].items()
+            ])
+            st.dataframe(summary_signals, width="stretch", hide_index=True)
+            st.subheader("2. Theo hệ và model — chỉ trên các ca sai")
+            by_cell_rows = []
+            for c in fs["by_cell"]:
+                s = c["signals"]
+                by_cell_rows.append({
+                    "Model": c["model"], "Hệ": c["label"], "Ca sai": c["failed"],
+                    "Chạm trần": s.get("BUDGET_EXHAUSTED", 0),
+                    "Dừng sớm": s.get("EARLY_STOP_MISDIAGNOSIS", 0),
+                    "Gọi lặp y hệt": s.get("REPEATED_IDENTICAL_TOOL_CALL", 0),
+                    "GT chưa gọi": s.get("GROUND_TRUTH_DEVICE_NOT_PROBED", 0),
+                    "Verifier duyệt/giữ sai": s.get("VERIFIER_ACCEPTED_WRONG_DIAGNOSIS", 0),
+                })
+            st.dataframe(pd.DataFrame(by_cell_rows), width="stretch", hide_index=True)
+            st.info(
+                "Nhãn cũ trong raw vẫn giữ nguyên: Budget_Exhausted 133 · Infinite_Loop 87 · "
+                "Context_Bloat 53 · Misdiagnosis_Reasoning 27. Audit mới không xóa nhãn cũ. "
+                "Context_Bloat cũ dựa trên tổng prompt_tokens tích lũy >25k, không chứng minh một cửa sổ ngữ cảnh bị tràn. "
+                "V2 có 25 ca được APPROVED nhưng sai; V4 có 11 ca UPHELD nhưng sai."
+            )
+        with contract_tab:
+            st.subheader("1. Đủ sáu trường — nhưng chỉ hai trường lõi được chấm strict")
+            field_rows = []
+            for name, info in oc["fields"].items():
+                row = {"Trường bắt buộc": name, "Có mặt": info["present"], "Không rỗng": info["nonempty"], "Đúng kiểu": info["type_valid"]}
+                if "chars_median" in info:
+                    row["Ký tự min / trung vị / max"] = f"{info['chars_min']} / {info['chars_median']} / {info['chars_max']}"
+                if "count_min" in info:
+                    row["Số mục evidence min / trung vị / max"] = f"{info['count_min']} / {info['count_median']} / {info['count_max']}"
+                field_rows.append(row)
+            st.dataframe(pd.DataFrame(field_rows), width="stretch", hide_index=True)
+            st.error(
+                f"Không đồng nhất 'hợp lệ cấu trúc' với 'đúng nội dung'. Chỉ faulty_device + fault_category tạo metric strict. "
+                f"fault_subcategory tự do chỉ khớp ground truth sau chuẩn hóa {oc['subcategory_exact_normalized']}/{oc['rows_total']} "
+                f"({oc['subcategory_exact_pct']:.2f}%); trong {oc['strict_correct_total']} ca strict đúng chỉ "
+                f"{oc['strict_and_subcategory_exact']} ca khớp nhãn con. Explanation, evidence_commands và recommended_fix chưa được chấm ngữ nghĩa."
+            )
+            st.caption(
+                "V2–V4 có thêm evidence_ids ở 240 dòng. Evaluator mới gắn cờ prediction_contract_valid, "
+                "subcategory_exact_correct, failure_signals cho các lượt chạy tương lai; raw cũ không bị hậu xử lý. "
+                "Biên bản đầy đủ: results/arch_compare/FAILURE_MODES_AND_OUTPUT_CONTRACT_AUDIT.md"
+            )
+    except (FileNotFoundError, KeyError, ValueError, json.JSONDecodeError) as exc:
+        st.warning(f"Chưa đọc được artifact kiểm toán full40 ({type(exc).__name__}: {exc}). Hãy chạy scripts/audit_full40_proposal_outputs.py rồi tải lại trang.")
 
 with tab_live:
     cases = get_all_fault_cases()
@@ -722,7 +868,7 @@ with tab_bench:
     st.markdown(
         """
 <div class="stat-banner">
-  <strong>Bộ số liệu mốc — Benchmark v3 (lab 6 router gốc):</strong> <code>240</code> bản ghi hợp lệ cuối cùng sạch, <code>0</code> lỗi API
+  <strong>🗂️ LỊCH SỬ — Benchmark v3 (lab 6 router gốc), không phải bảng kết quả chính thức full40:</strong> <code>240</code> bản ghi hợp lệ cuối cùng sạch, <code>0</code> lỗi API
   (<code>40</code> kịch bản × <code>3</code> kiến trúc × <code>2</code> LLM backbones: <code>GPT-5.4-Nano</code> &amp; <code>Gemini-3.5-Flash-Lite</code>).
   Tệp thô <code>results/benchmark_runs.jsonl</code> có 242 dòng gồm 2 lần thu thập One-Shot bị timeout WSL ở dòng 193 &amp; 196 đã được chạy lại sạch ở dòng 241 &amp; 242.
   Các quy mô mở rộng N10/N70/N150 dùng tệp riêng (<code>benchmark_runs_n10*.jsonl</code>, <code>benchmark_runs_n70_pilot.jsonl</code>,

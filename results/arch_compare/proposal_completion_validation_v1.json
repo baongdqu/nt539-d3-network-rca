@@ -1,0 +1,126 @@
+{
+  "schema": "nt539-d3-proposal-completion-validation-v1",
+  "validated_at_utc": "2026-12-28T02:48:33.342717+00:00",
+  "status": "PASS",
+  "checks": {
+    "raw_and_previous_canonical_unchanged": true,
+    "audit_counts_consistent": true,
+    "report_core_text_intact": true,
+    "report_tables_core_preserved": true,
+    "report_keywords_present": true,
+    "report_pages_14_core10_appendix4": true,
+    "slides_core13_text_intact": true,
+    "slides_appendix_keywords_present": true,
+    "slides_total15_core13_appendix2": true,
+    "slides_pages_15": true,
+    "root_xyz_v2_copies_equal_to_deliverables": true,
+    "readme_official_status_and_history_clear": true,
+    "app_full40_view_present_and_legacy_labeled": true
+  },
+  "immutable_sources": {
+    "results/arch_compare/full40_six_systems_v1.jsonl": {
+      "expected": "88a978b7ce536d188a080f2d2992c5c6f57ec6452a678d14f5eeadbbfa0811f8",
+      "actual": "88a978b7ce536d188a080f2d2992c5c6f57ec6452a678d14f5eeadbbfa0811f8",
+      "unchanged": true
+    },
+    "deliverables/NT539_D3_2026/REPORT_NT539_D3_2026_CANVA_FULL40.docx": {
+      "expected": "abf4c518dd9867dba08c4ff2db64292a70a8fe8937e1bf0f81fc98a7cf79dffc",
+      "actual": "abf4c518dd9867dba08c4ff2db64292a70a8fe8937e1bf0f81fc98a7cf79dffc",
+      "unchanged": true
+    },
+    "deliverables/NT539_D3_2026/REPORT_NT539_D3_2026_CANVA_FULL40.pdf": {
+      "expected": "1fe9aae61e1856907b4315dc1d0869eebccfd1f47f0765222b19406d450a6fc2",
+      "actual": "1fe9aae61e1856907b4315dc1d0869eebccfd1f47f0765222b19406d450a6fc2",
+      "unchanged": true
+    },
+    "deliverables/NT539_D3_2026/SLIDES_NT539_D3_2026_13S.pptx": {
+      "expected": "45f9daa265486beceda881999e89129b024f9d9f60de76c37b77bd50b013ea1b",
+      "actual": "45f9daa265486beceda881999e89129b024f9d9f60de76c37b77bd50b013ea1b",
+      "unchanged": true
+    },
+    "xyz Bảo vệ đồ án NT539.R11 – So sánh Single-Agent và Multi-Agent (Nhóm 15).pptx": {
+      "expected": "0f7931b24812ab1a29813c1862607b37a21314ad395c3699edf50b0d01073777",
+      "actual": "0f7931b24812ab1a29813c1862607b37a21314ad395c3699edf50b0d01073777",
+      "unchanged": true
+    }
+  },
+  "deliverables": {
+    "report_v2_docx": {
+      "path": "deliverables/NT539_D3_2026/REPORT_NT539_D3_2026_CANVA_FULL40_V2.docx",
+      "bytes": 298410,
+      "sha256": "94a1d6693f4f7783fa122e890a46dd369b72fd1eb49af96687c2761f4deb0df5"
+    },
+    "report_v2_pdf": {
+      "path": "deliverables/NT539_D3_2026/REPORT_NT539_D3_2026_CANVA_FULL40_V2.pdf",
+      "bytes": 808078,
+      "sha256": "ead259ad5047b35a38f4cdcd691586173eb0b622ff47276375f10a8be7bad79b",
+      "pages": 14,
+      "appendix_pages": 4
+    },
+    "slides_appendix_pptx": {
+      "path": "deliverables/NT539_D3_2026/SLIDES_NT539_D3_2026_13S_APPENDIX_A.pptx",
+      "bytes": 350683,
+      "sha256": "4d7a7e2abaafc0d9e88ad7d4d5bd3549f52b3f0c70f246d24227d70e5801c377",
+      "slides": 15,
+      "main_slides": 13,
+      "appendix_slides": 2
+    },
+    "slides_appendix_pdf": {
+      "path": "deliverables/NT539_D3_2026/SLIDES_NT539_D3_2026_13S_APPENDIX_A.pdf",
+      "bytes": 2019330,
+      "sha256": "b828e71199e2b8838c5ff67ff599a2fc75ff860cffcac73c10219a31c93a9eb7",
+      "pages": 15
+    }
+  },
+  "audit": {
+    "source_rows": 480,
+    "schema_valid": 480,
+    "strict_correct": 180,
+    "failed_rows": 300,
+    "subcategory_exact_normalized": 39,
+    "signals": {
+      "API_OR_PARSE_ERROR": 0,
+      "STATIC_DIAGNOSIS_MISMATCH": 46,
+      "BUDGET_EXHAUSTED": 220,
+      "EARLY_STOP_MISDIAGNOSIS": 34,
+      "REPEATED_IDENTICAL_TOOL_CALL": 91,
+      "GROUND_TRUTH_DEVICE_NOT_PROBED": 48,
+      "VERIFIER_ACCEPTED_WRONG_DIAGNOSIS": 36
+    }
+  },
+  "tests_observed_2026_12_28": {
+    "environment": "Python hệ thống, chạy offline, không gọi API/model/lab",
+    "total_passed": 42,
+    "breakdown": {
+      "test_full40_artifacts": 6,
+      "test_arch_compare_analysis": 5,
+      "test_multi_agent_v2": 13,
+      "test_multi_agent_panel_relay": 12,
+      "test_proposal_completion": 6
+    },
+    "failures": 0,
+    "errors": 0,
+    "not_run_here": [
+      "hai test phụ thuộc lab trong test_project.py"
+    ],
+    "prior_record_still_preserved": "results/arch_compare/full40_final_verification_v1.json (45 offline tests)"
+  },
+  "streamlit_apptest_observed": {
+    "exceptions": 0,
+    "tabs": 6,
+    "dataframes": 8,
+    "metrics": {
+      "Ô đã khóa": "480/480",
+      "Hợp lệ cấu trúc JSON": "480/480",
+      "V4 Relay · strict": "70,0% / 35,0%",
+      "Subcategory khớp chuẩn hóa": "39/480"
+    },
+    "note": "Runtime smoke test bằng streamlit.testing.v1.AppTest; không phải video demo và không gọi API/lab."
+  },
+  "boundaries": [
+    "Video demo chưa quay, nằm ngoài phạm vi đợt này theo yêu cầu.",
+    "Audit ngữ nghĩa explanation/evidence/recommended_fix chưa được tự động hóa; chỉ xác nhận cấu trúc và ghi rõ giới hạn.",
+    "Không chạy lại model/lab, không nâng kết quả từ khám phá lên xác nhận.",
+    "Raw full40 và báo cáo/slide canonical trước đây được giữ nguyên."
+  ]
+}

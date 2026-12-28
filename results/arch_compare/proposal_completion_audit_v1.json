@@ -1,0 +1,495 @@
+{
+  "schema": "nt539-d3-proposal-completion-audit-v1",
+  "generated_at_utc": "2026-12-28T02:40:36.566589+00:00",
+  "mode": "offline_read_only_audit_no_inference",
+  "source": {
+    "path": "results/arch_compare/full40_six_systems_v1.jsonl",
+    "bytes": 10033498,
+    "sha256": "88a978b7ce536d188a080f2d2992c5c6f57ec6452a678d14f5eeadbbfa0811f8",
+    "rows": 480,
+    "source_unchanged": true
+  },
+  "output_contract": {
+    "required_fields": [
+      "faulty_device",
+      "fault_category",
+      "fault_subcategory",
+      "root_cause_explanation",
+      "evidence_commands",
+      "recommended_fix"
+    ],
+    "extra_fields_policy": "allowed for provenance (V2-V4 evidence_ids)",
+    "rows_total": 480,
+    "rows_valid": 480,
+    "rows_invalid": 0,
+    "valid_rate_pct": 100.0,
+    "issues": {},
+    "fields": {
+      "faulty_device": {
+        "present": 480,
+        "nonempty": 480,
+        "type_valid": 480
+      },
+      "fault_category": {
+        "present": 480,
+        "nonempty": 480,
+        "type_valid": 480
+      },
+      "fault_subcategory": {
+        "present": 480,
+        "nonempty": 480,
+        "type_valid": 480
+      },
+      "root_cause_explanation": {
+        "present": 480,
+        "nonempty": 480,
+        "type_valid": 480,
+        "chars_min": 82,
+        "chars_median": 325.5,
+        "chars_max": 1412
+      },
+      "evidence_commands": {
+        "present": 480,
+        "nonempty": 480,
+        "type_valid": 480,
+        "count_min": 1,
+        "count_median": 2.0,
+        "count_max": 8,
+        "rows_with_evidence_ids_extra": 240
+      },
+      "recommended_fix": {
+        "present": 480,
+        "nonempty": 480,
+        "type_valid": 480,
+        "chars_min": 40,
+        "chars_median": 148.5,
+        "chars_max": 492
+      }
+    },
+    "subcategory_exact_normalized": 39,
+    "subcategory_exact_pct": 8.125,
+    "strict_correct_total": 180,
+    "strict_and_subcategory_exact": 34,
+    "strict_correct_with_subcategory_exact_pct": 18.889,
+    "by_cell": [
+      {
+        "model": "Gemini",
+        "system": "oneshot",
+        "label": "One-Shot Dump",
+        "n": 40,
+        "contract_valid": 40,
+        "contract_rate_pct": 100.0,
+        "subcategory_exact_normalized": 12,
+        "subcategory_exact_pct": 30.0,
+        "strict_correct": 21,
+        "strict_and_subcategory_exact": 11
+      },
+      {
+        "model": "Gemini",
+        "system": "single_agent",
+        "label": "Single-Agent",
+        "n": 40,
+        "contract_valid": 40,
+        "contract_rate_pct": 100.0,
+        "subcategory_exact_normalized": 3,
+        "subcategory_exact_pct": 7.5,
+        "strict_correct": 19,
+        "strict_and_subcategory_exact": 3
+      },
+      {
+        "model": "Gemini",
+        "system": "multi_agent",
+        "label": "V1 legacy",
+        "n": 40,
+        "contract_valid": 40,
+        "contract_rate_pct": 100.0,
+        "subcategory_exact_normalized": 3,
+        "subcategory_exact_pct": 7.5,
+        "strict_correct": 17,
+        "strict_and_subcategory_exact": 1
+      },
+      {
+        "model": "Gemini",
+        "system": "multi_agent_v2",
+        "label": "V2 Evidence",
+        "n": 40,
+        "contract_valid": 40,
+        "contract_rate_pct": 100.0,
+        "subcategory_exact_normalized": 1,
+        "subcategory_exact_pct": 2.5,
+        "strict_correct": 16,
+        "strict_and_subcategory_exact": 1
+      },
+      {
+        "model": "Gemini",
+        "system": "multi_agent_v3_panel",
+        "label": "V3 Panel",
+        "n": 40,
+        "contract_valid": 40,
+        "contract_rate_pct": 100.0,
+        "subcategory_exact_normalized": 6,
+        "subcategory_exact_pct": 15.0,
+        "strict_correct": 24,
+        "strict_and_subcategory_exact": 6
+      },
+      {
+        "model": "Gemini",
+        "system": "multi_agent_v4_relay",
+        "label": "V4 Relay",
+        "n": 40,
+        "contract_valid": 40,
+        "contract_rate_pct": 100.0,
+        "subcategory_exact_normalized": 10,
+        "subcategory_exact_pct": 25.0,
+        "strict_correct": 28,
+        "strict_and_subcategory_exact": 9
+      },
+      {
+        "model": "Nano",
+        "system": "oneshot",
+        "label": "One-Shot Dump",
+        "n": 40,
+        "contract_valid": 40,
+        "contract_rate_pct": 100.0,
+        "subcategory_exact_normalized": 4,
+        "subcategory_exact_pct": 10.0,
+        "strict_correct": 13,
+        "strict_and_subcategory_exact": 3
+      },
+      {
+        "model": "Nano",
+        "system": "single_agent",
+        "label": "Single-Agent",
+        "n": 40,
+        "contract_valid": 40,
+        "contract_rate_pct": 100.0,
+        "subcategory_exact_normalized": 0,
+        "subcategory_exact_pct": 0.0,
+        "strict_correct": 6,
+        "strict_and_subcategory_exact": 0
+      },
+      {
+        "model": "Nano",
+        "system": "multi_agent",
+        "label": "V1 legacy",
+        "n": 40,
+        "contract_valid": 40,
+        "contract_rate_pct": 100.0,
+        "subcategory_exact_normalized": 0,
+        "subcategory_exact_pct": 0.0,
+        "strict_correct": 10,
+        "strict_and_subcategory_exact": 0
+      },
+      {
+        "model": "Nano",
+        "system": "multi_agent_v2",
+        "label": "V2 Evidence",
+        "n": 40,
+        "contract_valid": 40,
+        "contract_rate_pct": 100.0,
+        "subcategory_exact_normalized": 0,
+        "subcategory_exact_pct": 0.0,
+        "strict_correct": 5,
+        "strict_and_subcategory_exact": 0
+      },
+      {
+        "model": "Nano",
+        "system": "multi_agent_v3_panel",
+        "label": "V3 Panel",
+        "n": 40,
+        "contract_valid": 40,
+        "contract_rate_pct": 100.0,
+        "subcategory_exact_normalized": 0,
+        "subcategory_exact_pct": 0.0,
+        "strict_correct": 7,
+        "strict_and_subcategory_exact": 0
+      },
+      {
+        "model": "Nano",
+        "system": "multi_agent_v4_relay",
+        "label": "V4 Relay",
+        "n": 40,
+        "contract_valid": 40,
+        "contract_rate_pct": 100.0,
+        "subcategory_exact_normalized": 0,
+        "subcategory_exact_pct": 0.0,
+        "strict_correct": 14,
+        "strict_and_subcategory_exact": 0
+      }
+    ],
+    "limits": [
+      "Contract audit checks shape/non-empty text/types only; it does not prove semantic correctness.",
+      "Only faulty_device and fault_category drive Top-1/Root-Cause/Strict metrics.",
+      "fault_subcategory is free-form in locked raw; exact normalized match is reported as a diagnostic, not the primary endpoint.",
+      "Explanation, cited evidence and recommended_fix were not scored against ground truth by the original evaluator; do not present structural coverage as semantic accuracy."
+    ]
+  },
+  "failure_signals": {
+    "total_rows": 480,
+    "strict_correct": 180,
+    "failed_rows": 300,
+    "signals_are_multilabel_not_mutually_exclusive": true,
+    "signal_totals_on_failed_rows": {
+      "API_OR_PARSE_ERROR": 0,
+      "STATIC_DIAGNOSIS_MISMATCH": 46,
+      "BUDGET_EXHAUSTED": 220,
+      "EARLY_STOP_MISDIAGNOSIS": 34,
+      "REPEATED_IDENTICAL_TOOL_CALL": 91,
+      "GROUND_TRUTH_DEVICE_NOT_PROBED": 48,
+      "VERIFIER_ACCEPTED_WRONG_DIAGNOSIS": 36
+    },
+    "legacy_single_labels_on_failed_rows": {
+      "Infinite_Loop": 87,
+      "Budget_Exhausted": 133,
+      "Context_Bloat": 53,
+      "Misdiagnosis_Reasoning": 27
+    },
+    "by_cell": [
+      {
+        "model": "Gemini",
+        "system": "oneshot",
+        "label": "One-Shot Dump",
+        "failed": 19,
+        "signals": {
+          "STATIC_DIAGNOSIS_MISMATCH": 19
+        },
+        "legacy_label_counts": {
+          "Context_Bloat": 19
+        },
+        "verification_status_in_failed_rows": {
+          "(không ghi)": 19
+        },
+        "legacy_labels": "Context_Bloat"
+      },
+      {
+        "model": "Gemini",
+        "system": "single_agent",
+        "label": "Single-Agent",
+        "failed": 21,
+        "signals": {
+          "EARLY_STOP_MISDIAGNOSIS": 21
+        },
+        "legacy_label_counts": {
+          "Context_Bloat": 21
+        },
+        "verification_status_in_failed_rows": {
+          "(không ghi)": 21
+        },
+        "legacy_labels": "Context_Bloat"
+      },
+      {
+        "model": "Gemini",
+        "system": "multi_agent",
+        "label": "V1 legacy",
+        "failed": 23,
+        "signals": {
+          "BUDGET_EXHAUSTED": 15,
+          "EARLY_STOP_MISDIAGNOSIS": 8,
+          "REPEATED_IDENTICAL_TOOL_CALL": 7
+        },
+        "legacy_label_counts": {
+          "Context_Bloat": 8,
+          "Budget_Exhausted": 10,
+          "Infinite_Loop": 5
+        },
+        "verification_status_in_failed_rows": {
+          "(không ghi)": 23
+        },
+        "legacy_labels": "Budget_Exhausted | Context_Bloat | Infinite_Loop"
+      },
+      {
+        "model": "Gemini",
+        "system": "multi_agent_v2",
+        "label": "V2 Evidence",
+        "failed": 24,
+        "signals": {
+          "BUDGET_EXHAUSTED": 21,
+          "EARLY_STOP_MISDIAGNOSIS": 3,
+          "REPEATED_IDENTICAL_TOOL_CALL": 11,
+          "GROUND_TRUTH_DEVICE_NOT_PROBED": 3,
+          "VERIFIER_ACCEPTED_WRONG_DIAGNOSIS": 24
+        },
+        "legacy_label_counts": {
+          "Infinite_Loop": 10,
+          "Budget_Exhausted": 11,
+          "Context_Bloat": 3
+        },
+        "verification_status_in_failed_rows": {
+          "APPROVED": 24
+        },
+        "legacy_labels": "Budget_Exhausted | Context_Bloat | Infinite_Loop"
+      },
+      {
+        "model": "Gemini",
+        "system": "multi_agent_v3_panel",
+        "label": "V3 Panel",
+        "failed": 16,
+        "signals": {
+          "BUDGET_EXHAUSTED": 16,
+          "REPEATED_IDENTICAL_TOOL_CALL": 16,
+          "GROUND_TRUTH_DEVICE_NOT_PROBED": 4
+        },
+        "legacy_label_counts": {
+          "Infinite_Loop": 16
+        },
+        "verification_status_in_failed_rows": {
+          "PANEL_ARBITRATED": 16
+        },
+        "legacy_labels": "Infinite_Loop"
+      },
+      {
+        "model": "Gemini",
+        "system": "multi_agent_v4_relay",
+        "label": "V4 Relay",
+        "failed": 12,
+        "signals": {
+          "BUDGET_EXHAUSTED": 12,
+          "REPEATED_IDENTICAL_TOOL_CALL": 1,
+          "GROUND_TRUTH_DEVICE_NOT_PROBED": 3,
+          "VERIFIER_ACCEPTED_WRONG_DIAGNOSIS": 9
+        },
+        "legacy_label_counts": {
+          "Budget_Exhausted": 11,
+          "Infinite_Loop": 1
+        },
+        "verification_status_in_failed_rows": {
+          "REVISED": 3,
+          "UPHELD": 9
+        },
+        "legacy_labels": "Budget_Exhausted | Infinite_Loop"
+      },
+      {
+        "model": "Nano",
+        "system": "oneshot",
+        "label": "One-Shot Dump",
+        "failed": 27,
+        "signals": {
+          "STATIC_DIAGNOSIS_MISMATCH": 27
+        },
+        "legacy_label_counts": {
+          "Misdiagnosis_Reasoning": 27
+        },
+        "verification_status_in_failed_rows": {
+          "(không ghi)": 27
+        },
+        "legacy_labels": "Misdiagnosis_Reasoning"
+      },
+      {
+        "model": "Nano",
+        "system": "single_agent",
+        "label": "Single-Agent",
+        "failed": 34,
+        "signals": {
+          "BUDGET_EXHAUSTED": 32,
+          "EARLY_STOP_MISDIAGNOSIS": 2,
+          "REPEATED_IDENTICAL_TOOL_CALL": 4,
+          "GROUND_TRUTH_DEVICE_NOT_PROBED": 1
+        },
+        "legacy_label_counts": {
+          "Infinite_Loop": 3,
+          "Context_Bloat": 2,
+          "Budget_Exhausted": 29
+        },
+        "verification_status_in_failed_rows": {
+          "(không ghi)": 34
+        },
+        "legacy_labels": "Budget_Exhausted | Context_Bloat | Infinite_Loop"
+      },
+      {
+        "model": "Nano",
+        "system": "multi_agent",
+        "label": "V1 legacy",
+        "failed": 30,
+        "signals": {
+          "BUDGET_EXHAUSTED": 30,
+          "REPEATED_IDENTICAL_TOOL_CALL": 4,
+          "GROUND_TRUTH_DEVICE_NOT_PROBED": 11
+        },
+        "legacy_label_counts": {
+          "Budget_Exhausted": 26,
+          "Infinite_Loop": 4
+        },
+        "verification_status_in_failed_rows": {
+          "(không ghi)": 30
+        },
+        "legacy_labels": "Budget_Exhausted | Infinite_Loop"
+      },
+      {
+        "model": "Nano",
+        "system": "multi_agent_v2",
+        "label": "V2 Evidence",
+        "failed": 35,
+        "signals": {
+          "BUDGET_EXHAUSTED": 35,
+          "REPEATED_IDENTICAL_TOOL_CALL": 2,
+          "GROUND_TRUTH_DEVICE_NOT_PROBED": 6,
+          "VERIFIER_ACCEPTED_WRONG_DIAGNOSIS": 1
+        },
+        "legacy_label_counts": {
+          "Budget_Exhausted": 33,
+          "Infinite_Loop": 2
+        },
+        "verification_status_in_failed_rows": {
+          "REJECTED": 34,
+          "APPROVED": 1
+        },
+        "legacy_labels": "Budget_Exhausted | Infinite_Loop"
+      },
+      {
+        "model": "Nano",
+        "system": "multi_agent_v3_panel",
+        "label": "V3 Panel",
+        "failed": 33,
+        "signals": {
+          "BUDGET_EXHAUSTED": 33,
+          "REPEATED_IDENTICAL_TOOL_CALL": 33,
+          "GROUND_TRUTH_DEVICE_NOT_PROBED": 11
+        },
+        "legacy_label_counts": {
+          "Infinite_Loop": 33
+        },
+        "verification_status_in_failed_rows": {
+          "PANEL_ARBITRATED": 33
+        },
+        "legacy_labels": "Infinite_Loop"
+      },
+      {
+        "model": "Nano",
+        "system": "multi_agent_v4_relay",
+        "label": "V4 Relay",
+        "failed": 26,
+        "signals": {
+          "BUDGET_EXHAUSTED": 26,
+          "REPEATED_IDENTICAL_TOOL_CALL": 13,
+          "GROUND_TRUTH_DEVICE_NOT_PROBED": 9,
+          "VERIFIER_ACCEPTED_WRONG_DIAGNOSIS": 2
+        },
+        "legacy_label_counts": {
+          "Infinite_Loop": 13,
+          "Budget_Exhausted": 13
+        },
+        "verification_status_in_failed_rows": {
+          "INCONCLUSIVE_REVIEW_FALLBACK": 14,
+          "REVISED": 10,
+          "UPHELD": 2
+        },
+        "legacy_labels": "Budget_Exhausted | Infinite_Loop"
+      }
+    ],
+    "definitions": {
+      "API_OR_PARSE_ERROR": "error non-empty or missing/empty prediction",
+      "STATIC_DIAGNOSIS_MISMATCH": "One-Shot wrong: static dump, no interactive tool coverage to audit",
+      "BUDGET_EXHAUSTED": "interactive wrong and hit_cutoff true",
+      "EARLY_STOP_MISDIAGNOSIS": "interactive wrong and hit_cutoff false",
+      "REPEATED_IDENTICAL_TOOL_CALL": "same tool name and canonical args appeared at least twice in tool_trace",
+      "GROUND_TRUTH_DEVICE_NOT_PROBED": "interactive wrong and GT router absent from node/src tool arguments",
+      "VERIFIER_ACCEPTED_WRONG_DIAGNOSIS": "V2 APPROVED or V4 UPHELD yet strict wrong"
+    },
+    "limits": [
+      "Signals are observable proxies, not causal explanations or human-adjudicated hallucinations.",
+      "A wrong answer can exhaust budget after probing the GT device and may still contain a repeated call; signals overlap and do not sum to failed rows.",
+      "Cumulative prompt_tokens is not evidence of a single context overflow; it is not used as a causal signal here.",
+      "Prompted binary-search/path-isolation is not deterministically enforced; these trace signals do not measure reasoning quality directly."
+    ]
+  }
+}

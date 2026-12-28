@@ -38,3 +38,9 @@ class AgentRunResult:
     verifier_local_reads: int = 0
     evidence_count: int = 0
     evidence_ledger: List[Dict[str, Any]] = field(default_factory=list)
+    # Completion audit (2026-12-28). These fields are additive and optional so
+    # the locked full40 rows remain valid without rewriting their JSONL.
+    prediction_contract_valid: bool = False
+    prediction_contract_issues: List[str] = field(default_factory=list)
+    subcategory_exact_correct: bool = False
+    failure_signals: List[str] = field(default_factory=list)
