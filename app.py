@@ -12,6 +12,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from src.agents.multi_agent import run_multi_agent
 from src.agents.multi_agent_v2 import run_multi_agent_v2
+from src.agents.multi_agent_v3_panel import run_multi_agent_panel
+from src.agents.multi_agent_v4_relay import run_multi_agent_relay
 from src.agents.oneshot import run_oneshot
 from src.agents.single_agent import run_single_agent
 from src.config import CHARTS_DIR, LAB_DIR, MAX_TOOL_CALLS, MODELS, RESULTS_DIR, ROUTER_COUNT, ROUTER_RANGE
@@ -301,6 +303,8 @@ ARCH_LABELS = {
     "single_agent": "Single-Agent ReAct",
     "multi_agent": "Multi-Agent V1 (LangGraph)",
     "multi_agent_v2": "Multi-Agent V2 (Evidence-Grounded)",
+    "multi_agent_v3_panel": "Multi-Agent V3 (Parallel Panel)",
+    "multi_agent_v4_relay": "Multi-Agent V4 (Hierarchical Relay)",
 }
 
 # Official 2026-12-28 deliverable: locked full40 six-system matrix (offline only).
@@ -668,10 +672,10 @@ with tab_live:
     with col3:
         selected_systems = st.multiselect(
             "Kiến trúc so sánh:",
-            ["oneshot", "single_agent", "multi_agent", "multi_agent_v2"],
-            default=["single_agent", "multi_agent"],
+            ["oneshot", "single_agent", "multi_agent", "multi_agent_v2", "multi_agent_v3_panel", "multi_agent_v4_relay"],
+            default=["single_agent", "multi_agent_v4_relay"],
             format_func=lambda x: ARCH_LABELS.get(x, x),
-            help="Multi-Agent V2 là kiến trúc bằng chứng gốc đang thử nghiệm; bộ số liệu cũ vẫn là kết quả Multi-Agent V1.",
+            help="Hỗ trợ đầy đủ cả 6 kiến trúc (One-Shot, Single-Agent, V1, V2, V3 Panel, V4 Relay). Chạy live sẽ gọi API thật.",
         )
 
     case = case_map[selected_label]
@@ -709,6 +713,8 @@ with tab_live:
                     "single_agent": run_single_agent,
                     "multi_agent": run_multi_agent,
                     "multi_agent_v2": run_multi_agent_v2,
+                    "multi_agent_v3_panel": run_multi_agent_panel,
+                    "multi_agent_v4_relay": run_multi_agent_relay,
                 }
                 for sys_name in selected_systems:
                     st.write(f"Đang chạy `{ARCH_LABELS.get(sys_name, sys_name)}` với `{selected_model}`...")
@@ -731,23 +737,47 @@ with tab_live:
             unsafe_allow_html=True,
         )
 
-        cols = st.columns(len(results))
-        for col, (sys_name, res) in zip(cols, results.items()):
-            with col:
-                badge_html = (
-                    '<span class="badge-pass">STRICT JOINT: PASS</span>'
-                    if res.strict_joint_correct
-                    else '<span class="badge-fail">STRICT JOINT: FAIL</span>'
+        if len(results) > 1:
+            summary_rows = []
+            for sys_name, res in results.items():
+                pred = res.prediction or {}
+                summary_rows.append(
+                    {
+                        "Kiến trúc": ARCH_LABELS.get(sys_name, sys_name),
+                        "Top-1 Device": "✅" if res.top1_device_correct else "❌",
+                        "Root Cause": "✅" if res.root_cause_correct else "❌",
+                        "Strict Joint": "PASS" if res.strict_joint_correct else "FAIL",
+                        "Predicted": f"{pred.get('faulty_device', '—')} · {pred.get('fault_category', '—')}",
+                        "Tools": f"{res.tool_calls_count}/{MAX_TOOL_CALLS}" if sys_name != "oneshot" else "0",
+                        "Tokens": f"{res.total_tokens:,}",
+                        "Latency": f"{res.latency_s:.2f}s",
+                        "Cost": f"${res.cost_usd:.5f}",
+                    }
                 )
-                arch_title = ARCH_LABELS.get(sys_name, sys_name)
+            st.markdown("#### Bảng tổng hợp kết quả live")
+            st.dataframe(pd.DataFrame(summary_rows), width="stretch", hide_index=True)
 
-                top1_cls = "eval-ok" if res.top1_device_correct else "eval-bad"
-                rc_cls = "eval-ok" if res.root_cause_correct else "eval-bad"
-                sj_cls = "eval-ok" if res.strict_joint_correct else "eval-bad"
-                eb_cls = "eval-ok" if res.evidence_backed_correct else "eval-bad"
+        res_items = list(results.items())
+        cols_per_row = 1 if len(res_items) == 1 else 2
+        for row_start in range(0, len(res_items), cols_per_row):
+            row_items = res_items[row_start : row_start + cols_per_row]
+            cols = st.columns(len(row_items))
+            for col, (sys_name, res) in zip(cols, row_items):
+                with col:
+                    badge_html = (
+                        '<span class="badge-pass">STRICT JOINT: PASS</span>'
+                        if res.strict_joint_correct
+                        else '<span class="badge-fail">STRICT JOINT: FAIL</span>'
+                    )
+                    arch_title = ARCH_LABELS.get(sys_name, sys_name)
 
-                st.markdown(
-                    f"""
+                    top1_cls = "eval-ok" if res.top1_device_correct else "eval-bad"
+                    rc_cls = "eval-ok" if res.root_cause_correct else "eval-bad"
+                    sj_cls = "eval-ok" if res.strict_joint_correct else "eval-bad"
+                    eb_cls = "eval-ok" if res.evidence_backed_correct else "eval-bad"
+
+                    st.markdown(
+                        f"""
 <div class="result-card">
   <div class="result-card-header">
     <span class="arch-name">{_esc(arch_title)}</span>
@@ -761,43 +791,41 @@ with tab_live:
   </div>
 </div>
 """,
-                    unsafe_allow_html=True,
-                )
-
-                if res.error:
-                    st.error(f"Lỗi thực thi: {res.error}")
-
-                m1, m2, m3, m4 = st.columns(4)
-                m1.metric("Tokens", f"{res.total_tokens:,}")
-                m2.metric("Latency", f"{res.latency_s:.2f}s")
-                m3.metric(
-                    "Tools (D+V)" if sys_name == "multi_agent_v2" else "Tools",
-                    f"{res.tool_calls_count}/{MAX_TOOL_CALLS}",
-                )
-                m4.metric("Cost", f"${res.cost_usd:.4f}")
-
-                if res.architecture_version == "multi_agent_v2":
-                    st.caption(
-                        f"🔎 V2 · Trạng thái kiểm chứng: **{res.verification_status}** "
-                        f"· Kết thúc: `{res.terminal_reason or '—'}` "
-                        f"· Khám phá: {res.discovery_tool_calls} · Kiểm chứng (lab): {res.verifier_tool_calls} "
-                        f"· Đọc/tìm sổ cục bộ: {res.verifier_local_reads} "
-                        f"· Bằng chứng gốc: {res.evidence_count} · Vòng kiểm chứng: {res.verifier_rounds}"
+                        unsafe_allow_html=True,
                     )
 
-                if res.failure_modes:
-                    st.warning(f"Failure Mode(s): `{', '.join(res.failure_modes)}`")
+                    if res.error:
+                        st.error(f"Lỗi thực thi: {res.error}")
 
-                pred = res.prediction or {}
-                pred_dev = pred.get("faulty_device", "—")
-                pred_cat = pred.get("fault_category", "—")
-                pred_sub = pred.get("fault_subcategory", "—")
-                pred_exp = pred.get("root_cause_explanation", "—")
-                pred_fix = pred.get("recommended_fix", "—")
-                pred_ev = pred.get("evidence_commands") or []
+                    m1, m2, m3, m4 = st.columns(4)
+                    m1.metric("Tokens", f"{res.total_tokens:,}")
+                    m2.metric("Latency", f"{res.latency_s:.2f}s")
+                    m3.metric(
+                        "Tools (D+V)" if sys_name == "multi_agent_v2" else "Tools",
+                        f"{res.tool_calls_count}/{MAX_TOOL_CALLS}",
+                    )
+                    m4.metric("Cost", f"${res.cost_usd:.4f}")
 
-                st.markdown(
-                    f"""
+                    if res.architecture_version in ("multi_agent_v2", "multi_agent_v3_panel", "multi_agent_v4_relay"):
+                        st.caption(
+                            f"🔎 {res.architecture_version} · Trạng thái: **{res.verification_status or '—'}** "
+                            f"· Kết thúc: `{res.terminal_reason or '—'}` "
+                            f"· Bằng chứng gốc: {res.evidence_count}"
+                        )
+
+                    if res.failure_modes:
+                        st.warning(f"Failure Mode(s): `{', '.join(res.failure_modes)}`")
+
+                    pred = res.prediction or {}
+                    pred_dev = pred.get("faulty_device", "—")
+                    pred_cat = pred.get("fault_category", "—")
+                    pred_sub = pred.get("fault_subcategory", "—")
+                    pred_exp = pred.get("root_cause_explanation", "—")
+                    pred_fix = pred.get("recommended_fix", "—")
+                    pred_ev = pred.get("evidence_commands") or []
+
+                    st.markdown(
+                        f"""
 <div class="section-sub">Predicted Diagnosis</div>
 <div class="prose-box">
   <strong>Device:</strong> <code>{_esc(pred_dev)}</code> &nbsp;·&nbsp;
@@ -809,60 +837,72 @@ with tab_live:
 <div class="section-sub">Recommended Fix</div>
 <div class="prose-box">{_esc(pred_fix)}</div>
 """,
-                    unsafe_allow_html=True,
-                )
+                        unsafe_allow_html=True,
+                    )
 
-                if pred_ev:
-                    with st.expander("Cited Evidence Commands", expanded=False):
-                        for cmd in pred_ev:
-                            st.code(str(cmd), language="text")
+                    if pred_ev:
+                        with st.expander("Cited Evidence Commands", expanded=False):
+                            for cmd in pred_ev:
+                                st.code(str(cmd), language="text")
 
-                if res.dialogue_log:
-                    with st.expander("Multi-Agent Coordination Trace (Planner ↔ Investigator ↔ Verifier)", expanded=True):
-                        for entry in res.dialogue_log:
-                            role = entry.get("role", "")
-                            if role == "Planner":
-                                st.markdown(
-                                    f"""
+                    if res.dialogue_log:
+                        with st.expander("Multi-Agent Coordination Trace (Planner ↔ Investigator ↔ Verifier)", expanded=True):
+                            for entry in res.dialogue_log:
+                                role = entry.get("role", "")
+                                if role == "Planner":
+                                    st.markdown(
+                                        f"""
 <div class="turn-card turn-planner">
   <div class="turn-head">PLANNER · Turn {_esc(entry.get('turn'))} · Action: {_esc(entry.get('action'))}</div>
   <div>{_esc(entry.get('content'))}</div>
 </div>
 """,
-                                    unsafe_allow_html=True,
-                                )
-                            elif role == "Investigator":
-                                st.markdown(
-                                    f"""
+                                        unsafe_allow_html=True,
+                                    )
+                                elif role == "Investigator":
+                                    st.markdown(
+                                        f"""
 <div class="turn-card turn-investigator">
   <div class="turn-head">INVESTIGATOR · Round {_esc(entry.get('round'))}</div>
   <div style="white-space:pre-wrap;">{_esc(entry.get('content'))}</div>
 </div>
 """,
-                                    unsafe_allow_html=True,
-                                )
-                            elif role == "Verifier":
-                                verdict = str(entry.get("verdict", ""))
-                                v_cls = "turn-verifier-ok" if "APPROV" in verdict.upper() else "turn-verifier-rej"
-                                st.markdown(
-                                    f"""
+                                        unsafe_allow_html=True,
+                                    )
+                                elif role == "Verifier":
+                                    verdict = str(entry.get("verdict", ""))
+                                    v_cls = "turn-verifier-ok" if "APPROV" in verdict.upper() else "turn-verifier-rej"
+                                    st.markdown(
+                                        f"""
 <div class="turn-card {v_cls}">
   <div class="turn-head">VERIFIER · Round {_esc(entry.get('round'))} · Verdict: {_esc(verdict)}</div>
   <div>{_esc(entry.get('reason'))}</div>
 </div>
 """,
-                                    unsafe_allow_html=True,
-                                )
+                                        unsafe_allow_html=True,
+                                    )
+                                else:
+                                    header_parts = [p for p in (role or "AGENT", entry.get("stage"), entry.get("verdict"), entry.get("action")) if p]
+                                    body = entry.get("content") or entry.get("summary") or entry.get("reason") or json.dumps(entry, ensure_ascii=False)
+                                    st.markdown(
+                                        f"""
+<div class="turn-card turn-investigator">
+  <div class="turn-head">{_esc(" · ".join(str(p) for p in header_parts))}</div>
+  <div style="white-space:pre-wrap;">{_esc(body)}</div>
+</div>
+""",
+                                        unsafe_allow_html=True,
+                                    )
 
-                with st.expander("Raw Prediction JSON", expanded=False):
-                    st.json(pred)
+                    with st.expander("Raw Prediction JSON", expanded=False):
+                        st.json(pred)
 
-                with st.expander(f"CLI Tool Execution Trace ({len(res.tool_trace)} calls)", expanded=False):
-                    st.json(res.tool_trace)
+                    with st.expander(f"CLI Tool Execution Trace ({len(res.tool_trace)} calls)", expanded=False):
+                        st.json(res.tool_trace)
 
-                if res.architecture_version == "multi_agent_v2":
-                    with st.expander(f"Evidence Ledger — raw, append-only ({res.evidence_count} records)", expanded=False):
-                        st.json(res.evidence_ledger)
+                    if res.architecture_version in ("multi_agent_v2", "multi_agent_v3_panel", "multi_agent_v4_relay") and res.evidence_ledger:
+                        with st.expander(f"Evidence Ledger — raw, append-only ({res.evidence_count} records)", expanded=False):
+                            st.json(res.evidence_ledger)
 
 with tab_bench:
     st.markdown(

@@ -1,0 +1,42 @@
+[
+  {
+    "t": 18.8,
+    "label": "full40_loaded"
+  },
+  {
+    "t": 24.04,
+    "label": "full40_scrolled"
+  },
+  {
+    "t": 26.94,
+    "label": "live_tab_visible"
+  },
+  {
+    "t": 38.26,
+    "label": "ospf06_gemini_6arch_selected"
+  },
+  {
+    "t": 42.93,
+    "label": "clicked_run"
+  },
+  {
+    "t": 486.24,
+    "label": "ground_truth_visible"
+  },
+  {
+    "t": 486.24,
+    "label": "frames_captured=235"
+  },
+  {
+    "t": 488.75,
+    "label": "results_visible"
+  },
+  {
+    "t": 500.34,
+    "label": "results_scrolled"
+  },
+  {
+    "t": 500.39,
+    "label": "done"
+  }
+]

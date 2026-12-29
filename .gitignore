@@ -4,14 +4,33 @@ __pycache__/
 .venv/
 venv/
 .env
+.pytest_cache/
+.DS_Store
+Thumbs.db
 lab/clab-*/
 lab/.topology.clab.yml.bak
 results/bench.log
 results/bench.err
 *.log
 
+# Office lock & temp files
+~$*.docx
+~$*.pptx
+~$*.xlsx
+
 # Local agent session state (not part of the project)
 .dsh/
 
 # Azure CLI creation metadata containing subscription/resource identifiers
 results/cloud_vm_create.json
+
+# Heavy intermediate build artifacts for live_demo_v2 (keep scripts, manifests & final MP4)
+deliverables/**/work/frames/
+deliverables/**/work/live_frames/
+deliverables/**/work/voiceover/
+deliverables/**/work/voice_samples/
+deliverables/**/work/pw_video/
+deliverables/**/work/backup_2arch_run/
+deliverables/**/work/run1_ok/
+deliverables/**/work/qa/*.png
+deliverables/**/work/slides/*.png

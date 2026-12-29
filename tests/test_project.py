@@ -172,11 +172,11 @@ class TestProjectSuite(unittest.TestCase):
         self.assertNotIn("Clean v2", summary_md)
         self.assertIn(VERIFIER_NOT_VERIFIED, summary_md)
 
-        slides_html = (PROJECT_ROOT / "SLIDES_NT539_D3.html").read_text(encoding="utf-8")
+        slides_html = (PROJECT_ROOT / "deliverables/slides/SLIDES_NT539_D3.html").read_text(encoding="utf-8")
         self.assertNotIn("Clean v2", slides_html)
         self.assertIn("Bản cuối v3", slides_html)
 
-        report_html = (PROJECT_ROOT / "REPORT_NT539_D3.html").read_text(encoding="utf-8")
+        report_html = (PROJECT_ROOT / "deliverables/reports/REPORT_NT539_D3.html").read_text(encoding="utf-8")
         self.assertIn(VERIFIER_NOT_VERIFIED, report_html)
         self.assertIn("24/80 (30.0%)", report_html)
         self.assertIn("selection bias", report_html)

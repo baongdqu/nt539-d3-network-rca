@@ -1,0 +1,732 @@
+Skip to main content
+Deploy
+UIT – ĐHQG-HCM · NT539.R11 (AI ỨNG DỤNG TRONG MẠNG & TRUYỀN THÔNG) · ĐỀ TÀI D3 · NHÓM 15
+Single-Agent vs Multi-Agent Network Root Cause Analysis (RCA)
+
+Nền tảng thực nghiệm so sánh công bằng các kiến trúc chẩn đoán sự cố mạng tự động trên môi trường Containerlab + FRRouting 10.3.1 (mặc định 10 router R1–R10, 2 host H1–H2, 2 AS chạy OSPF + eBGP; bộ sinh topology hỗ trợ thêm quy mô 70 và 150 router).
+
+Topology đang chọn: 10 router (R1-R10) · lab
+Core R1–R6: AS65001 ↔ AS65002 · mở rộng OSPF gắn vào anchor site
+40 Clean Fault Cases (5 Categories)
+7 Read-Only CLI Tools
+Fair Budget: MAX_TOOL_CALLS = 12 · V2 tách 10 khám phá + 2 kiểm chứng
+Bản chính thức 28/12: Full40 · 6 kiến trúc · 480 ô khóa · khám phá, không nhân quả
+Primary Path: H1 (10.1.1.10) → R1 → R2 ═[eBGP]═ R4 → R6 → H2 (10.2.2.20)  |  Backup: R1 → R3 —[eBGP]— R5 → R6
+
+Kiểm tra Lab
+
+Dựng lại Lab
+
+keyboard_arrow_down
+
+Sơ đồ Topology Mạng Lab (Containerlab · FRRouting 10.3.1 · Core R1–R6)
+
+Sơ đồ trên vẽ lõi R1–R6 dùng chung cho cả ba quy mô. Ở N=10 (mặc định), R7–R8 gắn OSPF vào site A (anchor R2) và R9–R10 vào site B (anchor R4); N=70 và N=150 thêm các site truy cập 7–8 router mỗi site. 40 kịch bản lỗi vẫn nhắm vào các thiết bị lõi R1–R6 để giữ ground truth nhất quán giữa các quy mô.
+
+🏁 Full40 · Sáu kiến trúc (chính thức)
+
+🔬 Live Lab Experiment
+
+🗂️ Benchmark v3 · Lịch sử
+
+Hiện đáp án Ground Truth trong danh sách chọn
+
+Kịch bản sự cố (40 Benchmark Cases):
+
+LLM Backbone:
+
+Kiến trúc so sánh:
+
+Single-Agent ReAct
+Multi-Agent V4 (Hierarchical Relay)
+One-Shot Full Dump
+Multi-Agent V1 (LangGraph)
+Multi-Agent V2 (Evidence-Grounded)
+Multi-Agent V3 (Parallel Panel)
+OBSERVED INCIDENT SYMPTOM · CASE OSPF-06 (OSPF_ERROR)
+Incident Alert: H1 (10.1.1.10) cannot reach H2 (10.2.2.20). Note: Backup link R5-R6 is in scheduled maintenance (down).
+
+Inject Fault & Run Live Diagnosis
+
+check
+
+Hoàn tất thực nghiệm & revert Lab sạch sẽ!
+
+Ground Truth Reference: R4 · OSPF_Error / Wrong_Area
+R4 configured network 10.46.0.0/30 in OSPF area 1 instead of area 0, mismatching R6.
+Bảng tổng hợp kết quả live
+Single-Agent ReAct
+STRICT JOINT: FAIL
+✗ Top-1 Device
+✓ Root Cause
+✗ Strict Joint
+✗ Evidence-Backed
+
+Tokens
+
+65,865
+
+Latency
+
+57.35s
+
+Tools
+
+11/12
+
+Cost
+
+$0.0207
+
+Failure Mode(s): Context_Bloat
+
+PREDICTED DIAGNOSIS
+Device: R6  ·  Category: OSPF_Error  ·  Subcategory: neighbor_down
+ROOT CAUSE EXPLANATION
+OSPF neighbor adjacency on R6 is down, preventing route propagation along the primary path while the backup link R5-R6 is also down.
+RECOMMENDED FIX
+Check OSPF configuration, interface status, and physical cabling on R6.
+keyboard_arrow_right
+
+Cited Evidence Commands
+
+keyboard_arrow_right
+
+Raw Prediction JSON
+
+keyboard_arrow_right
+
+CLI Tool Execution Trace (11 calls)
+
+Multi-Agent V4 (Hierarchical Relay)
+STRICT JOINT: PASS
+✓ Top-1 Device
+✓ Root Cause
+✓ Strict Joint
+✓ Evidence-Backed
+
+Tokens
+
+74,425
+
+Latency
+
+104.50s
+
+Tools
+
+10/12
+
+Cost
+
+$0.0260
+
+🔎 multi_agent_v4_relay · Trạng thái: UPHELD · Kết thúc: red_team_upheld · Bằng chứng gốc: 10
+
+PREDICTED DIAGNOSIS
+Device: R4  ·  Category: OSPF_Error  ·  Subcategory: wrong_area
+ROOT CAUSE EXPLANATION
+R4 has OSPF configured with 'network 10.46.0.0/30 area 1', placing the link to R6 (Site B server edge router) into OSPF Area 1 while the rest of the core network operates in Area 0. Because OSPF requires all non-zero areas to connect directly to Area 0, this creates an area mismatch/partition that prevents OSPF routing and subsequent redistribution/reachability to H2's subnet (10.2.2.0/24).
+RECOMMENDED FIX
+Change the OSPF network statement on R4 for the 10.46.0.0/30 link to be in area 0 ('network 10.46.0.0/30 area 0') instead of area 1.
+keyboard_arrow_right
+
+Cited Evidence Commands
+
+keyboard_arrow_down
+
+Multi-Agent Coordination Trace (Planner ↔ Investigator ↔ Verifier)
+
+Field Surveyor · 1
+```json
+{
+  "survey_summary": "H1 cannot ping or reach H2 (10.2.2.20). With the backup path R3-R5 under scheduled maintenance, traffic must traverse the primary path via R1, R2, R4, and R6. An inspection of R2's BGP summary and routing table shows that while the eBGP session to R4 is up, no external routes (such as 10.2.2.0/24) are being received or advertised properly, preventing inter-AS connectivity.",
+  "suspects": [
+    {"device": "R2", "layer": "BGP", "why": "BGP session is established to R4 (10.24.0.2), but 0 prefixes are received/active in the routing table for H2's subnet."},
+    {"device": "R4", "layer": "BGP", "why": "Border router advertising Site B subnets fails to send routes across eBGP to R2."}
+  ],
+  "ruled_out": [
+    "Physical link failure on H1-R1",
+    "OSPF routing inside Site A (fully operational)"
+  ],
+  "working_thesis": {
+    "faulty_device": "R2",
+    "fault_category": "BGP_Error",
+    "fault_subcategory": "missing_network_advertisement",
+    "root_cause_explanation": "R2 or R4 lacks the appropriate BGP network advertisement or redistribution configuration to share 10.2.2.0/24 across AS65001 and AS65002.",
+    "evidence_commands": ["show ip bgp summary", "show ip route"],
+    "recommended_fix": "Configure proper BGP network statements or redistribution between OSPF and BGP on R2 and R4.",
+    "evidence_ids": [
+      "E1",
+      "E4",
+      "E5"
+    ]
+  }
+}
+```
+Mechanism Analyst · 2
+{
+  "faulty_device": "R4",
+  "fault_category": "OSPF_Error",
+  "fault_subcategory": "wrong_area",
+  "root_cause_explanation": "R4 has OSPF configured with 'network 10.46.0.0/30 area 1', placing the link to R6 (Site B server edge router) into OSPF Area 1 while the rest of the core network (including R6's other links, R2, R3, R5, etc.) operates in Area 0. Because OSPF requires all non-zero areas to connect directly to Area 0 (transit area), this creates an area mismatch/partition that prevents OSPF routing and subsequent redistribution/reachability to H2's subnet (10.2.2.0/24).",
+  "evidence_commands": [
+    "show ip ospf interface",
+    "show running-config ospf"
+  ],
+  "recommended_fix": "Change the OSPF network statement on R4 for the 10.46.0.0/30 link to be in area 0 ('network 10.46.0.0/30 area 0') instead of area 1.",
+  "evidence_ids": [
+    "E10",
+    "E8",
+    "E5"
+  ]
+}
+Red-Team Reviewer · 3
+```json
+{
+  "decision": "UPHOLD",
+  "reason": "The audit confirms the proposed diagnosis. R4's running OSPF configuration places the link to R6 (10.46.0.0/30) into OSPF Area 1 while the rest of the core routers and networks operate in Area 0. Because OSPF requires all non-zero areas to connect directly to Area 0 (transit area) and Site B's core/edge routers are partitioned by this mismatch, OSPF routing fails to propagate routes correctly across the AS and between R4 and R6. This breaks reachability to H2's subnet (10.2.2.0/24). Evidence E10 explicitly shows 'network 10.46.0.0/30 area 1' on R4.",
+  "challenges": [
+    "Could this be a BGP issue instead since R2 and R4 peer via eBGP? BGP summary shows the eBGP session is established and prefixes are being exchanged (E8), but routes depend on underlying OSPF reachability and correct area transit.",
+    "Could it be a physical link failure? Interface checks and OSPF status confirm the links are up, but the area partitioning prevents topology convergence."
+  ],
+  "final_diagnosis": {
+    "faulty_device": "R4",
+    "fault_category": "OSPF_Error",
+    "fault_subcategory": "wrong_area",
+    "root_cause_explanation": "R4 has OSPF configured with 'network 10.46.0.0/30 area 1', placing the link to R6 (Site B server edge router) into OSPF Area 1 while the rest of the core network operates in Area 0. Because OSPF requires all non-zero areas to connect directly to Area 0, this creates an area mismatch/partition that prevents OSPF routing and subsequent redistribution/reachability to H2's subnet (10.2.2.0/24).",
+    "evidence_commands": [
+      "show ip ospf interface",
+      "show running-config ospf"
+    ],
+    "recommended_fix": "Change the OSPF network statement on R4 for the 10.46.0.0/30 link to be in area 0 ('network 10.46.0.0/30 area 0') instead of area 1.",
+    "evidence_ids": [
+      "E10",
+      "E8",
+      "E5"
+    ]
+  }
+}
+```
+keyboard_arrow_right
+
+Raw Prediction JSON
+
+keyboard_arrow_right
+
+CLI Tool Execution Trace (10 calls)
+
+keyboard_arrow_right
+
+Evidence Ledger — raw, append-only (10 records)
+
+One-Shot Full Dump
+STRICT JOINT: FAIL
+✗ Top-1 Device
+✗ Root Cause
+✗ Strict Joint
+✗ Evidence-Backed
+
+Tokens
+
+26,760
+
+Latency
+
+27.10s
+
+Tools
+
+0/12
+
+Cost
+
+$0.0085
+
+Failure Mode(s): Context_Bloat
+
+PREDICTED DIAGNOSIS
+Device: R5  ·  Category: Physical_Link  ·  Subcategory: link_down
+ROOT CAUSE EXPLANATION
+The primary path (R1-R2-R4-R6) relies on eBGP and OSPF, but traffic towards H2 is blackholed because the backup link R5-R6 (eth3 on R5, state DOWN with NO-CARRIER) is down for scheduled maintenance, and the primary path link between R6 and its primary routers is affected or routing between ASes is failing due to asymmetric path drops. Specifically, R5's interface eth3 is in DOWN state without an admin shutdown, causing physical link failure on the backup path.
+RECOMMENDED FIX
+Bring up interface eth3 on R5 or complete the scheduled maintenance.
+keyboard_arrow_right
+
+Cited Evidence Commands
+
+keyboard_arrow_right
+
+Raw Prediction JSON
+
+keyboard_arrow_right
+
+CLI Tool Execution Trace (0 calls)
+
+Multi-Agent V1 (LangGraph)
+STRICT JOINT: PASS
+✓ Top-1 Device
+✓ Root Cause
+✓ Strict Joint
+✓ Evidence-Backed
+
+Tokens
+
+33,337
+
+Latency
+
+83.55s
+
+Tools
+
+12/12
+
+Cost
+
+$0.0137
+
+PREDICTED DIAGNOSIS
+Device: R4  ·  Category: OSPF_Error  ·  Subcategory: Area_Mismatch
+ROOT CAUSE EXPLANATION
+An OSPF area mismatch exists on the link between R4 and R6. R4 has the link network 10.46.0.0/30 configured in Area 1, while R6 has it configured in Area 0. This prevents OSPF adjacency formation and route exchange between R4 and R6, breaking the active path.
+RECOMMENDED FIX
+Update the OSPF configuration on R4 to place the 10.46.0.0/30 network in Area 0 to match R6.
+keyboard_arrow_right
+
+Cited Evidence Commands
+
+keyboard_arrow_down
+
+Multi-Agent Coordination Trace (Planner ↔ Investigator ↔ Verifier)
+
+PLANNER · Turn 1 · Action: INVESTIGATE
+Investigate the primary active path from H1 through R1, R2, R4, and R6 to H2. Run traceroute/ping from H1, and check interface and routing status on R1, R2, R4, and R6 using tool_run_command.
+INVESTIGATOR · Round 1
+### Investigation Summary
+
+
+
+
+
+
+Traceroute and Ping from H1:
+
+
+
+
+
+traceroute H1 -&gt; 10.2.1.2 shows the first hop is 10.1.1.1 (R1), but subsequent hops time out (*), indicating packets are dropped along the path.
+
+
+
+
+
+
+
+
+
+Interface States:
+
+
+
+
+
+R1: All local interfaces (eth0, eth1, eth2, eth3, lo) are UP / LOWER_UP.
+
+
+R2: All local interfaces (eth0, eth1, eth2, eth3, eth4, lo) are UP / LOWER_UP.
+
+
+R4: All local interfaces (eth0, eth1, eth2, eth3, eth4, lo) are UP / LOWER_UP.
+
+
+R6: Interface eth2 (connecting R6 to R5 / path segment) is in NO-CARRIER / DOWN state (state DOWN).
+
+
+
+
+
+
+
+
+
+Routing Tables:
+
+
+
+
+
+H1: Default gateway points to 10.1.1.1 (eth1).
+
+
+R1: Has valid OSPF routes to 2.2.2.2 via 10.12.0.2 (eth2), etc.
+
+
+R2: Has valid OSPF routes across connected segments.
+PLANNER · Turn 2 · Action: INVESTIGATE
+Investigate R6 interface status and running config. Note: R6 eth2 is down, but the prompt mentions backup link R5-R6 is in maintenance (so R5-R6 eth2 being down is expected/scheduled). We need to check R6 eth1 and R6 eth3 (connecting to R4 and H2) as well as any ACLs or packet loss on R4 and R6 along the active path (H1 -> R1 -> R2 -> R4 -> R6 -> H2). Please run tool_show_interfaces and tool_show_running_config for R6 and R4.
+INVESTIGATOR · Round 2
+**Investigator Findings:**
+
+
+
+
+
+
+R6 Interface Status:
+
+
+
+
+
+eth0: UP (Management 172.20.20.9/24)
+
+
+eth1 (Link to R4 Primary): UP (10.46.0.2/30), active RX/TX traffic, zero errors/drops.
+
+
+eth2 (Link to R5 Backup): DOWN (NO-CARRIER), expected/scheduled maintenance.
+
+
+eth3 (Link to H2): UP (10.2.2.1/24), active traffic.
+
+
+
+
+
+
+
+
+
+R4 Interface Status:
+
+
+
+
+
+eth0: UP (Management 172.20.20.8/24)
+
+
+eth1 (eBGP to R2): UP (10.24.0.2/30)
+
+
+eth2 (Link to R5): UP (10.45.0.1/30)
+
+
+eth3 (Link to R6 Primary): UP (10.46.0.1/30), active RX/TX traffic, zero errors/drops.
+
+
+eth4 (Link to R9): UP (10.128.3.1/30)
+
+
+
+
+
+
+
+
+
+ACLs / Packet Loss:
+
+
+
+
+
+No packet errors or drops observed on R6 or R4 interfaces.
+
+
+iptables INPUT, FORWARD, and OUTPUT chains on both R6 and R4 show default ACCEPT policies with zero blocked rules.
+
+
+
+
+
+
+
+
+
+OSPF Area Mismatch Anomaly Discovered:
+
+
+
+
+
+R4 OSPF Configuration: network 10.46.0.0/30 is placed in Area 1 (network 10.46.0.0/30 area 1).
+
+
+R6 OSPF Configuration: network 10.46.0.0/30 is placed in Area 0 (network 10.46.0.0/30 area 0).
+
+
+This Area ID mismatch between R4 (eth3 → Area 1) and R6 (eth1 → Area 0) prevents OSPF adjacencies and route exchanges over the primary active path (R4-R6).
+PLANNER · Turn 3 · Action: FINALIZE
+{'faulty_device': 'R4', 'fault_category': 'OSPF_Error', 'fault_subcategory': 'Area_Mismatch', 'root_cause_explanation': 'An OSPF area mismatch exists on the link between R4 and R6. R4 has the link network 10.46.0.0/30 configured in Area 1, while R6 has it configured in Area 0. This prevents OSPF adjacency formation and route exchange between R4 and R6, breaking the active path.', 'evidence_commands': ['show running-config ospf', 'show ip ospf interface'], 'recommended_fix': 'Update the OSPF configuration on R4 to place the 10.46.0.0/30 network in Area 0 to match R6.'}
+VERIFIER · Round 1 · Verdict: APPROVED
+The diagnosis correctly identifies an OSPF area mismatch between R4 and R6 on the primary path, properly avoiding the R5-R6 backup link which was explicitly noted as being in scheduled maintenance. The category OSPF_Error is valid.
+keyboard_arrow_right
+
+Raw Prediction JSON
+
+keyboard_arrow_right
+
+CLI Tool Execution Trace (12 calls)
+
+Multi-Agent V2 (Evidence-Grounded)
+STRICT JOINT: PASS
+✓ Top-1 Device
+✓ Root Cause
+✓ Strict Joint
+✓ Evidence-Backed
+
+Tokens
+
+54,016
+
+Latency
+
+70.21s
+
+Tools (D+V)
+
+12/12
+
+Cost
+
+$0.0192
+
+🔎 multi_agent_v2 · Trạng thái: APPROVED · Kết thúc: approved · Bằng chứng gốc: 12
+
+PREDICTED DIAGNOSIS
+Device: R4  ·  Category: OSPF_Error  ·  Subcategory: area_mismatch
+ROOT CAUSE EXPLANATION
+R4 has configured network 10.46.0.0/30 in area 1, whereas R6 has the connecting interface in area 0, causing an OSPF area mismatch on the primary path link between R4 and R6 and preventing OSPF adjacencies from forming.
+RECOMMENDED FIX
+Configure network 10.46.0.0/30 under router ospf on R4 to be in area 0 instead of area 1.
+keyboard_arrow_right
+
+Cited Evidence Commands
+
+keyboard_arrow_down
+
+Multi-Agent Coordination Trace (Planner ↔ Investigator ↔ Verifier)
+
+PLANNER · Turn 1 · Action: INVESTIGATE
+Run traceroute from H1 to H2 and check OSPF/BGP/interfaces across active path R1, R2, R4, R6.
+INVESTIGATOR · Round 1
+### Technical Summary & Key Findings
+
+
+
+
+
+
+Connectivity & Traceroute:
+
+
+
+
+
+Traceroute from H1 (10.1.1.10) to H2 (10.2.2.20) fails completely after the first hop (default gateway 10.1.1.1 on R1) [E1].
+
+
+H1's routing table correctly points the default gateway to 10.1.1.1 via eth1 [E2].
+
+
+
+
+
+
+
+
+
+Interface Status & Link States:
+
+
+
+
+
+R1 interface status shows all required active links (eth1, eth2, eth3) are UP [E3].
+
+
+R6 interface status shows eth2 (the backup link R5-R6) is in DOWN state (NO-CARRIER), confirming scheduled maintenance [E10]. However, R6's primary path interface (eth1 / 10.46.0.2) is UP [E10].
+
+
+
+
+
+
+
+
+
+OSPF Neighbor Adjacencies:
+
+
+
+
+
+R1 has established Full OSPF adjacencies with neighbors 2.2.2.2 (R2) and 3.3.3.3 (R3) [E4].
+
+
+R2 has established Full OSPF adjacencies with R1, R3, and R7 [E5].
+
+
+R4 has established Full OSPF adjacencies with R5 and R9 [E6].
+
+
+R6 has no active OSPF neighbors (show ip ospf neighbor output is completely empty) [E7], despite having OSPF configured for its interfaces and loopback [E9]. This prevents R6 from learning routes to/from the rest of the OSPF area 0 topology, explaining the routing black hole to H2 (10.2.2.20).
+PLANNER · Turn 1 · Action: FORCED_CANDIDATE
+{'faulty_device': 'R6', 'fault_category': 'OSPF_Error', 'fault_subcategory': 'neighbor_down', 'root_cause_explanation': 'R6 has no active OSPF neighbors due to a configuration or adjacency issue on its active interface eth1 (connected to R4), leaving it isolated from the OSPF area 0 topology while the backup link R5-R6 (eth2) is down for maintenance.', 'evidence_commands': ['show ip ospf neighbor'], 'recommended_fix': 'Verify OSPF interface configuration, network types, and physical/layer-2 connectivity between R6 eth1 and R4 eth3, and ensure OSPF hellos are successfully exchanged.', 'evidence_ids': ['E7', 'E10']}
+VERIFIER · Round 1 · Verdict: REJECTED
+Invalid verdict JSON (expected APPROVED or REJECTED).
+PLANNER · Turn 1 · Action: FORCED_CANDIDATE
+{'faulty_device': 'R4', 'fault_category': 'OSPF_Error', 'fault_subcategory': 'area_mismatch', 'root_cause_explanation': 'R4 has configured network 10.46.0.0/30 in area 1, whereas R6 has the connecting interface in area 0, causing an OSPF area mismatch on the primary path link between R4 and R6 and preventing OSPF adjacencies from forming.', 'evidence_commands': ['show ip ospf neighbor', 'show running-config ospf'], 'recommended_fix': 'Configure network 10.46.0.0/30 under router ospf on R4 to be in area 0 instead of area 1.', 'evidence_ids': ['E7', 'E12']}
+VERIFIER · Round 2 · Verdict: APPROVED
+The raw evidence conclusively proves that R4 has network 10.46.0.0/30 configured in area 1 (E12), whereas R6 has the connecting network configured in area 0 (E9). This OSPF area mismatch prevents R4 and R6 from forming an OSPF adjacency over the primary path link (E7 shows no OSPF neighbors on R6), breaking end-to-end connectivity between H1 and H2.
+keyboard_arrow_right
+
+Raw Prediction JSON
+
+keyboard_arrow_right
+
+CLI Tool Execution Trace (12 calls)
+
+keyboard_arrow_right
+
+Evidence Ledger — raw, append-only (12 records)
+
+Multi-Agent V3 (Parallel Panel)
+STRICT JOINT: FAIL
+✗ Top-1 Device
+✓ Root Cause
+✗ Strict Joint
+✗ Evidence-Backed
+
+Tokens
+
+57,755
+
+Latency
+
+45.88s
+
+Tools
+
+12/12
+
+Cost
+
+$0.0213
+
+🔎 multi_agent_v3_panel · Trạng thái: PANEL_ARBITRATED · Kết thúc: judge_selected · Bằng chứng gốc: 12
+
+Failure Mode(s): Infinite_Loop
+
+PREDICTED DIAGNOSIS
+Device: R2  ·  Category: OSPF_Error  ·  Subcategory: missing_redistribution
+ROOT CAUSE EXPLANATION
+H1 cannot reach H2 because R1 lacks routes to the H2 subnet (10.2.2.0/24) and Site B prefixes [E6]. Although the BGP session between R2 and R4 is established, BGP routes from AS65002 are not being redistributed into OSPF area 0 on the ASBR R2 (AS65001), preventing Site A routers from learning remote destinations [E6, E7, E8].
+RECOMMENDED FIX
+Configure 'redistribute bgp' under 'router ospf' on R2 and R3.
+keyboard_arrow_right
+
+Cited Evidence Commands
+
+keyboard_arrow_down
+
+Multi-Agent Coordination Trace (Planner ↔ Investigator ↔ Verifier)
+
+Data-plane & Interface Specialist
+{
+  "role_findings": "Inspected forwarding reachability and link/interface health across the primary path. Ping from H1 to H2 (10.2.2.20) fails completely with 100% packet loss [E1]. Traceroute from H1 successfully reaches its gateway R1 (10.1.1.1) but fails beyond the first hop [E2]. Interface inspection on R1 shows all local interfaces (eth1, eth2, eth3) are operationally UP, possess correct IP addressing matching the topology metadata, and show zero tc netem shaping or queue anomalies [E3]. Physical links and interface states on R1 are healthy, ruling out direct link-layer failures on R1.",
+  "provisional_diagnosis": {
+    "faulty_device": "R2",
+    "fault_category": "OSPF_Error",
+    "fault_subcategory": "missing_advertisement_or_redistribution",
+    "root_cause_explanation": "Since R1 interface status is completely healthy [E3] and traffic reaches R1 but fails to forward further [E2], the forwarding breakdown is likely located further along the primary path where OSPF/BGP routing state or redistribution fails to propagate reachability to H2.",
+    "evidence_commands": [
+      "ping 10.2.2.20",
+      "traceroute 10.2.2.20",
+      "ip -o addr"
+    ],
+    "recommended_fix": "Verify OSPF and BGP redistribution configuration on R2/R4 core/border routers.",
+    "evidence_ids": [
+      "E1",
+      "E2",
+      "E3"
+    ],
+    "confidence": "medium"
+  }
+}
+Routing Control-Plane Specialist
+{
+  "role_findings": "The data-plane and control-plane inspections confirm that traffic from H1 (10.1.1.10) to H2 (10.2.2.20) is dropped after reaching R1 [E1, E2]. R1 has valid OSPF routes across Site A, but lacks any route for the H2 subnet (10.2.2.0/24) or 4.4.4.4/32 because BGP routes are not being properly redistributed or advertised into OSPF. Checking BGP summaries on R2 and R4 shows established sessions, but OSPF is missing external prefixes from AS65002 [E3, E4, E5].",
+  "provisional_diagnosis": {
+    "faulty_device": "R2",
+    "fault_category": "OSPF_Error",
+    "fault_subcategory": "missing_redistribution",
+    "root_cause_explanation": "R2 (ASBR) fails to redistribute BGP routes into OSPF area 0, preventing routers in AS65001 (such as R1) from learning destination networks in AS65002 like H2's subnet.",
+    "evidence_commands": [
+      "show ip route on R1",
+      "show ip bgp summary on R2"
+    ],
+    "recommended_fix": "Configure 'router ospf' -> 'redistribute bgp' on R2 and R3.",
+    "evidence_ids": [
+      "E3",
+      "E4"
+    ],
+    "confidence": "high"
+  }
+}
+Policy, ACL & Edge Semantics Specialist
+{
+  "role_findings": "Investigated end-to-end reachability from H1 to H2. Pings fail with 100% packet loss ([E1]), and traceroute shows traffic failing to traverse beyond the first hop gateway R1 ([E2]). Inspected iptables filter configurations on border/server edge routers R1 and R6; both routers show default ACCEPT FORWARD policies with no active packet drops blocking transit traffic ([E3], [E4]). Since no ACL or policy filtering was found to be the root cause of the packet drops, the packet forwarding/routing failure lies outside an ACL issue.",
+  "provisional_diagnosis": {
+    "faulty_device": "R1",
+    "fault_category": "OSPF_Error",
+    "fault_subcategory": "missing_route",
+    "root_cause_explanation": "Traceroute from H1 stalls immediately after R1 (10.1.1.1), and end-to-end ping to H2 (10.2.2.20) fails completely, while local firewall chains on R1 and R6 show no blocking ACL rules. This points toward an underlying routing or control-plane propagation breakdown rather than an ACL/policy drop.",
+    "evidence_commands": [
+      "ping 10.2.2.20",
+      "traceroute 10.2.2.20",
+      "iptables -v -n -L FORWARD"
+    ],
+    "recommended_fix": "Verify OSPF adjacencies and route advertisements across the primary path (R1 -> R2 -> R4 -> R6) and BGP redistribution into OSPF.",
+    "evidence_ids": [
+      "E1",
+      "E2",
+      "E3",
+      "E4"
+    ],
+    "confidence": "medium"
+  }
+}
+Chief Adjudicator
+```json
+{
+  "faulty_device": "R2",
+  "fault_category": "OSPF_Error",
+  "fault_subcategory": "missing_redistribution",
+  "root_cause_explanation": "H1 cannot reach H2 because R1 lacks routes to the H2 subnet (10.2.2.0/24) and Site B prefixes [E6]. Although the BGP session between R2 and R4 is established, BGP routes from AS65002 are not being redistributed into OSPF area 0 on the ASBR R2 (AS65001), preventing Site A routers from learning remote destinations [E6, E7, E8].",
+  "evidence_commands": [
+    "show ip route",
+    "show ip bgp summary"
+  ],
+  "recommended_fix": "Configure 'redistribute bgp' under 'router ospf' on R2 and R3.",
+  "evidence_ids": [
+    "E6",
+    "E7",
+    "E8"
+  ]
+}
+```
+keyboard_arrow_right
+
+Raw Prediction JSON
+
+keyboard_arrow_right
+
+CLI Tool Execution Trace (12 calls)
+
+keyboard_arrow_right
+
+Evidence Ledger — raw, append-only (12 records)

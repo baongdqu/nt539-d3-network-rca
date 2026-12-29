@@ -1,0 +1,143 @@
+{
+  "case_id": "OSPF-06",
+  "category": "OSPF_Error",
+  "subcategory": "Wrong_Area",
+  "gt_device": "R4",
+  "system": "single_agent",
+  "model": "google/gemini-3.5-flash-lite",
+  "prediction": {
+    "faulty_device": "R3",
+    "fault_category": "BGP_Error",
+    "fault_subcategory": "neighbor_down",
+    "root_cause_explanation": "BGP peering is down on R3, preventing routes from propagating between ASes while the backup link R5-R6 is also down.",
+    "evidence_commands": [
+      "show ip bgp summary"
+    ],
+    "recommended_fix": "Check BGP configuration and peer status on R3 and its neighbor."
+  },
+  "raw_output": "{\n  \"faulty_device\": \"R3\",\n  \"fault_category\": \"BGP_Error\",\n  \"fault_subcategory\": \"neighbor_down\",\n  \"root_cause_explanation\": \"BGP peering is down on R3, preventing routes from propagating between ASes while the backup link R5-R6 is also down.\",\n  \"evidence_commands\": [\"show ip bgp summary\"],\n  \"recommended_fix\": \"Check BGP configuration and peer status on R3 and its neighbor.\"\n}",
+  "prompt_tokens": 74609,
+  "completion_tokens": 455,
+  "total_tokens": 75064,
+  "cost_usd": 0.02352,
+  "latency_s": 41.626,
+  "tool_calls_count": 11,
+  "tool_trace": [
+    {
+      "step": 1,
+      "tool": "tool_ping",
+      "args": {
+        "dst": "10.2.2.20",
+        "src": "H1"
+      },
+      "output_preview": "[ping H1 -> 10.2.2.20 | rc=1]\nPING 10.2.2.20 (10.2.2.20): 56 data bytes\n\n--- 10.2.2.20 ping statistics ---\n3 packets transmitted, 0 packets received, 100% packet loss"
+    },
+    {
+      "step": 2,
+      "tool": "tool_traceroute",
+      "args": {
+        "dst": "10.2.2.20",
+        "src": "H1"
+      },
+      "output_preview": "[traceroute H1 -> 10.2.2.20 | rc=0]\ntraceroute to 10.2.2.20 (10.2.2.20), 10 hops max, 46 byte packets\n 1  10.1.1.1  0.010 ms\n 2  10.12.0.2  0.003 ms\n 3  10.23.0.2  0.003 ms\n 4  10.35.0.2  0.003 ms\n 5  *\n 6  *\n 7  *\n 8  *\n 9  *\n10  *"
+    },
+    {
+      "step": 3,
+      "tool": "tool_show_ip_route",
+      "args": {
+        "node": "R1"
+      },
+      "output_preview": "[show ip route on R1 | rc=0]\nCodes: K - kernel route, C - connected, L - local, S - static,\n       R - RIP, O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP,\n       T - Table, v - VNC, V - VNC-Direct, A - Babel, F - PBR,\n       f - OpenFabric, t - Table-Direct,\n       > - selected route, * - FIB ro"
+    },
+    {
+      "step": 4,
+      "tool": "tool_show_ip_route",
+      "args": {
+        "node": "R2"
+      },
+      "output_preview": "[show ip route on R2 | rc=0]\nCodes: K - kernel route, C - connected, L - local, S - static,\n       R - RIP, O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP,\n       T - Table, v - VNC, V - VNC-Direct, A - Babel, F - PBR,\n       f - OpenFabric, t - Table-Direct,\n       > - selected route, * - FIB ro"
+    },
+    {
+      "step": 5,
+      "tool": "tool_show_ip_bgp_summary",
+      "args": {
+        "node": "R2"
+      },
+      "output_preview": "[show ip bgp summary on R2 | rc=0]\nIPv4 Unicast Summary:\nBGP router identifier 2.2.2.2, local AS number 65001 VRF default vrf-id 0\nBGP table version 3\nRIB entries 1, using 128 bytes of memory\nPeers 1, using 16 KiB of memory\n\nNeighbor        V         AS   MsgRcvd   MsgSent   TblVer  InQ OutQ  Up/Dow"
+    },
+    {
+      "step": 6,
+      "tool": "tool_show_ip_bgp_summary",
+      "args": {
+        "node": "R4"
+      },
+      "output_preview": "[show ip bgp summary on R4 | rc=0]\nIPv4 Unicast Summary:\nBGP router identifier 4.4.4.4, local AS number 65002 VRF default vrf-id 0\nBGP table version 3\nRIB entries 3, using 384 bytes of memory\nPeers 1, using 16 KiB of memory\n\nNeighbor        V         AS   MsgRcvd   MsgSent   TblVer  InQ OutQ  Up/Dow"
+    },
+    {
+      "step": 7,
+      "tool": "tool_show_ip_route",
+      "args": {
+        "node": "R4"
+      },
+      "output_preview": "[show ip route on R4 | rc=0]\nCodes: K - kernel route, C - connected, L - local, S - static,\n       R - RIP, O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP,\n       T - Table, v - VNC, V - VNC-Direct, A - Babel, F - PBR,\n       f - OpenFabric, t - Table-Direct,\n       > - selected route, * - FIB ro"
+    },
+    {
+      "step": 8,
+      "tool": "tool_show_ip_route",
+      "args": {
+        "node": "R6"
+      },
+      "output_preview": "[show ip route on R6 | rc=0]\nCodes: K - kernel route, C - connected, L - local, S - static,\n       R - RIP, O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP,\n       T - Table, v - VNC, V - VNC-Direct, A - Babel, F - PBR,\n       f - OpenFabric, t - Table-Direct,\n       > - selected route, * - FIB ro"
+    },
+    {
+      "step": 9,
+      "tool": "tool_traceroute",
+      "args": {
+        "dst": "10.2.2.20",
+        "src": "R1"
+      },
+      "output_preview": "[traceroute R1 -> 10.2.2.20 | rc=0]\ntraceroute to 10.2.2.20 (10.2.2.20), 10 hops max, 46 byte packets\n 1  10.12.0.2  0.013 ms\n 2  10.23.0.2  0.004 ms\n 3  *\n 4  *\n 5  *\n 6  *\n 7  *\n 8  *\n 9  *\n10  *"
+    },
+    {
+      "step": 10,
+      "tool": "tool_show_ip_route",
+      "args": {
+        "node": "R3"
+      },
+      "output_preview": "[show ip route on R3 | rc=0]\nCodes: K - kernel route, C - connected, L - local, S - static,\n       R - RIP, O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP,\n       T - Table, v - VNC, V - VNC-Direct, A - Babel, F - PBR,\n       f - OpenFabric, t - Table-Direct,\n       > - selected route, * - FIB ro"
+    },
+    {
+      "step": 11,
+      "tool": "tool_show_ip_bgp_summary",
+      "args": {
+        "node": "R3"
+      },
+      "output_preview": "[show ip bgp summary on R3 | rc=0]\nIPv4 Unicast Summary:\nBGP router identifier 3.3.3.3, local AS number 65001 VRF default vrf-id 0\nBGP table version 2\nRIB entries 3, using 384 bytes of memory\nPeers 1, using 16 KiB of memory\n\nNeighbor        V         AS   MsgRcvd   MsgSent   TblVer  InQ OutQ  Up/Dow"
+    }
+  ],
+  "dialogue_log": [],
+  "verifier_rounds": 0,
+  "hit_cutoff": false,
+  "failure_modes": [
+    "Context_Bloat"
+  ],
+  "error": null,
+  "top1_device_correct": false,
+  "root_cause_correct": false,
+  "strict_joint_correct": false,
+  "evidence_backed_correct": false,
+  "architecture_version": "",
+  "verification_status": "",
+  "terminal_reason": "",
+  "discovery_tool_calls": 0,
+  "verifier_tool_calls": 0,
+  "verifier_local_reads": 0,
+  "evidence_count": 0,
+  "evidence_ledger": [],
+  "prediction_contract_valid": true,
+  "prediction_contract_issues": [],
+  "subcategory_exact_correct": false,
+  "failure_signals": [
+    "EARLY_STOP_MISDIAGNOSIS"
+  ]
+}

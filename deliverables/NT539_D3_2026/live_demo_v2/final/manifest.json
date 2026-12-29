@@ -1,0 +1,341 @@
+{
+  "generated_at": "2026-12-29 08:21:44",
+  "final_video": "deliverables/NT539_D3_2026/live_demo_v2/final/NT539_D3_live_demo_6arch_app_1080p.mp4",
+  "duration_s": 298.78,
+  "specs": {
+    "filename": "C:\\Users\\s3cr3t\\baongdqu@gmail.com\\( artificialintellience )\\& & & project _ uit ai ứng dụng - đồ án cuối kỳ\\deliverables\\NT539_D3_2026\\live_demo_v2\\final\\NT539_D3_live_demo_6arch_app_1080p.mp4",
+    "nb_streams": 1,
+    "nb_programs": 0,
+    "nb_stream_groups": 0,
+    "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+    "format_long_name": "QuickTime / MOV",
+    "start_time": "0.000000",
+    "duration": "298.800000",
+    "size": "11599077",
+    "bit_rate": "310550",
+    "probe_score": 100,
+    "tags": {
+      "major_brand": "isom",
+      "minor_version": "512",
+      "compatible_brands": "isomiso2avc1mp41",
+      "encoder": "Lavf62.3.100"
+    }
+  },
+  "video_stream": {
+    "codec_name": "h264",
+    "profile": "High",
+    "width": 1920,
+    "height": 1080,
+    "pix_fmt": "yuv420p",
+    "r_frame_rate": "30/1",
+    "avg_frame_rate": "30/1",
+    "duration": "298.800000",
+    "nb_frames": "8964"
+  },
+  "audio_streams": 0,
+  "timeline": [
+    {
+      "start": 0.0,
+      "end": 8.0,
+      "duration_s": 8.0,
+      "note": "slide S0",
+      "desc": "Slide 00 · Tiêu đề: 6 kiến trúc AI Agent chẩn đoán gốc lỗi mạng thật"
+    },
+    {
+      "start": 8.0,
+      "end": 30.0,
+      "duration_s": 22.0,
+      "note": "slide S1",
+      "desc": "Slide 01 · Kịch bản & lỗi thật OSPF-06 (R4 cấu hình sai OSPF area)"
+    },
+    {
+      "start": 30.0,
+      "end": 50.0,
+      "duration_s": 20.0,
+      "note": "slide S2",
+      "desc": "Slide 02 · Input cho AI: alert, 7 read-only tool, contract 6 trường"
+    },
+    {
+      "start": 50.0,
+      "end": 70.0,
+      "duration_s": 20.0,
+      "note": "slide S3",
+      "desc": "Slide 03 · Sáu kiến trúc & luồng chạy (One-Shot → V4 Relay)"
+    },
+    {
+      "start": 70.0,
+      "end": 92.0,
+      "duration_s": 22.0,
+      "note": "slide S4",
+      "desc": "Slide 04 · Luồng chạy thực tế — tool trace thật từ live_6arch_results.json"
+    },
+    {
+      "start": 92.0,
+      "end": 104.0,
+      "duration_s": 12.0,
+      "note": "slide S5",
+      "desc": "Slide 05 · Giới thiệu đoạn demo giao diện app.py chạy live"
+    },
+    {
+      "start": 104.0,
+      "end": 110.0,
+      "duration_s": 6.0,
+      "note": "live: title card",
+      "desc": "LIVE · Thẻ tiêu đề đoạn demo app.py trên web"
+    },
+    {
+      "start": 110.0,
+      "end": 115.0,
+      "duration_s": 5.0,
+      "note": "live: Full40 top",
+      "desc": "LIVE · Ảnh chụp tab Full40 (480 ô đã khóa)"
+    },
+    {
+      "start": 115.0,
+      "end": 120.0,
+      "duration_s": 5.0,
+      "note": "live: Full40 benchmark",
+      "desc": "LIVE · Ảnh chụp phần benchmark & tài nguyên tab Full40"
+    },
+    {
+      "start": 120.0,
+      "end": 124.0,
+      "duration_s": 4.0,
+      "note": "live: Live tab",
+      "desc": "LIVE · Ảnh chụp tab Live Lab Experiment"
+    },
+    {
+      "start": 124.0,
+      "end": 126.8,
+      "duration_s": 2.8,
+      "note": "live: select open",
+      "desc": "LIVE · Mở danh sách kịch bản, chọn OSPF-06"
+    },
+    {
+      "start": 126.8,
+      "end": 131.3,
+      "duration_s": 4.5,
+      "note": "live: selected",
+      "desc": "LIVE · Đã chọn OSPF-06 + google/gemini-3.5-flash-lite + đủ 6 kiến trúc (One-Shot → V4 Relay)"
+    },
+    {
+      "start": 131.3,
+      "end": 134.5,
+      "duration_s": 3.2,
+      "note": "live: before click",
+      "desc": "LIVE · Alert ca OSPF-06, sẵn sàng bấm chạy"
+    },
+    {
+      "start": 134.5,
+      "end": 139.3,
+      "duration_s": 4.8,
+      "note": "live: running",
+      "desc": "LIVE · Vừa bấm Inject Fault & Run Live Diagnosis"
+    },
+    {
+      "start": 139.3,
+      "end": 155.28,
+      "duration_s": 15.98,
+      "note": "live: timelapse",
+      "desc": "LIVE · Timelapse 235 ảnh JPEG thật của phần chờ ~443 giây (tua ~28×)"
+    },
+    {
+      "start": 155.28,
+      "end": 162.28,
+      "duration_s": 7.0,
+      "note": "live: results top",
+      "desc": "LIVE · Kết quả thật lượt này: Ground Truth + cặp đầu tiên (Single-Agent vs V4 Relay)"
+    },
+    {
+      "start": 162.28,
+      "end": 170.78,
+      "duration_s": 8.5,
+      "note": "live: results pair1",
+      "desc": "LIVE · Cặp 1/3: Single-Agent ReAct (FAIL) vs Multi-Agent V4 Relay (PASS)"
+    },
+    {
+      "start": 170.78,
+      "end": 179.28,
+      "duration_s": 8.5,
+      "note": "live: results pair2",
+      "desc": "LIVE · Cặp 2/3: One-Shot Full Dump (FAIL) vs Multi-Agent V1 LangGraph (PASS)"
+    },
+    {
+      "start": 179.28,
+      "end": 187.78,
+      "duration_s": 8.5,
+      "note": "live: results pair3",
+      "desc": "LIVE · Cặp 3/3: Multi-Agent V2 (PASS) vs Multi-Agent V3 Parallel Panel (FAIL)"
+    },
+    {
+      "start": 187.78,
+      "end": 194.28,
+      "duration_s": 6.5,
+      "note": "live: trace",
+      "desc": "LIVE · Multi-Agent Coordination Trace (V4 Relay: Surveyor → Analyst → Red-Team)"
+    },
+    {
+      "start": 194.28,
+      "end": 202.78,
+      "duration_s": 8.5,
+      "note": "live: honest note",
+      "desc": "GHI CHÚ · Hai lượt gọi độc lập: kết quả web (3/6 PASS) vs CLI (4/6 PASS), báo cáo trung thực"
+    },
+    {
+      "start": 202.78,
+      "end": 220.78,
+      "duration_s": 18.0,
+      "note": "slide S6",
+      "desc": "Slide 06 · Output AI trả về trên lượt live CLI (JSON V4 Relay đúng strict)"
+    },
+    {
+      "start": 220.78,
+      "end": 240.78,
+      "duration_s": 20.0,
+      "note": "slide S7",
+      "desc": "Slide 07 · Tổng hợp chạy live 6 kiến trúc (bảng thật, 4/6 strict PASS)"
+    },
+    {
+      "start": 240.78,
+      "end": 262.78,
+      "duration_s": 22.0,
+      "note": "slide S8",
+      "desc": "Slide 08 · Benchmark full40: 6 × 40 × 2 model = 480 ô đã khóa"
+    },
+    {
+      "start": 262.78,
+      "end": 284.78,
+      "duration_s": 22.0,
+      "note": "slide S9",
+      "desc": "Slide 09 · Tài nguyên & kiểm toán đầu ra"
+    },
+    {
+      "start": 284.78,
+      "end": 298.78,
+      "duration_s": 14.0,
+      "note": "slide S10",
+      "desc": "Slide 10 · Kết luận & phạm vi (0/10 so sánh sống sót hiệu chỉnh Holm/Bonferroni)"
+    }
+  ],
+  "files": [
+    {
+      "path": "deliverables/NT539_D3_2026/live_demo_v2/final/NT539_D3_live_demo_6arch_app_1080p.mp4",
+      "size_bytes": 11599077,
+      "sha256": "f38426509c0eb757d03ade5a953b18587d13e6e660f6d4f048dcec9ed4382e66"
+    },
+    {
+      "path": "deliverables/NT539_D3_2026/live_demo_v2/final/NT539_D3_live_demo_6arch_app_1080p_voice.mp4",
+      "missing": true
+    },
+    {
+      "path": "deliverables/NT539_D3_2026/live_demo_v2/final/VOICEOVER_PLAN.md",
+      "size_bytes": 12199,
+      "sha256": "4798b51c3868ac2049bbc2a57bd83c64f1602cdb138600a7110747144f250560"
+    },
+    {
+      "path": "deliverables/NT539_D3_2026/live_demo_v2/work/voiceover/narration_script.json",
+      "size_bytes": 13638,
+      "sha256": "a4079f42c55dfd99d365de58dc104f93397e23f333e6944bc7e5cec6bf260fa1"
+    },
+    {
+      "path": "deliverables/NT539_D3_2026/live_demo_v2/work/voiceover/voiceover_mix.wav",
+      "size_bytes": 27628844,
+      "sha256": "07a534326bba94cf80aa784ed54bc217fe4abc9ef61c6271800e68b2a8575f0c"
+    },
+    {
+      "path": "deliverables/NT539_D3_2026/live_demo_v2/work/voiceover/qa_voice_report.json",
+      "size_bytes": 13637,
+      "sha256": "bb53abdce768bbe3a1d8f0c97b8ec85ea424182412ef6f832f1b5a04975dc62f"
+    },
+    {
+      "path": "deliverables/NT539_D3_2026/live_demo_v2/work/build_voiceover.py",
+      "size_bytes": 16382,
+      "sha256": "bc0ea1f063cf43ba8e541a8e445eefe1c53787497fc43297b2cf47b2dd14ff37"
+    },
+    {
+      "path": "deliverables/NT539_D3_2026/live_demo_v2/work/qa_voiceover.py",
+      "size_bytes": 7574,
+      "sha256": "56ca8abb4feaf07452ebf3ce69d8c4bef1f7a963baaa11919a86085ebe15ca3e"
+    },
+    {
+      "path": "deliverables/NT539_D3_2026/live_demo_v2/work/tts_voice_samples.py",
+      "size_bytes": 6697,
+      "sha256": "544b14cac45e0d27c4ab5b8a383069ecc8ca4940bb48d56188a9ed8c55d5f5db"
+    },
+    {
+      "path": "deliverables/NT539_D3_2026/live_demo_v2/work/voiceover_plan.py",
+      "size_bytes": 14579,
+      "sha256": "8b7a5f7cee079a0fa43e4acc04496eaa244a63ad7d661d1e6fa8202815ff1c82"
+    },
+    {
+      "path": "deliverables/NT539_D3_2026/live_demo_v2/work/voice_samples/00_nghe_thu_tat_ca_giong.mp3",
+      "size_bytes": 2159084,
+      "sha256": "7b98e2b1fed7302c2b1fcf60e867383db9ec45274cd29209e8c7a2f55fbf4aa5"
+    },
+    {
+      "path": "deliverables/NT539_D3_2026/live_demo_v2/work/live_6arch_results.json",
+      "size_bytes": 106202,
+      "sha256": "3ad303dfb55bc8bec503714dd2bb9caf4d65734fd91a30731f71f452c45f174b"
+    },
+    {
+      "path": "deliverables/NT539_D3_2026/live_demo_v2/work/live_6arch_terminal.log",
+      "size_bytes": 2852,
+      "sha256": "5aec26af7041e434a2e2bdae2dc9207fedd74091ca675b54d4bf4fdc0038dc8a"
+    },
+    {
+      "path": "results/arch_compare/full40_six_systems_v1.jsonl",
+      "size_bytes": 10033498,
+      "sha256": "88a978b7ce536d188a080f2d2992c5c6f57ec6452a678d14f5eeadbbfa0811f8"
+    },
+    {
+      "path": "deliverables/NT539_D3_2026/live_demo_v2/work/shots/app_run_text.txt",
+      "size_bytes": 24924,
+      "sha256": "81a955c5284f3bd82b8b9beb071c9b64fbc627a3bd647152f565733f673601db"
+    },
+    {
+      "path": "deliverables/NT539_D3_2026/live_demo_v2/work/shots/app_run_page.html",
+      "size_bytes": 287900,
+      "sha256": "ccb3067fbb9babec9b23d712dc25ebcd55ce2d39e6ffdc4ce5ba80315db66ceb"
+    },
+    {
+      "path": "deliverables/NT539_D3_2026/live_demo_v2/work/shots/timeline.json",
+      "size_bytes": 614,
+      "sha256": "b8466bfee447a724eb5f45b6a9e955d9aea4bbb079002fec0e32d56f155ea296"
+    },
+    {
+      "path": "deliverables/NT539_D3_2026/live_demo_v2/work/run1_ok/shots/app_run_text.txt",
+      "size_bytes": 6355,
+      "sha256": "a973440ca801f2194bc47e1f962043dc3cad62756e0feaa6689890fcc89a9ce4"
+    },
+    {
+      "path": "deliverables/NT539_D3_2026/live_demo_v2/work/slides/slides_meta.json",
+      "size_bytes": 2853,
+      "sha256": "b183bf5f34ecabb1fd47609a433e1a8c7b6d3afebdff61d07180e3fecd103dbd"
+    },
+    {
+      "path": "deliverables/NT539_D3_2026/live_demo_v2/work/build_slides.py",
+      "size_bytes": 38644,
+      "sha256": "914b94f266efd11f26ea528f78434e80cc690c6abe931c691fe4332769b27154"
+    },
+    {
+      "path": "deliverables/NT539_D3_2026/live_demo_v2/work/record_app_live.py",
+      "size_bytes": 11109,
+      "sha256": "a4fb5cd0f1c78af33ca0909557b313c6d012545d714acb0201caecf2f044cdd1"
+    },
+    {
+      "path": "deliverables/NT539_D3_2026/live_demo_v2/work/build_video.py",
+      "size_bytes": 18342,
+      "sha256": "462a52133f44772475eb0e68b18d615eb7f74edee03aae36879bd1d81f8bc3e0"
+    },
+    {
+      "path": "deliverables/NT539_D3_2026/live_demo_v2/work/qa_video.py",
+      "size_bytes": 3409,
+      "sha256": "14fb147afbe9b454b6b77930480641a1d7310949e9c9be19c1cb9c1e327762eb"
+    },
+    {
+      "path": "deliverables/NT539_D3_2026/live_demo_v2/work/qa/qa_report.json",
+      "size_bytes": 7864,
+      "sha256": "15fd9fac2744b2d6ec7c4e4489e1e608971ad6c49b3944f79e8c104485ea745f"
+    }
+  ]
+}

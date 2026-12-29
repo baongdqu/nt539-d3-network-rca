@@ -153,23 +153,45 @@ def vtysh_exec(node: str, vtysh_cmd: str, timeout: int = DEFAULT_TIMEOUT_SEC) ->
     return docker_exec(node, ["vtysh", "-c", vtysh_cmd], timeout=timeout)
 
 
+def _health_dbg(wait_sec: int, msg: str) -> None:
+    path = os.getenv("NT539_HEALTH_DEBUG_LOG")
+    if not path:
+        return
+    try:
+        with open(path, "a", encoding="utf-8") as f:
+            f.write(f"{time.strftime('%H:%M:%S')} wait={wait_sec} {msg}\n")
+    except Exception:
+        pass
+
+
 def lab_health_check(wait_sec: int = 25, check_primary_path: bool = True) -> bool:
     """Verify H1 can ping H2, reach HTTP port 80 on H2, and follow the 5-hop primary path."""
     deadline = time.time() + wait_sec
+    t_start = time.time()
     while time.time() < deadline:
         try:
-            rc1, _ = _docker_exec_once("H1", ["ping", "-c", "1", "-W", "2", "10.2.2.20"], 6)
+            t0 = time.time()
+            rc1, out1 = _docker_exec_once("H1", ["ping", "-c", "1", "-W", "2", "10.2.2.20"], 30)
+            _health_dbg(wait_sec, f"ping rc={rc1} t={time.time()-t0:.1f} out={out1[:100]!r}")
             if rc1 == 0:
-                rc2, _ = _docker_exec_once("H1", ["wget", "-qO-", "-T", "2", "http://10.2.2.20:80"], 6)
+                t0 = time.time()
+                rc2, out2 = _docker_exec_once("H1", ["wget", "-qO-", "-T", "2", "http://10.2.2.20:80"], 30)
+                _health_dbg(wait_sec, f"wget rc={rc2} t={time.time()-t0:.1f}")
                 if rc2 == 0:
                     if not check_primary_path:
+                        _health_dbg(wait_sec, "return True (no path check)")
                         return True
-                    rc3, tr = _docker_exec_once("H1", ["traceroute", "-n", "-m", "8", "-w", "1", "-q", "1", "10.2.2.20"], 8)
+                    t0 = time.time()
+                    rc3, tr = _docker_exec_once("H1", ["traceroute", "-n", "-m", "8", "-w", "1", "-q", "1", "10.2.2.20"], 30)
+                    _health_dbg(wait_sec, f"traceroute rc={rc3} t={time.time()-t0:.1f}")
                     if rc3 == 0 and "10.12.0.2" in tr and "10.24.0.2" in tr and "10.46.0.2" in tr:
+                        _health_dbg(wait_sec, f"return True elapsed={time.time()-t_start:.1f}")
                         return True
-        except Exception:
-            pass
+                    _health_dbg(wait_sec, f"path missing hops out={tr[:240]!r}")
+        except Exception as exc:  # noqa: BLE001
+            _health_dbg(wait_sec, f"exc {exc!r}")
         time.sleep(2)
+    _health_dbg(wait_sec, f"return False elapsed={time.time()-t_start:.1f}")
     return False
 
 

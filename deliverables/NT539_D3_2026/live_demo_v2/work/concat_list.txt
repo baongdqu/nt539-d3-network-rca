@@ -1,0 +1,522 @@
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/slides/S0.png'
+duration 8.0000
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/slides/S1.png'
+duration 22.0000
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/slides/S2.png'
+duration 20.0000
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/slides/S3.png'
+duration 20.0000
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/slides/S4.png'
+duration 22.0000
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/slides/S5.png'
+duration 12.0000
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/00_title.png'
+duration 6.0000
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/01.png'
+duration 5.0000
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/02.png'
+duration 5.0000
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/03.png'
+duration 4.0000
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/04a.png'
+duration 2.8000
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/04b.png'
+duration 4.5000
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/05.png'
+duration 3.2000
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/06.png'
+duration 4.8000
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_000.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_001.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_002.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_003.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_004.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_005.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_006.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_007.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_008.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_009.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_010.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_011.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_012.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_013.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_014.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_015.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_016.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_017.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_018.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_019.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_020.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_021.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_022.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_023.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_024.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_025.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_026.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_027.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_028.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_029.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_030.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_031.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_032.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_033.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_034.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_035.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_036.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_037.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_038.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_039.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_040.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_041.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_042.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_043.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_044.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_045.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_046.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_047.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_048.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_049.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_050.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_051.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_052.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_053.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_054.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_055.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_056.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_057.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_058.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_059.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_060.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_061.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_062.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_063.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_064.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_065.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_066.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_067.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_068.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_069.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_070.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_071.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_072.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_073.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_074.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_075.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_076.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_077.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_078.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_079.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_080.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_081.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_082.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_083.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_084.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_085.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_086.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_087.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_088.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_089.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_090.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_091.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_092.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_093.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_094.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_095.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_096.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_097.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_098.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_099.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_100.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_101.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_102.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_103.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_104.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_105.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_106.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_107.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_108.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_109.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_110.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_111.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_112.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_113.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_114.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_115.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_116.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_117.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_118.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_119.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_120.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_121.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_122.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_123.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_124.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_125.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_126.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_127.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_128.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_129.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_130.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_131.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_132.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_133.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_134.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_135.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_136.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_137.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_138.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_139.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_140.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_141.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_142.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_143.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_144.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_145.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_146.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_147.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_148.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_149.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_150.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_151.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_152.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_153.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_154.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_155.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_156.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_157.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_158.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_159.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_160.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_161.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_162.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_163.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_164.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_165.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_166.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_167.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_168.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_169.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_170.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_171.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_172.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_173.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_174.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_175.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_176.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_177.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_178.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_179.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_180.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_181.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_182.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_183.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_184.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_185.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_186.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_187.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_188.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_189.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_190.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_191.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_192.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_193.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_194.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_195.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_196.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_197.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_198.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_199.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_200.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_201.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_202.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_203.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_204.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_205.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_206.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_207.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_208.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_209.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_210.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_211.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_212.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_213.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_214.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_215.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_216.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_217.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_218.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_219.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_220.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_221.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_222.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_223.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_224.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_225.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_226.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_227.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_228.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_229.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_230.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_231.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_232.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_233.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/tl_234.png'
+duration 0.0681
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/07.png'
+duration 7.0000
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/08.png'
+duration 8.5000
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/09.png'
+duration 8.5000
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/10.png'
+duration 8.5000
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/11.png'
+duration 6.5000
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/live_frames/11_honest.png'
+duration 8.5000
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/slides/S6.png'
+duration 18.0000
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/slides/S7.png'
+duration 20.0000
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/slides/S8.png'
+duration 22.0000
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/slides/S9.png'
+duration 22.0000
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/slides/S10.png'
+duration 14.0000
+file 'C:/Users/s3cr3t/baongdqu@gmail.com/( artificialintellience )/& & & project _ uit ai ứng dụng - đồ án cuối kỳ/deliverables/NT539_D3_2026/live_demo_v2/work/slides/S10.png'
+duration 0.0334
